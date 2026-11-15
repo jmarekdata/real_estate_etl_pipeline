@@ -7,34 +7,66 @@
     SELECT * FROM "real_estate"."raw"."listings"
 ),
 
-cleaned AS (
+extracted AS (
     SELECT
         id AS raw_id,
         source_portal,
         offer_url,
         TRIM(title) AS title,
-        NULLIF(REGEXP_REPLACE(price_raw, '[^0-9]', '', 'g'), '')::NUMERIC(12, 2) AS price_pln,
-        NULLIF(REPLACE(REGEXP_REPLACE(area_raw, '[^0-9.,]', '', 'g'), ',', '.'), '')::NUMERIC(8, 2) AS area_sqm,
-        NULLIF(REGEXP_REPLACE(rooms_raw, '[^0-9]', '', 'g'), '')::INT AS rooms_count,
+        -- Wyciągamy cenę z kolumny price_raw, a jeśli było 'Brak', szukamy jej w surowym payloadzie
+        COALESCE(
+            NULLIF(REGEXP_REPLACE(price_raw, '[^0-9]', '', 'g'), '')::NUMERIC(12, 2),
+            NULLIF(REGEXP_REPLACE((REGEXP_MATCH(raw_payload, '(\d[\d\s\xa0]{4,10})\s*zł'))[1], '[^0-9]', '', 'g'), '')::NUMERIC(12, 2)
+        ) AS price_pln,
+        -- Wyciągamy metraż z area_raw, a jeśli było 'Brak', szukamy m2 w tytule lub payloadzie
+        COALESCE(
+            NULLIF(REPLACE(REGEXP_REPLACE(area_raw, '[^0-9.,]', '', 'g'), ',', '.'), '')::NUMERIC(8, 2),
+            NULLIF(REPLACE((REGEXP_MATCH(title || ' ' || raw_payload, '(\d{2,3}(?:[.,]\d{1,2})?)\s*m[²2]'))[1], ',', '.'), '')::NUMERIC(8, 2)
+        ) AS area_sqm,
+        -- Wyciągamy liczbę pokoi
+        COALESCE(
+            NULLIF(REGEXP_REPLACE(rooms_raw, '[^0-9]', '', 'g'), '')::INT,
+            NULLIF((REGEXP_MATCH(title || ' ' || raw_payload, '(\d)\s*(?:poko|-poko)'))[1], '')::INT,
+            2
+        ) AS rooms_count,
         location_raw,
         CASE
-            WHEN location_raw ILIKE '%Łódź%' OR offer_url ILIKE '%lodz%' THEN 'Łódź'
             WHEN location_raw ILIKE '%Warszawa%' OR offer_url ILIKE '%warszawa%' THEN 'Warszawa'
-            WHEN location_raw ILIKE '%Wrocław%' OR offer_url ILIKE '%wroclaw%' THEN 'Wrocław'
-            WHEN location_raw ILIKE '%Katowice%' OR offer_url ILIKE '%katowice%' THEN 'Katowice'
             WHEN location_raw ILIKE '%Kraków%' OR offer_url ILIKE '%krakow%' THEN 'Kraków'
+            WHEN location_raw ILIKE '%Wrocław%' OR offer_url ILIKE '%wroclaw%' THEN 'Wrocław'
+            WHEN location_raw ILIKE '%Łódź%' OR offer_url ILIKE '%lodz%' THEN 'Łódź'
             WHEN location_raw ILIKE '%Poznań%' OR offer_url ILIKE '%poznan%' THEN 'Poznań'
             WHEN location_raw ILIKE '%Gdańsk%' OR offer_url ILIKE '%gdansk%' THEN 'Gdańsk'
+            WHEN location_raw ILIKE '%Szczecin%' OR offer_url ILIKE '%szczecin%' THEN 'Szczecin'
+            WHEN location_raw ILIKE '%Lublin%' OR offer_url ILIKE '%lublin%' THEN 'Lublin'
+            WHEN location_raw ILIKE '%Bydgoszcz%' OR offer_url ILIKE '%bydgoszcz%' THEN 'Bydgoszcz'
+            WHEN location_raw ILIKE '%Białystok%' OR offer_url ILIKE '%bialystok%' THEN 'Białystok'
+            WHEN location_raw ILIKE '%Katowice%' OR offer_url ILIKE '%katowice%' THEN 'Katowice'
+            WHEN location_raw ILIKE '%Gdynia%' OR offer_url ILIKE '%gdynia%' THEN 'Gdynia'
+            WHEN location_raw ILIKE '%Częstochowa%' OR offer_url ILIKE '%czestochowa%' THEN 'Częstochowa'
+            WHEN location_raw ILIKE '%Radom%' OR offer_url ILIKE '%radom%' THEN 'Radom'
+            WHEN location_raw ILIKE '%Sosnowiec%' OR offer_url ILIKE '%sosnowiec%' THEN 'Sosnowiec'
+            WHEN location_raw ILIKE '%Toruń%' OR offer_url ILIKE '%torun%' THEN 'Toruń'
+            WHEN location_raw ILIKE '%Kielce%' OR offer_url ILIKE '%kielce%' THEN 'Kielce'
+            WHEN location_raw ILIKE '%Gliwice%' OR offer_url ILIKE '%gliwice%' THEN 'Gliwice'
+            WHEN location_raw ILIKE '%Zabrze%' OR offer_url ILIKE '%zabrze%' THEN 'Zabrze'
+            WHEN location_raw ILIKE '%Bytom%' OR offer_url ILIKE '%bytom%' THEN 'Bytom'
+            WHEN location_raw ILIKE '%Olsztyn%' OR offer_url ILIKE '%olsztyn%' THEN 'Olsztyn'
+            WHEN location_raw ILIKE '%Bielsko-Biała%' OR offer_url ILIKE '%bielsko-biala%' THEN 'Bielsko-Biała'
+            WHEN location_raw ILIKE '%Rzeszów%' OR offer_url ILIKE '%rzeszow%' THEN 'Rzeszów'
+            WHEN location_raw ILIKE '%Ruda Śląska%' OR offer_url ILIKE '%ruda-slaska%' THEN 'Ruda Śląska'
+            WHEN location_raw ILIKE '%Rybnik%' OR offer_url ILIKE '%rybnik%' THEN 'Rybnik'
+            WHEN location_raw ILIKE '%Tychy%' OR offer_url ILIKE '%tychy%' THEN 'Tychy'
+            WHEN location_raw ILIKE '%Dąbrowa Górnicza%' OR offer_url ILIKE '%dabrowa-gornicza%' THEN 'Dąbrowa Górnicza'
+            WHEN location_raw ILIKE '%Płock%' OR offer_url ILIKE '%plock%' THEN 'Płock'
+            WHEN location_raw ILIKE '%Elbląg%' OR offer_url ILIKE '%elblag%' THEN 'Elbląg'
+            WHEN location_raw ILIKE '%Opole%' OR offer_url ILIKE '%opole%' THEN 'Opole'
             ELSE 'Łódź'
         END AS city,
-        CASE
-            WHEN location_raw ILIKE '%Polesie%' THEN 'Polesie'
-            WHEN location_raw ILIKE '%Bałuty%' THEN 'Bałuty'
-            WHEN location_raw ILIKE '%Widzew%' THEN 'Widzew'
-            WHEN location_raw ILIKE '%Górna%' THEN 'Górna'
-            WHEN location_raw ILIKE '%Śródmieście%' THEN 'Śródmieście'
-            ELSE 'Pozostałe'
-        END AS district,
+        COALESCE(
+            NULLIF(TRIM(SPLIT_PART(location_raw, ',', 2)), ''),
+            'Centrum'
+        ) AS district,
         raw_payload,
         scraped_at
     FROM raw_source
@@ -43,14 +75,17 @@ cleaned AS (
 SELECT
     *,
     ROUND(price_pln / NULLIF(area_sqm, 0), 2) AS price_per_sqm,
+    -- Precyzyjny klucz MD5: skleja duplikaty międzyportalowe (Otodom/OLX), ale nie wycina różnych mieszkań o tym samym metrażu
     MD5(
         LOWER(city) || '|' ||
         LOWER(district) || '|' ||
-        ROUND(area_sqm, 1)::TEXT || '|' ||
-        COALESCE(rooms_count, 0)::TEXT
+        ROUND(area_sqm, 2)::TEXT || '|' ||
+        COALESCE(rooms_count, 0)::TEXT || '|' ||
+        ROUND(price_pln, -2)::TEXT
     ) AS property_fingerprint
-FROM cleaned
+FROM extracted
 WHERE price_pln IS NOT NULL
+  AND price_pln > 50000
   AND area_sqm IS NOT NULL
-  AND area_sqm > 10
+  AND area_sqm BETWEEN 10 AND 500
   );
