@@ -1,8 +1,18 @@
 import hashlib
+import os
+import numpy as np
 import pandas as pd
 import plotly.express as px
 import psycopg2
 import streamlit as st
+
+# Konfiguracja motywu pod kolorystykę Otodom (#111E24 / #F4F6F8)
+os.makedirs(".streamlit", exist_ok=True)
+with open(".streamlit/config.toml", "w", encoding="utf-8") as f:
+    f.write(
+        '[theme]\nprimaryColor="#111E24"\nbackgroundColor="#F4F6F8"\n'
+        'secondaryBackgroundColor="#FFFFFF"\ntextColor="#111E24"\nfont="sans serif"\n'
+    )
 
 st.set_page_config(
     page_title="Real Estate Intelligence",
@@ -36,317 +46,362 @@ SCORE_LABELS_MAP = {
     "PRZEPŁACONA / PREMIUM": "Segment premium",
 }
 
+REGION_PRESETS = {
+    "Wszystkie rynki w bazie": [],
+    "Główne metropolie": ["Warszawa", "Kraków", "Wrocław", "Gdańsk", "Poznań", "Łódź"],
+    "Pas południowo-zachodni": ["Wrocław", "Opole", "Katowice", "Gliwice", "Bielsko-Biała"],
+    "Konurbacja górnośląska": [
+        "Katowice", "Gliwice", "Sosnowiec", "Zabrze", "Bytom",
+        "Tychy", "Ruda Śląska", "Rybnik", "Dąbrowa Górnicza",
+    ],
+    "Polska wschodnia i centralna": ["Lublin", "Rzeszów", "Białystok", "Kielce", "Radom", "Płock"],
+}
+
 st.markdown(
     """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 html, body, [class*="css"] {
-    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
-    background-color: #F5F5F7;
-    color: #1D1D1F;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #F4F6F8;
+    color: #111E24;
 }
 
 .stApp {
-    background-color: #F5F5F7;
+    background-color: #F4F6F8;
 }
 
-/* ----------------- STYLIZACJA PANELU BOCZNEGO (APPLE UI) ----------------- */
+header[data-testid="stHeader"] {
+    background: transparent !important;
+}
+#MainMenu, footer, .stDeployButton {
+    visibility: hidden;
+}
+
+.block-container {
+    padding-top: 2rem !important;
+    padding-bottom: 3rem !important;
+    max-width: 1440px !important;
+}
+
+/* ----------------- PANEL BOCZNY (LIGHT OTODOM FILTER BAR) ----------------- */
 section[data-testid="stSidebar"] {
     background-color: #FFFFFF !important;
-    border-right: 1px solid #E5E5EA !important;
-    padding-top: 1rem;
+    border-right: 1px solid #E8ECEF !important;
+    width: 315px !important;
 }
 
 section[data-testid="stSidebar"] .block-container {
-    padding-top: 1.5rem;
-    padding-left: 1.25rem;
-    padding-right: 1.25rem;
+    padding: 1.5rem 1.25rem 2rem 1.25rem !important;
 }
 
-.sidebar-brand {
-    font-size: 11px;
+.sb-header {
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #EEF1F4;
+}
+
+.sb-eyebrow {
+    font-size: 10px;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.8px;
-    color: #86868B;
-    margin-bottom: 4px;
+    letter-spacing: 0.9px;
+    color: #626D75;
+    margin-bottom: 3px;
 }
 
-.sidebar-heading {
-    font-size: 20px;
-    font-weight: 700;
-    color: #1D1D1F;
-    letter-spacing: -0.4px;
-    margin-bottom: 20px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid #F0F0F5;
+.sb-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #111E24;
+    letter-spacing: -0.3px;
+    margin: 0;
 }
 
-.filter-section-label {
-    font-size: 11px;
+.sb-group-title {
+    font-size: 10.5px;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.6px;
-    color: #86868B;
+    letter-spacing: 0.7px;
+    color: #7A868E;
     margin-top: 18px;
     margin-bottom: 8px;
+    padding-top: 14px;
+    border-top: 1px solid #F2F4F6;
 }
 
-/* Etykiety pól w panelu bocznym */
 section[data-testid="stSidebar"] label p {
     font-size: 12px !important;
     font-weight: 600 !important;
-    color: #3A3A3C !important;
-    letter-spacing: -0.1px !important;
+    color: #111E24 !important;
 }
 
-/* Pola wyboru i pola tekstowe */
 section[data-testid="stSidebar"] div[data-baseweb="select"] > div,
 section[data-testid="stSidebar"] div[data-baseweb="base-input"] {
-    background-color: #F5F5F7 !important;
-    border: 1px solid #E5E5EA !important;
-    border-radius: 10px !important;
+    background-color: #F4F6F8 !important;
+    border: 1px solid #E2E7EC !important;
+    border-radius: 6px !important;
+    min-height: 38px !important;
+    font-size: 13px !important;
     transition: all 0.15s ease;
 }
 
 section[data-testid="stSidebar"] div[data-baseweb="select"] > div:focus-within,
 section[data-testid="stSidebar"] div[data-baseweb="base-input"]:focus-within {
     background-color: #FFFFFF !important;
-    border-color: #0071E3 !important;
-    box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.12) !important;
+    border-color: #111E24 !important;
+    box-shadow: 0 0 0 2px rgba(17, 30, 36, 0.08) !important;
 }
 
-/* Pigułki w multiselect - zamiana czerwieni Streamlita na grafit Apple */
 section[data-testid="stSidebar"] span[data-baseweb="tag"] {
-    background-color: #1D1D1F !important;
+    background-color: #111E24 !important;
     color: #FFFFFF !important;
-    border-radius: 7px !important;
-    padding: 3px 8px !important;
+    border-radius: 4px !important;
+    padding: 2px 7px !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+}
+
+section[data-testid="stSidebar"] div[data-baseweb="slider"] div[role="slider"] {
+    background-color: #111E24 !important;
+    border-color: #111E24 !important;
+}
+
+.sb-summary-box {
+    background: #F4F6F8;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-top: 16px;
+    margin-bottom: 10px;
+}
+
+.sb-summary-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #626D75;
+    margin-bottom: 4px;
+}
+
+.sb-summary-val {
+    font-weight: 700;
+    color: #111E24;
+}
+
+section[data-testid="stSidebar"] .stButton > button {
+    width: 100%;
+    background-color: #FFFFFF !important;
+    color: #111E24 !important;
+    border: 1px solid #CBD2D9 !important;
+    border-radius: 6px !important;
+    padding: 8px 14px !important;
     font-size: 12px !important;
-    font-weight: 500 !important;
+    font-weight: 700 !important;
+    transition: all 0.15s ease !important;
 }
 
-section[data-testid="stSidebar"] span[data-baseweb="tag"] svg {
-    fill: #A1A1A6 !important;
+section[data-testid="stSidebar"] .stButton > button:hover {
+    background-color: #111E24 !important;
+    color: #FFFFFF !important;
+    border-color: #111E24 !important;
 }
 
-/* ----------------- SEKCJA HERO ----------------- */
-.hero-box {
-    background: linear-gradient(135deg, rgba(17, 24, 39, 0.90) 0%, rgba(31, 41, 55, 0.80) 100%),
-                url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=80');
-    background-size: cover;
-    background-position: center;
-    border-radius: 22px;
-    padding: 40px 46px;
-    margin-bottom: 26px;
-    color: #FFFFFF;
-    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.07);
+/* ----------------- NAGŁÓWKI SEKCJI W STYLU OTODOM ----------------- */
+.otodom-sec-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-top: 6px;
+    margin-bottom: 16px;
 }
 
-.hero-tag {
-    display: inline-block;
-    background: rgba(255, 255, 255, 0.14);
-    backdrop-filter: blur(12px);
-    padding: 5px 13px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.7px;
-    text-transform: uppercase;
-    margin-bottom: 14px;
-}
-
-.hero-title {
-    font-size: 34px;
+.otodom-sec-title {
+    font-size: 24px;
     font-weight: 800;
-    letter-spacing: -0.8px;
-    margin: 0 0 8px 0;
-    line-height: 1.15;
-}
-
-.hero-sub {
-    font-size: 15px;
-    color: rgba(255, 255, 255, 0.80);
-    max-width: 700px;
+    color: #111E24;
+    letter-spacing: -0.5px;
     margin: 0;
-    font-weight: 400;
 }
 
-/* ----------------- KAFELKI KPI (BENTO) ----------------- */
-.bento-kpi {
-    background: #FFFFFF;
-    border-radius: 18px;
-    padding: 20px 22px;
-    border: 1px solid rgba(0, 0, 0, 0.05);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.025);
-}
-
-.kpi-label {
-    font-size: 12px;
+.otodom-sec-link {
+    font-size: 13.5px;
     font-weight: 600;
-    color: #86868B;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-    margin-bottom: 6px;
+    color: #111E24;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    opacity: 0.75;
 }
 
-.kpi-value {
-    font-size: 28px;
-    font-weight: 800;
-    color: #1D1D1F;
-    letter-spacing: -0.6px;
+/* ----------------- ZAKŁADKI JAK PRZEŁĄCZNIK "NA SPRZEDAŻ / NA WYNAJEM" ----------------- */
+div[data-testid="stTabs"] div[data-baseweb="tab-list"] {
+    gap: 0px !important;
+    background-color: transparent !important;
+    border-bottom: none !important;
+    margin-bottom: 18px !important;
 }
 
-.kpi-sub {
-    font-size: 12px;
-    font-weight: 500;
-    color: #6E6E73;
-    margin-top: 4px;
+div[data-testid="stTabs"] button[data-baseweb="tab"] {
+    background-color: #FFFFFF !important;
+    color: #111E24 !important;
+    border: 1px solid #E2E7EC !important;
+    padding: 9px 20px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    border-radius: 0px !important;
+    margin: 0 !important;
+    transition: all 0.15s ease !important;
 }
 
-/* ----------------- KARTA NIERUCHOMOŚCI ----------------- */
-.prop-card {
+div[data-testid="stTabs"] button[data-baseweb="tab"]:first-child {
+    border-top-left-radius: 6px !important;
+    border-bottom-left-radius: 6px !important;
+}
+
+div[data-testid="stTabs"] button[data-baseweb="tab"]:last-of-type {
+    border-top-right-radius: 6px !important;
+    border-bottom-right-radius: 6px !important;
+}
+
+div[data-testid="stTabs"] button[data-baseweb="tab"][aria-selected="true"] {
+    background-color: #111E24 !important;
+    color: #FFFFFF !important;
+    border-color: #111E24 !important;
+}
+
+div[data-testid="stTabs"] div[data-baseweb="tab-highlight"] {
+    display: none !important;
+}
+
+/* ----------------- LEKKIE KAFELKI KPI ----------------- */
+.otodom-kpi {
     background: #FFFFFF;
-    border-radius: 20px;
+    border-radius: 8px;
+    padding: 16px 18px;
+    box-shadow: 0 2px 6px rgba(17, 30, 36, 0.03);
+    margin-bottom: 20px;
+}
+
+.otodom-kpi-val {
+    font-size: 22px;
+    font-weight: 800;
+    color: #111E24;
+    letter-spacing: -0.4px;
+    margin-bottom: 2px;
+}
+
+.otodom-kpi-lbl {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #626D75;
+}
+
+/* ----------------- KARTA OGŁOSZENIA 1:1 OTODOM ----------------- */
+a.otodom-card-link {
+    text-decoration: none !important;
+    color: inherit !important;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.otodom-card {
+    background: #FFFFFF;
+    border-radius: 8px;
     overflow: hidden;
-    border: 1px solid rgba(0, 0, 0, 0.06);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.035);
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(17, 30, 36, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    height: 332px;
     display: flex;
     flex-direction: column;
 }
 
-.prop-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.09);
+.otodom-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(17, 30, 36, 0.09);
 }
 
-.prop-img-wrap {
-    position: relative;
-    height: 205px;
+.otodom-img-wrap {
     width: 100%;
+    height: 175px;
     overflow: hidden;
+    background-color: #E8ECEF;
+    flex-shrink: 0;
 }
 
-.prop-img {
+.otodom-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.4s ease;
+    transition: transform 0.35s ease;
 }
 
-.prop-card:hover .prop-img {
-    transform: scale(1.04);
+.otodom-card:hover .otodom-img {
+    transform: scale(1.03);
 }
 
-.badge-score {
-    position: absolute;
-    top: 14px;
-    left: 14px;
-    padding: 5px 11px;
-    border-radius: 8px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.3px;
-    text-transform: uppercase;
-    backdrop-filter: blur(10px);
+.otodom-body {
+    padding: 14px 16px 14px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-grow: 1;
 }
 
-.badge-city {
-    position: absolute;
-    bottom: 12px;
-    left: 14px;
-    background: rgba(29, 29, 31, 0.82);
-    backdrop-filter: blur(8px);
-    color: #FFFFFF;
-    padding: 5px 11px;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.prop-body {
-    padding: 20px 22px 22px 22px;
-}
-
-.prop-title {
-    font-size: 15px;
-    font-weight: 600;
-    color: #1D1D1F;
-    margin: 0 0 12px 0;
-    line-height: 1.4;
-    height: 42px;
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-}
-
-.prop-price-row {
+.otodom-price-line {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    margin-bottom: 14px;
+    margin-bottom: 4px;
 }
 
-.prop-price-main {
-    font-size: 23px;
+.otodom-price {
+    font-size: 17px;
     font-weight: 800;
-    color: #1D1D1F;
-    letter-spacing: -0.5px;
+    color: #111E24;
+    letter-spacing: -0.3px;
 }
 
-.prop-price-sqm {
-    font-size: 13px;
-    font-weight: 600;
-    color: #6E6E73;
-}
-
-.prop-specs {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 16px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid #F0F0F5;
-}
-
-.spec-pill {
-    background: #F5F5F7;
-    color: #3A3A3C;
-    padding: 5px 10px;
-    border-radius: 8px;
+.otodom-sqm {
     font-size: 12px;
     font-weight: 600;
+    color: #7A868E;
 }
 
-.nbp-row {
+.otodom-location {
+    font-size: 13px;
+    font-weight: 400;
+    color: #5F6B73;
+    line-height: 1.35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.otodom-footer {
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.otodom-agency-caps {
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #111E24;
+    line-height: 1.25;
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.otodom-sub-meta {
+    font-size: 11.5px;
+    font-weight: 400;
+    color: #7A868E;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 12px;
-    font-weight: 600;
-    margin-bottom: 16px;
-}
-
-.prop-btn {
-    display: block;
-    width: 100%;
-    text-align: center;
-    background: #1D1D1F;
-    color: #FFFFFF !important;
-    text-decoration: none !important;
-    padding: 11px 0;
-    border-radius: 10px;
-    font-weight: 600;
-    font-size: 13px;
-    transition: background 0.2s ease;
-}
-
-.prop-btn:hover {
-    background: #0071E3;
 }
 </style>
 """,
@@ -354,21 +409,11 @@ section[data-testid="stSidebar"] span[data-baseweb="tag"] svg {
 )
 
 
-def get_photo_for_offer(fingerprint: str) -> str:
+def get_fallback_photo(fingerprint: str) -> str:
     if not fingerprint:
         return APARTMENT_PHOTOS[0]
     idx = int(hashlib.md5(str(fingerprint).encode()).hexdigest(), 16) % len(APARTMENT_PHOTOS)
     return APARTMENT_PHOTOS[idx]
-
-
-def get_badge_style(clean_score: str):
-    if clean_score == "Okazja inwestycyjna":
-        return "#10B981", "#FFFFFF", "Okazja inwestycyjna"
-    if clean_score == "Poniżej średniej":
-        return "#0071E3", "#FFFFFF", "Poniżej średniej"
-    if clean_score == "Cena rynkowa":
-        return "#3A3A3C", "#FFFFFF", "Cena rynkowa"
-    return "#86868B", "#FFFFFF", "Segment premium"
 
 
 @st.cache_data(ttl=300)
@@ -380,108 +425,191 @@ def load_data():
         user="admin",
         password="adminpassword",
     )
-    query = """
-        SELECT
-            property_fingerprint,
-            city,
-            district,
-            title,
-            price_pln,
-            area_sqm,
-            rooms_count,
-            price_per_sqm,
-            city_avg_sqm,
-            nbp_benchmark_sqm,
-            vs_city_avg_pct,
-            vs_nbp_benchmark_pct,
-            price_change_pln,
-            price_change_pct,
-            investment_score,
-            primary_offer_url,
-            listed_on_portals,
-            last_scraped_at
-        FROM analytical.fct_listings_scored
-        ORDER BY vs_nbp_benchmark_pct ASC
-    """
+    query = "SELECT * FROM analytical.fct_listings_scored ORDER BY vs_nbp_benchmark_pct ASC"
     df = pd.read_sql(query, conn)
     conn.close()
+
+    if "image_url" not in df.columns:
+        df["image_url"] = None
+
     df["clean_score"] = df["investment_score"].map(SCORE_LABELS_MAP).fillna("Cena rynkowa")
+
+    nbp_component = np.clip(60 - (df["vs_nbp_benchmark_pct"].fillna(0) * 1.8), 0, 100)
+    city_component = np.clip(55 - (df["vs_city_avg_pct"].fillna(0) * 1.6), 0, 100)
+    liquidity_component = np.where(
+        df["area_sqm"].between(35, 62) & df["rooms_count"].isin([2, 3]),
+        95,
+        np.where(df["area_sqm"].between(25, 80), 80, 60),
+    )
+    drop_bonus = np.where(df["price_change_pln"].fillna(0) < 0, 10, 0)
+
+    raw_rating = (0.45 * nbp_component) + (0.35 * city_component) + (0.20 * liquidity_component) + drop_bonus
+    df["investment_rating"] = np.clip(np.round(raw_rating), 1, 99).astype(int)
+    df["nbp_arbitrage_pln"] = np.round((df["nbp_benchmark_sqm"] - df["price_per_sqm"]) * df["area_sqm"], 0)
+
+    est_rent_sqm = np.clip(df["nbp_benchmark_sqm"] * 0.0058, 38, 95)
+    df["est_gross_yield_pct"] = np.round(((est_rent_sqm * df["area_sqm"] * 12) / df["price_pln"]) * 100, 2)
+
     return df
 
 
 df = load_data()
 
-# ----------------- PANEL BOCZNY (FILTRY) -----------------
-with st.sidebar:
-    st.markdown('<div class="sidebar-brand">Panel analityczny</div>', unsafe_allow_html=True)
-    st.markdown('<div class="sidebar-heading">Parametry rynku</div>', unsafe_allow_html=True)
 
-    search_query = st.text_input(
-        "Wyszukiwanie tekstowe",
-        placeholder="Dzielnica, ulica lub fraza...",
+def reset_filters():
+    st.session_state["f_search"] = ""
+    st.session_state["f_region"] = "Wszystkie rynki w bazie"
+    st.session_state["f_cities"] = []
+    st.session_state["f_segment"] = "Wszystkie klasy cenowe"
+    st.session_state["f_area"] = (25, 120)
+    st.session_state["f_price"] = (150_000, 1_500_000)
+    st.session_state["f_sqm"] = (3_000, 25_000)
+    st.session_state["f_rooms"] = []
+    st.session_state["f_min_score"] = 1
+    st.session_state["f_sort"] = "Indeks inwestycyjny (od najwyższego)"
+
+
+# ----------------- PANEL BOCZNY -----------------
+with st.sidebar:
+    st.markdown(
+        """
+        <div class="sb-header">
+            <div class="sb-eyebrow">Hurtownia Danych ELT</div>
+            <div class="sb-title">Kryteria wyszukiwania</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
-    st.markdown('<div class="filter-section-label">Lokalizacja i segment</div>', unsafe_allow_html=True)
+    search_query = st.text_input(
+        "Lokalizacja lub słowo kluczowe",
+        placeholder="Dzielnica, ulica, opis...",
+        key="f_search",
+    )
+
+    st.markdown('<div class="sb-group-title">Obszar geograficzny</div>', unsafe_allow_html=True)
+
+    region_choice = st.selectbox(
+        "Makroregion",
+        options=list(REGION_PRESETS.keys()),
+        key="f_region",
+    )
 
     all_cities = sorted(df["city"].dropna().unique().tolist())
-    default_cities = [c for c in ["Wrocław", "Opole", "Kraków", "Warszawa", "Katowice"] if c in all_cities]
     selected_cities = st.multiselect(
         "Miasta",
         options=all_cities,
-        default=default_cities if default_cities else all_cities[:3],
+        default=[],
+        placeholder="Wszystkie miasta w regionie",
+        key="f_cities",
     )
 
-    score_order = ["Okazja inwestycyjna", "Poniżej średniej", "Cena rynkowa", "Segment premium"]
-    available_scores = [s for s in score_order if s in df["clean_score"].unique()]
-    selected_scores = st.multiselect(
-        "Klasyfikacja cenowa",
-        options=available_scores,
-        default=available_scores,
+    st.markdown('<div class="sb-group-title">Ocena inwestycyjna</div>', unsafe_allow_html=True)
+
+    segment_choice = st.selectbox(
+        "Segment wyceny",
+        options=[
+            "Wszystkie klasy cenowe",
+            "Tylko okazje inwestycyjne (< NBP)",
+            "Okazje oraz poniżej średniej miasta",
+            "Cena rynkowa",
+            "Segment premium",
+        ],
+        key="f_segment",
     )
 
-    st.markdown('<div class="filter-section-label">Parametry lokalu</div>', unsafe_allow_html=True)
+    min_rating = st.slider(
+        "Minimalny Indeks Score",
+        min_value=1,
+        max_value=95,
+        value=1,
+        step=5,
+        key="f_min_score",
+    )
 
-    col_a1, col_a2 = st.columns(2)
-    min_area = col_a1.number_input("Metraż od", min_value=10, max_value=300, value=25, step=5)
-    max_area = col_a2.number_input("Metraż do", min_value=15, max_value=500, value=120, step=5)
+    st.markdown('<div class="sb-group-title">Parametry nieruchomości</div>', unsafe_allow_html=True)
 
-    max_price_slider = st.slider(
-        "Maksymalny budżet całkowity",
+    area_range = st.slider(
+        "Powierzchnia (m²)",
+        min_value=15,
+        max_value=200,
+        value=(25, 120),
+        step=5,
+        format="%d m²",
+        key="f_area",
+    )
+
+    price_range = st.slider(
+        "Cena całkowita (PLN)",
         min_value=100_000,
         max_value=2_500_000,
-        value=1_200_000,
+        value=(150_000, 1_500_000),
         step=25_000,
         format="%d zł",
+        key="f_price",
     )
 
-    rooms_options = sorted([int(r) for r in df["rooms_count"].dropna().unique() if 1 <= r <= 8])
-    selected_rooms = st.multiselect("Liczba pokoi", options=rooms_options, default=rooms_options)
+    sqm_range = st.slider(
+        "Cena za m² (PLN)",
+        min_value=2_000,
+        max_value=30_000,
+        value=(3_000, 25_000),
+        step=500,
+        format="%d zł",
+        key="f_sqm",
+    )
 
-    st.markdown('<div class="filter-section-label">Kolejność prezentacji</div>', unsafe_allow_html=True)
+    rooms_options = sorted([int(r) for r in df["rooms_count"].dropna().unique() if 1 <= r <= 6])
+    selected_rooms = st.multiselect(
+        "Liczba pokoi",
+        options=rooms_options,
+        default=[],
+        placeholder="Dowolna liczba pokoi",
+        key="f_rooms",
+    )
+
+    st.markdown('<div class="sb-group-title">Kolejność wyników</div>', unsafe_allow_html=True)
 
     sort_option = st.selectbox(
-        "Sortuj wyniki według",
+        "Sortuj według",
         [
-            "Największe odchylenie od NBP",
-            "Najniższa cena za metr",
+            "Indeks inwestycyjny (od najwyższego)",
+            "Największe dyskonto względem NBP (%)",
+            "Największy arbitraż kwotowy (PLN)",
+            "Najniższa cena za m²",
             "Najniższa cena całkowita",
-            "Największa powierzchnia",
         ],
+        key="f_sort",
     )
 
-# Filtrowanie zbioru
+# ----------------- FILTROWANIE -----------------
 filtered = df.copy()
+
 if selected_cities:
     filtered = filtered[filtered["city"].isin(selected_cities)]
-if selected_scores:
-    filtered = filtered[filtered["clean_score"].isin(selected_scores)]
+elif REGION_PRESETS[region_choice]:
+    filtered = filtered[filtered["city"].isin(REGION_PRESETS[region_choice])]
+
+if segment_choice == "Tylko okazje inwestycyjne (< NBP)":
+    filtered = filtered[filtered["clean_score"] == "Okazja inwestycyjna"]
+elif segment_choice == "Okazje oraz poniżej średniej miasta":
+    filtered = filtered[filtered["clean_score"].isin(["Okazja inwestycyjna", "Poniżej średniej"])]
+elif segment_choice == "Cena rynkowa":
+    filtered = filtered[filtered["clean_score"] == "Cena rynkowa"]
+elif segment_choice == "Segment premium":
+    filtered = filtered[filtered["clean_score"] == "Segment premium"]
+
 if selected_rooms:
     filtered = filtered[filtered["rooms_count"].isin(selected_rooms)]
 
 filtered = filtered[
-    (filtered["area_sqm"] >= min_area)
-    & (filtered["area_sqm"] <= max_area)
-    & (filtered["price_pln"] <= max_price_slider)
+    (filtered["investment_rating"] >= min_rating)
+    & (filtered["area_sqm"] >= area_range[0])
+    & (filtered["area_sqm"] <= area_range[1])
+    & (filtered["price_pln"] >= price_range[0])
+    & (filtered["price_pln"] <= price_range[1])
+    & (filtered["price_per_sqm"] >= sqm_range[0])
+    & (filtered["price_per_sqm"] <= sqm_range[1])
 ]
 
 if search_query:
@@ -489,198 +617,505 @@ if search_query:
     filtered = filtered[
         filtered["title"].fillna("").str.lower().str.contains(q)
         | filtered["district"].fillna("").str.lower().str.contains(q)
+        | filtered["city"].fillna("").str.lower().str.contains(q)
     ]
 
-if sort_option == "Największe odchylenie od NBP":
+if sort_option == "Indeks inwestycyjny (od najwyższego)":
+    filtered = filtered.sort_values(["investment_rating", "vs_nbp_benchmark_pct"], ascending=[False, True])
+elif sort_option == "Największe dyskonto względem NBP (%)":
     filtered = filtered.sort_values("vs_nbp_benchmark_pct", ascending=True)
-elif sort_option == "Najniższa cena za metr":
+elif sort_option == "Największy arbitraż kwotowy (PLN)":
+    filtered = filtered.sort_values("nbp_arbitrage_pln", ascending=False)
+elif sort_option == "Najniższa cena za m²":
     filtered = filtered.sort_values("price_per_sqm", ascending=True)
-elif sort_option == "Najniższa cena całkowita":
-    filtered = filtered.sort_values("price_pln", ascending=True)
 else:
-    filtered = filtered.sort_values("area_sqm", ascending=False)
+    filtered = filtered.sort_values("price_pln", ascending=True)
 
-# ----------------- SEKCJA HERO -----------------
-st.markdown(
-    """
-<div class="hero-box">
-<div class="hero-tag">Hurtownia Danych ELT • 30 Rynków Miejskich</div>
-<h1 class="hero-title">Polish Real Estate Intelligence</h1>
-<p class="hero-sub">System analizy ofert sprzedaży nieruchomości mieszkaniowych. Automatyczna weryfikacja odchyleń cen ofertowych względem transakcyjnych benchmarków Narodowego Banku Polskiego.</p>
-</div>
-""",
-    unsafe_allow_html=True,
-)
+with st.sidebar:
+    st.markdown(
+        f"""
+        <div class="sb-summary-box">
+            <div class="sb-summary-row">
+                <span>Znalezione ogłoszenia</span>
+                <span class="sb-summary-val">{len(filtered):,}</span>
+            </div>
+            <div class="sb-summary-row">
+                <span>Objęte rynki miejskie</span>
+                <span class="sb-summary-val">{filtered['city'].nunique()} z {df['city'].nunique()}</span>
+            </div>
+        </div>
+        """.replace(",", " "),
+        unsafe_allow_html=True,
+    )
+    st.button("Wyczyść filtry", on_click=reset_filters)
 
-# ----------------- BENTO KPI GRID -----------------
-k1, k2, k3, k4 = st.columns(4)
-
+# ----------------- GÓRNE PODSUMOWANIE (LEKKI STYL OTODOM) -----------------
 total_offers = len(filtered)
 avg_sqm = filtered["price_per_sqm"].mean() if not filtered.empty else 0
 median_price = filtered["price_pln"].median() if not filtered.empty else 0
 bargains_count = len(filtered[filtered["clean_score"] == "Okazja inwestycyjna"])
+avg_score = filtered["investment_rating"].mean() if not filtered.empty else 0
 
-with k1:
-    st.markdown(
-        f"""<div class="bento-kpi">
-<div class="kpi-label">Aktywne oferty</div>
-<div class="kpi-value">{total_offers:,}</div>
-<div class="kpi-sub">Z puli {len(df):,} ogłoszeń w bazie</div>
-</div>""".replace(",", " "),
-        unsafe_allow_html=True,
-    )
-
-with k2:
-    st.markdown(
-        f"""<div class="bento-kpi">
-<div class="kpi-label">Średnia cena za m²</div>
-<div class="kpi-value">{avg_sqm:,.0f} zł</div>
-<div class="kpi-sub">Dla wybranych kryteriów</div>
-</div>""".replace(",", " "),
-        unsafe_allow_html=True,
-    )
-
-with k3:
-    st.markdown(
-        f"""<div class="bento-kpi">
-<div class="kpi-label">Mediana ceny całkowitej</div>
-<div class="kpi-value">{median_price:,.0f} zł</div>
-<div class="kpi-sub">Wartość środkowa zbioru</div>
-</div>""".replace(",", " "),
-        unsafe_allow_html=True,
-    )
-
-with k4:
-    st.markdown(
-        f"""<div class="bento-kpi">
-<div class="kpi-label">Okazje inwestycyjne</div>
-<div class="kpi-value" style="color: #10B981;">{bargains_count:,}</div>
-<div class="kpi-sub">Oferty poniżej progu NBP</div>
-</div>""".replace(",", " "),
-        unsafe_allow_html=True,
-    )
-
-st.write("")
-
-# ----------------- ZAKŁADKI WIDOKU -----------------
-tab_cards, tab_charts, tab_drops = st.tabs(
-    ["Katalog ofert", "Analityka rynkowa", "Historia zmian cen"]
+st.markdown(
+    f"""
+    <div class="otodom-sec-header">
+        <h1 class="otodom-sec-title">Monitor Rynku Nieruchomości</h1>
+        <span class="otodom-sec-link">Aktywna pula: {total_offers:,} z {len(df):,} ofert</span>
+    </div>
+    """.replace(",", " "),
+    unsafe_allow_html=True,
 )
 
+k1, k2, k3, k4 = st.columns(4)
+with k1:
+    st.markdown(
+        f"""<div class="otodom-kpi">
+        <div class="otodom-kpi-val">{avg_sqm:,.0f} zł/m²</div>
+        <div class="otodom-kpi-lbl">Średnia cena ofertowa w filtrze</div>
+        </div>""".replace(",", " "),
+        unsafe_allow_html=True,
+    )
+with k2:
+    st.markdown(
+        f"""<div class="otodom-kpi">
+        <div class="otodom-kpi-val">{median_price:,.0f} zł</div>
+        <div class="otodom-kpi-lbl">Mediana ceny całkowitej lokalu</div>
+        </div>""".replace(",", " "),
+        unsafe_allow_html=True,
+    )
+with k3:
+    st.markdown(
+        f"""<div class="otodom-kpi">
+        <div class="otodom-kpi-val" style="color: #008A5E;">{bargains_count:,} ofert</div>
+        <div class="otodom-kpi-lbl">Okazje inwestycyjne poniżej NBP</div>
+        </div>""".replace(",", " "),
+        unsafe_allow_html=True,
+    )
+with k4:
+    st.markdown(
+        f"""<div class="otodom-kpi">
+        <div class="otodom-kpi-val">{avg_score:.0f} / 100 pkt</div>
+        <div class="otodom-kpi-lbl">Średni Indeks Inwestycyjny</div>
+        </div>""",
+        unsafe_allow_html=True,
+    )
+
+# ----------------- PRZEŁĄCZNIK WIDOKÓW (STYL "NA SPRZEDAŻ / NA WYNAJEM") -----------------
+tab_cards, tab_ranking, tab_analytics, tab_roi = st.tabs(
+    [
+        "Promowane okazje",
+        "Ranking inwestycji",
+        "Analityka rynkowa",
+        "Symulator ROI",
+    ]
+)
+
+# ==================== TAB 1: SIATKA 4 KART W STYLU OTODOM ====================
 with tab_cards:
     if filtered.empty:
-        st.warning("Brak ofert spełniających wybrane kryteria. Zmodyfikuj parametry w panelu bocznym.")
+        st.warning("Brak ofert spełniających wybrane kryteria. Poszerz zakresy w panelu bocznym.")
     else:
-        col_top1, col_top2 = st.columns([3, 1])
-        col_top1.markdown(f"#### Wyświetlanie {min(len(filtered), 36)} z {len(filtered)} ofert")
-        cards_limit = col_top2.selectbox("Liczba kart na stronie", [12, 24, 36, 60], index=1)
+        hdr_c1, hdr_c2 = st.columns([4, 1])
+        with hdr_c1:
+            st.markdown(
+                f"""
+                <div class="otodom-sec-header" style="margin-top: 4px; margin-bottom: 12px;">
+                    <h2 class="otodom-sec-title" style="font-size: 21px;">Wyróżnione ogłoszenia</h2>
+                    <span class="otodom-sec-link">Wyświetlono najlepsze {min(len(filtered), 40)} ofert</span>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+        with hdr_c2:
+            cards_limit = st.selectbox("Liczba ogłoszeń", [16, 28, 40, 64], index=1, label_visibility="collapsed")
 
         subset = filtered.head(cards_limit)
-        cols = st.columns(3)
+        cols = st.columns(4)
 
         for idx, (_, row) in enumerate(subset.iterrows()):
-            photo_url = get_photo_for_offer(row["property_fingerprint"])
-            bg_color, txt_color, badge_label = get_badge_style(row["clean_score"])
+            fallback_url = get_fallback_photo(row["property_fingerprint"])
+            raw_img = row.get("image_url")
+            photo_url = (
+                str(raw_img).strip()
+                if pd.notna(raw_img) and str(raw_img).strip().startswith("http")
+                else fallback_url
+            )
 
             price_fmt = f"{int(row['price_pln']):,}".replace(",", " ")
             sqm_fmt = f"{int(row['price_per_sqm']):,}".replace(",", " ")
-            nbp_fmt = f"{int(row['nbp_benchmark_sqm']):,}".replace(",", " ")
 
             vs_nbp = float(row["vs_nbp_benchmark_pct"] or 0)
-            nbp_color = "#10B981" if vs_nbp < 0 else "#EF4444"
             nbp_sign = "" if vs_nbp < 0 else "+"
+            nbp_color = "#008A5E" if vs_nbp < 0 else "#626D75"
 
-            card_html = f"""<div class="prop-card">
-<div class="prop-img-wrap">
-<img src="{photo_url}" class="prop-img" loading="lazy" />
-<div class="badge-score" style="background: {bg_color}; color: {txt_color};">{badge_label}</div>
-<div class="badge-city">{row['city']} • {row['district']}</div>
+            score_caps = f"{row['clean_score'].upper()} • SCORE {int(row['investment_rating'])}/100"
+            location_line = f"{row['city']}, {row['district']} — {row['title']}"
+
+            card_html = f"""<a href="{row['primary_offer_url']}" target="_blank" class="otodom-card-link">
+<div class="otodom-card">
+<div class="otodom-img-wrap">
+<img src="{photo_url}" onerror="this.onerror=null;this.src='{fallback_url}';" class="otodom-img" loading="lazy" />
 </div>
-<div class="prop-body">
-<div class="prop-title">{row['title']}</div>
-<div class="prop-price-row">
-<div class="prop-price-main">{price_fmt} zł</div>
-<div class="prop-price-sqm">{sqm_fmt} zł/m²</div>
+<div class="otodom-body">
+<div>
+<div class="otodom-price-line">
+<span class="otodom-price">{price_fmt} zł</span>
+<span class="otodom-sqm">{sqm_fmt} zł/m²</span>
 </div>
-<div class="prop-specs">
-<span class="spec-pill">{row['area_sqm']:.1f} m²</span>
-<span class="spec-pill">{int(row['rooms_count'])} pok.</span>
-<span class="spec-pill">Źródło: {row['listed_on_portals']}</span>
+<div class="otodom-location">{location_line}</div>
 </div>
-<div class="nbp-row">
-<span style="color: #6E6E73;">Benchmark NBP: {nbp_fmt} zł/m²</span>
-<span style="color: {nbp_color}; font-weight: 700;">{nbp_sign}{vs_nbp:.1f}% względem NBP</span>
+<div class="otodom-footer">
+<div class="otodom-agency-caps">{score_caps}</div>
+<div class="otodom-sub-meta">
+<span>{row['area_sqm']:.1f} m² • {int(row['rooms_count'])} pok.</span>
+<span style="color: {nbp_color}; font-weight: 600;">{nbp_sign}{vs_nbp:.1f}% vs NBP</span>
 </div>
-<a href="{row['primary_offer_url']}" target="_blank" class="prop-btn">Przejdź do oferty</a>
 </div>
-</div>"""
-            with cols[idx % 3]:
+</div>
+</div>
+</a>"""
+            with cols[idx % 4]:
                 st.markdown(card_html, unsafe_allow_html=True)
 
-with tab_charts:
-    st.markdown("#### Zestawienie średnich cen ofertowych za m² z benchmarkiem NBP")
-    city_summary = (
-        df.groupby("city", as_index=False)
-        .agg(
-            liczba_ofert=("property_fingerprint", "count"),
-            srednia_ofertowa=("price_per_sqm", "mean"),
-            benchmark_nbp=("nbp_benchmark_sqm", "first"),
-        )
-        .sort_values("srednia_ofertowa", ascending=False)
+# ==================== TAB 2: RANKING INWESTYCJI ====================
+with tab_ranking:
+    st.markdown(
+        """
+        <div class="otodom-sec-header">
+            <h2 class="otodom-sec-title" style="font-size: 21px;">Ranking TOP 100 okazji inwestycyjnych</h2>
+            <span class="otodom-sec-link">Szeregowanie według wielokryterialnego Indeksu Score (0–100 pkt)</span>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
-    fig_bar = px.bar(
-        city_summary,
-        x="city",
-        y=["srednia_ofertowa", "benchmark_nbp"],
-        barmode="group",
-        labels={"value": "Cena za m² w PLN", "city": "Miasto", "variable": "Wskaźnik"},
-        color_discrete_map={"srednia_ofertowa": "#1D1D1F", "benchmark_nbp": "#0071E3"},
-        height=460,
-    )
-    fig_bar.update_layout(
-        plot_bgcolor="#FFFFFF",
-        paper_bgcolor="#FFFFFF",
-        font=dict(family="Inter, sans-serif", size=12, color="#1D1D1F"),
-        margin=dict(l=20, r=20, t=30, b=20),
-    )
-    st.plotly_chart(fig_bar, use_container_width=True)
+    if not filtered.empty:
+        top_deals = filtered.sort_values(
+            ["investment_rating", "nbp_arbitrage_pln"], ascending=[False, False]
+        ).head(100).copy()
+        top_deals["rank"] = range(1, len(top_deals) + 1)
 
-    c_ch1, c_ch2 = st.columns(2)
-    with c_ch1:
-        st.markdown("##### Udział poszczególnych klas cenowych")
-        fig_pie = px.pie(
-            filtered,
-            names="clean_score",
-            hole=0.55,
-            color_discrete_sequence=["#10B981", "#0071E3", "#3A3A3C", "#86868B"],
+        st.dataframe(
+            top_deals[
+                [
+                    "rank",
+                    "investment_rating",
+                    "city",
+                    "district",
+                    "title",
+                    "area_sqm",
+                    "rooms_count",
+                    "price_pln",
+                    "price_per_sqm",
+                    "nbp_benchmark_sqm",
+                    "vs_nbp_benchmark_pct",
+                    "nbp_arbitrage_pln",
+                    "est_gross_yield_pct",
+                    "primary_offer_url",
+                ]
+            ],
+            column_config={
+                "rank": st.column_config.NumberColumn("Poz.", format="#%d", width="small"),
+                "investment_rating": st.column_config.ProgressColumn(
+                    "Indeks Score", min_value=0, max_value=100, format="%d pkt"
+                ),
+                "city": "Miasto",
+                "district": "Dzielnica",
+                "title": st.column_config.TextColumn("Tytuł oferty", width="medium"),
+                "area_sqm": st.column_config.NumberColumn("Metraż", format="%.1f m²"),
+                "rooms_count": st.column_config.NumberColumn("Pokoje", format="%d"),
+                "price_pln": st.column_config.NumberColumn("Cena całkowita", format="%d zł"),
+                "price_per_sqm": st.column_config.NumberColumn("Cena za m²", format="%d zł"),
+                "nbp_benchmark_sqm": st.column_config.NumberColumn("Próg NBP", format="%d zł"),
+                "vs_nbp_benchmark_pct": st.column_config.NumberColumn("Odchylenie NBP", format="%.1f%%"),
+                "nbp_arbitrage_pln": st.column_config.NumberColumn("Dyskonto PLN", format="%d zł"),
+                "est_gross_yield_pct": st.column_config.NumberColumn("Szac. ROI najmu", format="%.2f%%"),
+                "primary_offer_url": st.column_config.LinkColumn("Ogłoszenie", display_text="Otwórz ofertę"),
+            },
+            hide_index=True,
+            use_container_width=True,
+            height=450,
         )
-        fig_pie.update_layout(paper_bgcolor="#FFFFFF", margin=dict(l=20, r=20, t=20, b=20))
-        st.plotly_chart(fig_pie, use_container_width=True)
 
-    with c_ch2:
-        st.markdown("##### Rozkład ceny za m² względem powierzchni")
-        sample_scatter = filtered.head(800)
-        fig_scatter = px.scatter(
-            sample_scatter,
-            x="area_sqm",
-            y="price_per_sqm",
-            color="city",
-            hover_data=["title", "price_pln", "district"],
-            labels={"area_sqm": "Powierzchnia w m²", "price_per_sqm": "Cena za m² w PLN"},
+    st.write("")
+    r_col1, r_col2 = st.columns(2)
+
+    with r_col1:
+        st.markdown("##### Ranking miast według udziału okazji poniżej progu NBP")
+        city_rank = (
+            df.groupby("city", as_index=False)
+            .agg(
+                liczba_ofert=("property_fingerprint", "count"),
+                okazje_nbp=("clean_score", lambda x: (x == "Okazja inwestycyjna").sum()),
+                mediana_m2=("price_per_sqm", "median"),
+                prog_nbp=("nbp_benchmark_sqm", "first"),
+                sredni_yield=("est_gross_yield_pct", "mean"),
+            )
         )
-        fig_scatter.update_layout(
+        city_rank["udzial_okazji_pct"] = np.round((city_rank["okazje_nbp"] / city_rank["liczba_ofert"]) * 100, 1)
+        city_rank = city_rank.sort_values("udzial_okazji_pct", ascending=False)
+
+        st.dataframe(
+            city_rank[
+                ["city", "liczba_ofert", "okazje_nbp", "udzial_okazji_pct", "mediana_m2", "prog_nbp", "sredni_yield"]
+            ],
+            column_config={
+                "city": "Miasto",
+                "liczba_ofert": st.column_config.NumberColumn("Pula ofert", format="%d"),
+                "okazje_nbp": st.column_config.NumberColumn("Liczba okazji", format="%d"),
+                "udzial_okazji_pct": st.column_config.ProgressColumn(
+                    "Udział okazji", min_value=0, max_value=100, format="%.1f%%"
+                ),
+                "mediana_m2": st.column_config.NumberColumn("Mediana m²", format="%d zł"),
+                "prog_nbp": st.column_config.NumberColumn("Benchmark NBP", format="%d zł"),
+                "sredni_yield": st.column_config.NumberColumn("Śr. Yield", format="%.2f%%"),
+            },
+            hide_index=True,
+            use_container_width=True,
+            height=390,
+        )
+
+    with r_col2:
+        st.markdown("##### Ranking dzielnic o najwyższym potencjale (min. 5 ofert)")
+        if not filtered.empty:
+            dist_rank = (
+                filtered.groupby(["city", "district"], as_index=False)
+                .agg(
+                    liczba_ofert=("property_fingerprint", "count"),
+                    min_m2=("price_per_sqm", "min"),
+                    mediana_m2=("price_per_sqm", "median"),
+                    sredni_score=("investment_rating", "mean"),
+                )
+            )
+            dist_rank = dist_rank[dist_rank["liczba_ofert"] >= 5].sort_values("sredni_score", ascending=False).head(30)
+            st.dataframe(
+                dist_rank,
+                column_config={
+                    "city": "Miasto",
+                    "district": "Dzielnica",
+                    "liczba_ofert": st.column_config.NumberColumn("Oferty", format="%d"),
+                    "min_m2": st.column_config.NumberColumn("Najtańszy m²", format="%d zł"),
+                    "mediana_m2": st.column_config.NumberColumn("Mediana m²", format="%d zł"),
+                    "sredni_score": st.column_config.ProgressColumn(
+                        "Średni Score", min_value=0, max_value=100, format="%.0f pkt"
+                    ),
+                },
+                hide_index=True,
+                use_container_width=True,
+                height=390,
+            )
+
+# ==================== TAB 3: ANALITYKA RYNKOWA ====================
+with tab_analytics:
+    if filtered.empty:
+        st.info("Brak danych do wygenerowania rozkładów statystycznych.")
+    else:
+        st.markdown(
+            """
+            <div class="otodom-sec-header">
+                <h2 class="otodom-sec-title" style="font-size: 21px;">Struktura cenowa i rozkład percentylowy</h2>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        p10, p25, p50, p75, p90 = np.percentile(filtered["price_per_sqm"], [10, 25, 50, 75, 90])
+
+        pc1, pc2, pc3, pc4, pc5 = st.columns(5)
+        for col_obj, p_lbl, p_val in [
+            (pc1, "10. Percentyl (Najtańsze 10%)", p10),
+            (pc2, "25. Percentyl (Dolny kwartyl)", p25),
+            (pc3, "50. Percentyl (Mediana rynku)", p50),
+            (pc4, "75. Percentyl (Górny kwartyl)", p75),
+            (pc5, "90. Percentyl (Segment top 10%)", p90),
+        ]:
+            with col_obj:
+                st.markdown(
+                    f"""<div class="otodom-kpi">
+                    <div class="otodom-kpi-val" style="font-size: 19px;">{p_val:,.0f} zł/m²</div>
+                    <div class="otodom-kpi-lbl">{p_lbl}</div>
+                    </div>""".replace(",", " "),
+                    unsafe_allow_html=True,
+                )
+
+        ch_row1_1, ch_row1_2 = st.columns(2)
+
+        with ch_row1_1:
+            st.markdown("##### Rozkład stawek m² względem średniego progu NBP")
+            fig_hist = px.histogram(
+                filtered,
+                x="price_per_sqm",
+                nbins=45,
+                color_discrete_sequence=["#111E24"],
+                labels={"price_per_sqm": "Cena za m² (PLN)", "count": "Liczba ofert"},
+                height=370,
+            )
+            mean_nbp_filtered = filtered["nbp_benchmark_sqm"].mean()
+            fig_hist.add_vline(
+                x=mean_nbp_filtered,
+                line_dash="dash",
+                line_color="#008A5E",
+                annotation_text=f"Próg NBP ({mean_nbp_filtered:.0f} zł)",
+                annotation_position="top right",
+            )
+            fig_hist.update_layout(
+                plot_bgcolor="#FFFFFF",
+                paper_bgcolor="#FFFFFF",
+                margin=dict(l=20, r=20, t=20, b=20),
+            )
+            st.plotly_chart(fig_hist, use_container_width=True)
+
+        with ch_row1_2:
+            st.markdown("##### Mediana zł/m² według liczby pokoi i powierzchni")
+            heat_df = filtered.copy()
+            heat_df["area_bucket"] = pd.cut(
+                heat_df["area_sqm"],
+                bins=[0, 35, 50, 65, 85, 500],
+                labels=["do 35 m²", "35–50 m²", "50–65 m²", "65–85 m²", "powyżej 85 m²"],
+            )
+            heat_df["rooms_clipped"] = heat_df["rooms_count"].clip(1, 5)
+            pivot_table = heat_df.pivot_table(
+                index="rooms_clipped",
+                columns="area_bucket",
+                values="price_per_sqm",
+                aggfunc="median",
+                observed=False,
+            )
+            fig_heat = px.imshow(
+                pivot_table,
+                text_auto=".0f",
+                aspect="auto",
+                color_continuous_scale="Greys",
+                labels=dict(x="Przedział metrażu", y="Liczba pokoi", color="Mediana zł/m²"),
+                height=370,
+            )
+            fig_heat.update_layout(
+                plot_bgcolor="#FFFFFF",
+                paper_bgcolor="#FFFFFF",
+                margin=dict(l=20, r=20, t=20, b=20),
+            )
+            st.plotly_chart(fig_heat, use_container_width=True)
+
+        st.markdown("##### Zestawienie średnich stawek ofertowych z benchmarkiem NBP (30 miast)")
+        city_summary = (
+            df.groupby("city", as_index=False)
+            .agg(
+                srednia_ofertowa=("price_per_sqm", "mean"),
+                benchmark_nbp=("nbp_benchmark_sqm", "first"),
+            )
+            .sort_values("srednia_ofertowa", ascending=False)
+        )
+        fig_bar = px.bar(
+            city_summary,
+            x="city",
+            y=["srednia_ofertowa", "benchmark_nbp"],
+            barmode="group",
+            labels={"value": "Stawka za m² (PLN)", "city": "Miasto", "variable": "Kategoria"},
+            color_discrete_map={"srednia_ofertowa": "#111E24", "benchmark_nbp": "#008A5E"},
+            height=420,
+        )
+        fig_bar.update_layout(
             plot_bgcolor="#FFFFFF",
             paper_bgcolor="#FFFFFF",
             margin=dict(l=20, r=20, t=20, b=20),
         )
-        st.plotly_chart(fig_scatter, use_container_width=True)
+        st.plotly_chart(fig_bar, use_container_width=True)
 
-with tab_drops:
-    st.markdown("#### Zarejestrowane korekty cenowe w modelu SCD Type 2")
+# ==================== TAB 4: SYMULATOR ROI & HISTORIA CEN ====================
+with tab_roi:
+    st.markdown(
+        """
+        <div class="otodom-sec-header">
+            <h2 class="otodom-sec-title" style="font-size: 21px;">Kalkulator rentowności inwestycji</h2>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    if not filtered.empty:
+        sim_options = filtered.head(50).copy()
+        sim_options["label"] = (
+            sim_options["city"]
+            + ", "
+            + sim_options["district"]
+            + " — "
+            + sim_options["area_sqm"].astype(str)
+            + " m² — "
+            + sim_options["price_pln"].astype(int).astype(str)
+            + " zł (Score: "
+            + sim_options["investment_rating"].astype(str)
+            + "/100)"
+        )
+
+        selected_label = st.selectbox("Wybierz nieruchomość do symulacji:", sim_options["label"])
+        chosen_row = sim_options[sim_options["label"] == selected_label].iloc[0]
+
+        s_col1, s_col2, s_col3, s_col4 = st.columns(4)
+        reno_per_sqm = s_col1.slider("Remont i wykończenie (zł/m²)", 0, 5000, 1200, step=100)
+        rent_per_sqm = s_col2.slider("Stawka najmu (zł/m²/mies.)", 30, 120, 55, step=5)
+        downpayment_pct = s_col3.slider("Wkład własny (%)", 10, 100, 20, step=5)
+        interest_rate = s_col4.slider("Oprocentowanie kredytu (%)", 4.0, 10.0, 7.2, step=0.1)
+
+        purchase_price = float(chosen_row["price_pln"])
+        area_val = float(chosen_row["area_sqm"])
+        city_avg_valuation = float(chosen_row["city_avg_sqm"]) * area_val
+
+        pcc_notary_cost = purchase_price * 0.03
+        reno_total = area_val * reno_per_sqm
+        total_invested_capital = purchase_price + pcc_notary_cost + reno_total
+
+        monthly_gross_rent = area_val * rent_per_sqm
+        annual_net_rent = (monthly_gross_rent * 11) * 0.915
+        net_roi_pct = (annual_net_rent / total_invested_capital) * 100
+
+        loan_amount = purchase_price * (1 - downpayment_pct / 100.0)
+        if loan_amount > 0:
+            r_m = (interest_rate / 100.0) / 12.0
+            monthly_installment = loan_amount * (r_m * (1 + r_m) ** 300) / (((1 + r_m) ** 300) - 1)
+        else:
+            monthly_installment = 0.0
+
+        monthly_cashflow = (annual_net_rent / 12.0) - monthly_installment
+        flip_potential_pln = city_avg_valuation - total_invested_capital
+
+        res1, res2, res3, res4 = st.columns(4)
+        with res1:
+            st.markdown(
+                f"""<div class="otodom-kpi">
+                <div class="otodom-kpi-val">{total_invested_capital:,.0f} zł</div>
+                <div class="otodom-kpi-lbl">Kapitał całkowity (Zakup + PCC + Remont)</div>
+                </div>""".replace(",", " "),
+                unsafe_allow_html=True,
+            )
+        with res2:
+            st.markdown(
+                f"""<div class="otodom-kpi">
+                <div class="otodom-kpi-val" style="color: #008A5E;">{net_roi_pct:.2f}%</div>
+                <div class="otodom-kpi-lbl">ROI netto z najmu ({monthly_gross_rent:,.0f} zł/mies.)</div>
+                </div>""".replace(",", " "),
+                unsafe_allow_html=True,
+            )
+        with res3:
+            cf_color = "#008A5E" if monthly_cashflow >= 0 else "#D9381E"
+            st.markdown(
+                f"""<div class="otodom-kpi">
+                <div class="otodom-kpi-val" style="color: {cf_color};">{monthly_cashflow:,.0f} zł/m-c</div>
+                <div class="otodom-kpi-lbl">Cashflow netto (Rata: {monthly_installment:,.0f} zł)</div>
+                </div>""".replace(",", " "),
+                unsafe_allow_html=True,
+            )
+        with res4:
+            fl_color = "#008A5E" if flip_potential_pln >= 0 else "#D9381E"
+            st.markdown(
+                f"""<div class="otodom-kpi">
+                <div class="otodom-kpi-val" style="color: {fl_color};">{flip_potential_pln:,.0f} zł</div>
+                <div class="otodom-kpi-lbl">Potencjał flipu do średniej rynkowej</div>
+                </div>""".replace(",", " "),
+                unsafe_allow_html=True,
+            )
+
+    st.markdown("##### Historia zmian cen (SCD Type 2)")
     drops_df = df[df["price_change_pln"].notna() & (df["price_change_pln"] != 0)].copy()
     if drops_df.empty:
-        st.info("W bieżącym zrzucie wszystkie oferty posiadają pierwszy odczyt bazowy. Kolejne uruchomienia ekstraktora wykażą różnice cenowe.")
+        st.info("Wszystkie oferty w bazie posiadają pierwszy odczyt bazowy.")
     else:
         st.dataframe(
             drops_df[

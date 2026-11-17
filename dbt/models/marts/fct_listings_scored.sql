@@ -3,7 +3,7 @@ WITH latest_per_url AS (
 ),
 
 with_fingerprint AS (
-    SELECT l.*, s.property_fingerprint
+    SELECT l.*, s.property_fingerprint, s.image_url
     FROM latest_per_url l
     JOIN {{ ref('stg_listings') }} s
       ON l.offer_url = s.offer_url AND l.valid_from = s.scraped_at
@@ -32,6 +32,7 @@ deduplicated AS (
         wf.price_per_sqm,
         wf.price_change_pln,
         wf.price_change_pct,
+        wf.image_url,
         wf.valid_from AS last_scraped_at,
         pa.portal_listings_count,
         pa.listed_on_portals,
@@ -111,6 +112,7 @@ SELECT
         WHEN price_per_sqm <= city_avg_sqm * 1.05 THEN 'CENA RYNKOWA'
         ELSE 'PRZEPŁACONA / PREMIUM'
     END AS investment_score,
+    image_url,
     primary_offer_url,
     last_scraped_at
 FROM market_benchmarks

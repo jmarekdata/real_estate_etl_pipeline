@@ -13,23 +13,24 @@ extracted AS (
         source_portal,
         offer_url,
         TRIM(title) AS title,
-        -- Wyciągamy cenę z kolumny price_raw, a jeśli było 'Brak', szukamy jej w surowym payloadzie
         COALESCE(
             NULLIF(REGEXP_REPLACE(price_raw, '[^0-9]', '', 'g'), '')::NUMERIC(12, 2),
             NULLIF(REGEXP_REPLACE((REGEXP_MATCH(raw_payload, '(\d[\d\s\xa0]{4,10})\s*zł'))[1], '[^0-9]', '', 'g'), '')::NUMERIC(12, 2)
         ) AS price_pln,
-        -- Wyciągamy metraż z area_raw, a jeśli było 'Brak', szukamy m2 w tytule lub payloadzie
         COALESCE(
             NULLIF(REPLACE(REGEXP_REPLACE(area_raw, '[^0-9.,]', '', 'g'), ',', '.'), '')::NUMERIC(8, 2),
             NULLIF(REPLACE((REGEXP_MATCH(title || ' ' || raw_payload, '(\d{2,3}(?:[.,]\d{1,2})?)\s*m[²2]'))[1], ',', '.'), '')::NUMERIC(8, 2)
         ) AS area_sqm,
-        -- Wyciągamy liczbę pokoi
         COALESCE(
             NULLIF(REGEXP_REPLACE(rooms_raw, '[^0-9]', '', 'g'), '')::INT,
             NULLIF((REGEXP_MATCH(title || ' ' || raw_payload, '(\d)\s*(?:poko|-poko)'))[1], '')::INT,
             2
         ) AS rooms_count,
         location_raw,
+        COALESCE(
+            NULLIF(TRIM(image_url), ''),
+            (REGEXP_MATCH(raw_payload, '(https://ireland\.apollo\.olxcdn\.com/[^"''\s]+)'))[1]
+        ) AS image_url,
         CASE
             WHEN location_raw ILIKE '%Warszawa%' OR offer_url ILIKE '%warszawa%' THEN 'Warszawa'
             WHEN location_raw ILIKE '%Kraków%' OR offer_url ILIKE '%krakow%' THEN 'Kraków'
@@ -75,7 +76,6 @@ extracted AS (
 SELECT
     *,
     ROUND(price_pln / NULLIF(area_sqm, 0), 2) AS price_per_sqm,
-    -- Precyzyjny klucz MD5: skleja duplikaty międzyportalowe (Otodom/OLX), ale nie wycina różnych mieszkań o tym samym metrażu
     MD5(
         LOWER(city) || '|' ||
         LOWER(district) || '|' ||
