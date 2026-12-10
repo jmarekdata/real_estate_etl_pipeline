@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: stg_listings
+    description: "Warstwa Staging: oczyszczone, otypowane i wzbogacone oferty z surowego zrzutu HTML/JSON."
+    columns:
+      - name: raw_id
+        tests:
+          - not_null
+      - name: offer_url
+        tests:
+          - not_null
+      - name: price_pln
+        tests:
+          - not_null
+      - name: area_sqm
+        tests:
+          - not_null
+      - name: property_fingerprint
+        tests:
+          - not_null
+
+  - name: dim_price_history
+    description: "Wymiar wolnozmienny SCD Type 2 śledzący historię zmian cen poszczególnych adresów URL."
+    columns:
+      - name: offer_url
+        tests:
+          - not_null
+      - name: valid_from
+        tests:
+          - not_null
+      - name: is_current
+        tests:
+          - not_null
+
+  - name: fct_listings_scored
+    description: "Tabela faktów zawierająca zdeduplikowane nieruchomości wraz z wyceną względem NBP i Indeksem Inwestycyjnym 0-100."
+    columns:
+      - name: property_fingerprint
+        tests:
+          - unique
+          - not_null
+      - name: city
+        tests:
+          - not_null
+      - name: price_per_sqm
+        tests:
+          - not_null
+      - name: investment_rating
+        tests:
+          - not_null
+      - name: investment_score
+        tests:
+          - not_null
+          - accepted_values:
+              values:
+                - 'OKAZJA INWESTYCYJNA (Poniżej NBP)'
+                - 'PONIŻEJ ŚREDNIEJ MIASTA'
+                - 'CENA RYNKOWA'
+                - 'PRZEPŁACONA / PREMIUM'

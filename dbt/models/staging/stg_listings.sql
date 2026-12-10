@@ -59,13 +59,42 @@ extracted AS (
             WHEN location_raw ILIKE '%Opole%' OR offer_url ILIKE '%opole%' THEN 'Opole'
             ELSE 'Łódź'
         END AS city,
-        COALESCE(
-            NULLIF(TRIM(SPLIT_PART(location_raw, ',', 2)), ''),
-            'Centrum'
-        ) AS district,
+        CASE
+            WHEN ARRAY_LENGTH(STRING_TO_ARRAY(location_raw, ','), 1) >= 3
+                THEN TRIM(SPLIT_PART(location_raw, ',', 2))
+            WHEN ARRAY_LENGTH(STRING_TO_ARRAY(location_raw, ','), 1) = 2
+                THEN TRIM(SPLIT_PART(location_raw, ',', 1))
+            ELSE 'Centrum'
+        END AS raw_district,
         raw_payload,
         scraped_at
     FROM raw_source
+),
+
+cleaned AS (
+    SELECT
+        raw_id,
+        source_portal,
+        offer_url,
+        title,
+        price_pln,
+        area_sqm,
+        rooms_count,
+        location_raw,
+        image_url,
+        city,
+        CASE
+            WHEN raw_district IS NULL OR raw_district = '' OR LOWER(raw_district) = LOWER(city)
+                THEN 'Centrum'
+            ELSE raw_district
+        END AS district,
+        raw_payload,
+        scraped_at
+    FROM extracted
+    WHERE price_pln IS NOT NULL
+      AND price_pln > 50000
+      AND area_sqm IS NOT NULL
+      AND area_sqm BETWEEN 10 AND 500
 )
 
 SELECT
@@ -78,8 +107,4 @@ SELECT
         COALESCE(rooms_count, 0)::TEXT || '|' ||
         ROUND(price_pln, -2)::TEXT
     ) AS property_fingerprint
-FROM extracted
-WHERE price_pln IS NOT NULL
-  AND price_pln > 50000
-  AND area_sqm IS NOT NULL
-  AND area_sqm BETWEEN 10 AND 500
+FROM cleaned

@@ -6,14 +6,6 @@ import plotly.express as px
 import psycopg2
 import streamlit as st
 
-# Konfiguracja motywu pod kolorystykę Otodom (#111E24 / #F4F6F8)
-os.makedirs(".streamlit", exist_ok=True)
-with open(".streamlit/config.toml", "w", encoding="utf-8") as f:
-    f.write(
-        '[theme]\nprimaryColor="#111E24"\nbackgroundColor="#F4F6F8"\n'
-        'secondaryBackgroundColor="#FFFFFF"\ntextColor="#111E24"\nfont="sans serif"\n'
-    )
-
 st.set_page_config(
     page_title="Real Estate Intelligence",
     layout="wide",
@@ -85,7 +77,6 @@ header[data-testid="stHeader"] {
     max-width: 1440px !important;
 }
 
-/* ----------------- PANEL BOCZNY (LIGHT OTODOM FILTER BAR) ----------------- */
 section[data-testid="stSidebar"] {
     background-color: #FFFFFF !important;
     border-right: 1px solid #E8ECEF !important;
@@ -207,7 +198,6 @@ section[data-testid="stSidebar"] .stButton > button:hover {
     border-color: #111E24 !important;
 }
 
-/* ----------------- NAGŁÓWKI SEKCJI W STYLU OTODOM ----------------- */
 .otodom-sec-header {
     display: flex;
     align-items: baseline;
@@ -233,7 +223,6 @@ section[data-testid="stSidebar"] .stButton > button:hover {
     opacity: 0.75;
 }
 
-/* ----------------- ZAKŁADKI JAK PRZEŁĄCZNIK "NA SPRZEDAŻ / NA WYNAJEM" ----------------- */
 div[data-testid="stTabs"] div[data-baseweb="tab-list"] {
     gap: 0px !important;
     background-color: transparent !important;
@@ -273,7 +262,6 @@ div[data-testid="stTabs"] div[data-baseweb="tab-highlight"] {
     display: none !important;
 }
 
-/* ----------------- LEKKIE KAFELKI KPI ----------------- */
 .otodom-kpi {
     background: #FFFFFF;
     border-radius: 8px;
@@ -296,7 +284,6 @@ div[data-testid="stTabs"] div[data-baseweb="tab-highlight"] {
     color: #626D75;
 }
 
-/* ----------------- KARTA OGŁOSZENIA 1:1 OTODOM ----------------- */
 a.otodom-card-link {
     text-decoration: none !important;
     color: inherit !important;
@@ -419,11 +406,11 @@ def get_fallback_photo(fingerprint: str) -> str:
 @st.cache_data(ttl=300)
 def load_data():
     conn = psycopg2.connect(
-        host="localhost",
-        port="5432",
-        dbname="real_estate",
-        user="admin",
-        password="adminpassword",
+        host=os.getenv("DB_HOST", "localhost"),
+        port=os.getenv("DB_PORT", "5432"),
+        dbname=os.getenv("DB_NAME", "real_estate"),
+        user=os.getenv("DB_USER", "admin"),
+        password=os.getenv("DB_PASSWORD", "adminpassword"),
     )
     query = "SELECT * FROM analytical.fct_listings_scored ORDER BY vs_nbp_benchmark_pct ASC"
     df = pd.read_sql(query, conn)
@@ -433,23 +420,6 @@ def load_data():
         df["image_url"] = None
 
     df["clean_score"] = df["investment_score"].map(SCORE_LABELS_MAP).fillna("Cena rynkowa")
-
-    nbp_component = np.clip(60 - (df["vs_nbp_benchmark_pct"].fillna(0) * 1.8), 0, 100)
-    city_component = np.clip(55 - (df["vs_city_avg_pct"].fillna(0) * 1.6), 0, 100)
-    liquidity_component = np.where(
-        df["area_sqm"].between(35, 62) & df["rooms_count"].isin([2, 3]),
-        95,
-        np.where(df["area_sqm"].between(25, 80), 80, 60),
-    )
-    drop_bonus = np.where(df["price_change_pln"].fillna(0) < 0, 10, 0)
-
-    raw_rating = (0.45 * nbp_component) + (0.35 * city_component) + (0.20 * liquidity_component) + drop_bonus
-    df["investment_rating"] = np.clip(np.round(raw_rating), 1, 99).astype(int)
-    df["nbp_arbitrage_pln"] = np.round((df["nbp_benchmark_sqm"] - df["price_per_sqm"]) * df["area_sqm"], 0)
-
-    est_rent_sqm = np.clip(df["nbp_benchmark_sqm"] * 0.0058, 38, 95)
-    df["est_gross_yield_pct"] = np.round(((est_rent_sqm * df["area_sqm"] * 12) / df["price_pln"]) * 100, 2)
-
     return df
 
 
@@ -469,7 +439,6 @@ def reset_filters():
     st.session_state["f_sort"] = "Indeks inwestycyjny (od najwyższego)"
 
 
-# ----------------- PANEL BOCZNY -----------------
 with st.sidebar:
     st.markdown(
         """
@@ -582,7 +551,6 @@ with st.sidebar:
         key="f_sort",
     )
 
-# ----------------- FILTROWANIE -----------------
 filtered = df.copy()
 
 if selected_cities:
@@ -649,7 +617,6 @@ with st.sidebar:
     )
     st.button("Wyczyść filtry", on_click=reset_filters)
 
-# ----------------- GÓRNE PODSUMOWANIE (LEKKI STYL OTODOM) -----------------
 total_offers = len(filtered)
 avg_sqm = filtered["price_per_sqm"].mean() if not filtered.empty else 0
 median_price = filtered["price_pln"].median() if not filtered.empty else 0
@@ -700,7 +667,6 @@ with k4:
         unsafe_allow_html=True,
     )
 
-# ----------------- PRZEŁĄCZNIK WIDOKÓW (STYL "NA SPRZEDAŻ / NA WYNAJEM") -----------------
 tab_cards, tab_ranking, tab_analytics, tab_roi = st.tabs(
     [
         "Promowane okazje",
@@ -710,7 +676,6 @@ tab_cards, tab_ranking, tab_analytics, tab_roi = st.tabs(
     ]
 )
 
-# ==================== TAB 1: SIATKA 4 KART W STYLU OTODOM ====================
 with tab_cards:
     if filtered.empty:
         st.warning("Brak ofert spełniających wybrane kryteria. Poszerz zakresy w panelu bocznym.")
@@ -777,7 +742,6 @@ with tab_cards:
             with cols[idx % 4]:
                 st.markdown(card_html, unsafe_allow_html=True)
 
-# ==================== TAB 2: RANKING INWESTYCJI ====================
 with tab_ranking:
     st.markdown(
         """
@@ -905,7 +869,6 @@ with tab_ranking:
                 height=390,
             )
 
-# ==================== TAB 3: ANALITYKA RYNKOWA ====================
 with tab_analytics:
     if filtered.empty:
         st.info("Brak danych do wygenerowania rozkładów statystycznych.")
@@ -1020,7 +983,6 @@ with tab_analytics:
         )
         st.plotly_chart(fig_bar, use_container_width=True)
 
-# ==================== TAB 4: SYMULATOR ROI & HISTORIA CEN ====================
 with tab_roi:
     st.markdown(
         """

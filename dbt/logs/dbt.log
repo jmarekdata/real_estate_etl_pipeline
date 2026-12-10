@@ -3218,3 +3218,1980 @@ drop table if exists "real_estate"."analytical"."fct_listings_scored__dbt_backup
 [0m03:43:22.375885 [debug] [MainThread]: Command `dbt run` succeeded at 03:43:22.375749 after 5.21 seconds
 [0m03:43:22.376881 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7e760c3e9310>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7e760d634d10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7e7610bca410>]}
 [0m03:43:22.377834 [debug] [MainThread]: Flushing usage events
+[0m11:22:30.634130 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7faecf9dfb10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7faed0bd92d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7faecf998f90>]}
+
+
+============================== 11:22:30.642055 | ad4c21d4-34ce-428c-ae3c-9dd51a6ce663 ==============================
+[0m11:22:30.642055 [info ] [MainThread]: Running with dbt=1.7.20
+[0m11:22:30.643523 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'log_cache_events': 'False', 'write_json': 'True', 'partial_parse': 'True', 'cache_selected_only': 'False', 'warn_error': 'None', 'fail_fast': 'False', 'debug': 'False', 'log_path': '/usr/app/dbt/logs', 'profiles_dir': '.', 'version_check': 'True', 'use_colors': 'True', 'use_experimental_parser': 'False', 'no_print': 'None', 'quiet': 'False', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'invocation_command': 'dbt run --profiles-dir .', 'static_parser': 'True', 'introspect': 'True', 'target_path': 'None', 'log_format': 'default', 'send_anonymous_usage_stats': 'True'}
+[0m11:22:30.644876 [info ] [MainThread]: This version of dbt is deprecated and no longer receives regular patches, including for known bugs. We recommend upgrading to a newer supported version of dbt: https://docs.getdbt.com/docs/dbt-versions
+[0m11:22:30.646243 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecated_version_invocation', 'label': 'ad4c21d4-34ce-428c-ae3c-9dd51a6ce663', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7faecf9f2890>]}
+[0m11:22:30.817321 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'ad4c21d4-34ce-428c-ae3c-9dd51a6ce663', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7faecfc90d90>]}
+[0m11:22:30.870542 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'ad4c21d4-34ce-428c-ae3c-9dd51a6ce663', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7faecfbc7b50>]}
+[0m11:22:30.872578 [info ] [MainThread]: Registered adapter: postgres=1.7.20
+[0m11:22:30.886872 [debug] [MainThread]: checksum: e60e9a7db60717b27391e9fcca7ffc2f1c59992fad004fb73a09489fe7f93d3f, vars: {}, profile: , target: , version: 1.7.20
+[0m11:22:31.054819 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m11:22:31.056038 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m11:22:31.062603 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'ad4c21d4-34ce-428c-ae3c-9dd51a6ce663', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7faecdaded10>]}
+[0m11:22:31.124662 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'ad4c21d4-34ce-428c-ae3c-9dd51a6ce663', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7faecdb7ccd0>]}
+[0m11:22:31.126235 [info ] [MainThread]: Found 3 models, 1 source, 0 exposures, 0 metrics, 401 macros, 0 groups, 0 semantic models
+[0m11:22:31.127712 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'ad4c21d4-34ce-428c-ae3c-9dd51a6ce663', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7faecdb67310>]}
+[0m11:22:31.130888 [info ] [MainThread]: 
+[0m11:22:31.133081 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m11:22:31.136522 [debug] [ThreadPool]: Acquiring new postgres connection 'list_real_estate'
+[0m11:22:31.148700 [debug] [ThreadPool]: Using postgres connection "list_real_estate"
+[0m11:22:31.149966 [debug] [ThreadPool]: On list_real_estate: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "connection_name": "list_real_estate"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m11:22:31.151120 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m11:22:31.171379 [debug] [ThreadPool]: SQL status: SELECT 6 in 0.0 seconds
+[0m11:22:31.173458 [debug] [ThreadPool]: On list_real_estate: Close
+[0m11:22:31.176208 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_real_estate, now list_real_estate_analytical)
+[0m11:22:31.182558 [debug] [ThreadPool]: Using postgres connection "list_real_estate_analytical"
+[0m11:22:31.183753 [debug] [ThreadPool]: On list_real_estate_analytical: BEGIN
+[0m11:22:31.184757 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m11:22:31.195857 [debug] [ThreadPool]: SQL status: BEGIN in 0.0 seconds
+[0m11:22:31.197176 [debug] [ThreadPool]: Using postgres connection "list_real_estate_analytical"
+[0m11:22:31.198327 [debug] [ThreadPool]: On list_real_estate_analytical: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "connection_name": "list_real_estate_analytical"} */
+select
+      'real_estate' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'analytical'
+    union all
+    select
+      'real_estate' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'analytical'
+    union all
+    select
+      'real_estate' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'analytical'
+  
+[0m11:22:31.206621 [debug] [ThreadPool]: SQL status: SELECT 3 in 0.0 seconds
+[0m11:22:31.208699 [debug] [ThreadPool]: On list_real_estate_analytical: ROLLBACK
+[0m11:22:31.209924 [debug] [ThreadPool]: On list_real_estate_analytical: Close
+[0m11:22:31.217263 [debug] [MainThread]: Using postgres connection "master"
+[0m11:22:31.218672 [debug] [MainThread]: On master: BEGIN
+[0m11:22:31.219934 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m11:22:31.229506 [debug] [MainThread]: SQL status: BEGIN in 0.0 seconds
+[0m11:22:31.230831 [debug] [MainThread]: Using postgres connection "master"
+[0m11:22:31.232164 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "connection_name": "master"} */
+with relation as (
+        select
+            pg_rewrite.ev_class as class,
+            pg_rewrite.oid as id
+        from pg_rewrite
+    ),
+    class as (
+        select
+            oid as id,
+            relname as name,
+            relnamespace as schema,
+            relkind as kind
+        from pg_class
+    ),
+    dependency as (
+        select distinct
+            pg_depend.objid as id,
+            pg_depend.refobjid as ref
+        from pg_depend
+    ),
+    schema as (
+        select
+            pg_namespace.oid as id,
+            pg_namespace.nspname as name
+        from pg_namespace
+        where nspname != 'information_schema' and nspname not like 'pg\_%'
+    ),
+    referenced as (
+        select
+            relation.id AS id,
+            referenced_class.name ,
+            referenced_class.schema ,
+            referenced_class.kind
+        from relation
+        join class as referenced_class on relation.class=referenced_class.id
+        where referenced_class.kind in ('r', 'v', 'm')
+    ),
+    relationships as (
+        select
+            referenced.name as referenced_name,
+            referenced.schema as referenced_schema_id,
+            dependent_class.name as dependent_name,
+            dependent_class.schema as dependent_schema_id,
+            referenced.kind as kind
+        from referenced
+        join dependency on referenced.id=dependency.id
+        join class as dependent_class on dependency.ref=dependent_class.id
+        where
+            (referenced.name != dependent_class.name or
+             referenced.schema != dependent_class.schema)
+    )
+
+    select
+        referenced_schema.name as referenced_schema,
+        relationships.referenced_name as referenced_name,
+        dependent_schema.name as dependent_schema,
+        relationships.dependent_name as dependent_name
+    from relationships
+    join schema as dependent_schema on relationships.dependent_schema_id=dependent_schema.id
+    join schema as referenced_schema on relationships.referenced_schema_id=referenced_schema.id
+    group by referenced_schema, referenced_name, dependent_schema, dependent_name
+    order by referenced_schema, referenced_name, dependent_schema, dependent_name;
+[0m11:22:31.239531 [debug] [MainThread]: SQL status: SELECT 1 in 0.0 seconds
+[0m11:22:31.241818 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'ad4c21d4-34ce-428c-ae3c-9dd51a6ce663', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7faecf9a7b50>]}
+[0m11:22:31.243084 [debug] [MainThread]: On master: ROLLBACK
+[0m11:22:31.244483 [debug] [MainThread]: Using postgres connection "master"
+[0m11:22:31.245720 [debug] [MainThread]: On master: BEGIN
+[0m11:22:31.247412 [debug] [MainThread]: SQL status: BEGIN in 0.0 seconds
+[0m11:22:31.248513 [debug] [MainThread]: On master: COMMIT
+[0m11:22:31.249593 [debug] [MainThread]: Using postgres connection "master"
+[0m11:22:31.250617 [debug] [MainThread]: On master: COMMIT
+[0m11:22:31.251976 [debug] [MainThread]: SQL status: COMMIT in 0.0 seconds
+[0m11:22:31.253077 [debug] [MainThread]: On master: Close
+[0m11:22:31.254464 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m11:22:31.255681 [info ] [MainThread]: 
+[0m11:22:31.265056 [debug] [Thread-1 (]: Began running node model.real_estate_dbt.stg_listings
+[0m11:22:31.266531 [info ] [Thread-1 (]: 1 of 3 START sql view model analytical.stg_listings ............................ [RUN]
+[0m11:22:31.268611 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_real_estate_analytical, now model.real_estate_dbt.stg_listings)
+[0m11:22:31.270027 [debug] [Thread-1 (]: Began compiling node model.real_estate_dbt.stg_listings
+[0m11:22:31.280155 [debug] [Thread-1 (]: Writing injected SQL for node "model.real_estate_dbt.stg_listings"
+[0m11:22:31.303865 [debug] [Thread-1 (]: Timing info for model.real_estate_dbt.stg_listings (compile): 11:22:31.271391 => 11:22:31.303388
+[0m11:22:31.305648 [debug] [Thread-1 (]: Began executing node model.real_estate_dbt.stg_listings
+[0m11:22:31.350151 [debug] [Thread-1 (]: Writing runtime sql for node "model.real_estate_dbt.stg_listings"
+[0m11:22:31.372045 [debug] [Thread-1 (]: Using postgres connection "model.real_estate_dbt.stg_listings"
+[0m11:22:31.373673 [debug] [Thread-1 (]: On model.real_estate_dbt.stg_listings: BEGIN
+[0m11:22:31.375097 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m11:22:31.388703 [debug] [Thread-1 (]: SQL status: BEGIN in 0.0 seconds
+[0m11:22:31.390062 [debug] [Thread-1 (]: Using postgres connection "model.real_estate_dbt.stg_listings"
+[0m11:22:31.391697 [debug] [Thread-1 (]: On model.real_estate_dbt.stg_listings: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "model.real_estate_dbt.stg_listings"} */
+
+  create view "real_estate"."analytical"."stg_listings__dbt_tmp"
+    
+    
+  as (
+    WITH raw_source AS (
+    SELECT * FROM "real_estate"."raw"."listings"
+),
+
+extracted AS (
+    SELECT
+        id AS raw_id,
+        source_portal,
+        offer_url,
+        TRIM(title) AS title,
+        COALESCE(
+            NULLIF(REGEXP_REPLACE(price_raw, '[^0-9]', '', 'g'), '')::NUMERIC(12, 2),
+            NULLIF(REGEXP_REPLACE((REGEXP_MATCH(raw_payload, '(\d[\d\s\xa0]{4,10})\s*zł'))[1], '[^0-9]', '', 'g'), '')::NUMERIC(12, 2)
+        ) AS price_pln,
+        COALESCE(
+            NULLIF(REPLACE(REGEXP_REPLACE(area_raw, '[^0-9.,]', '', 'g'), ',', '.'), '')::NUMERIC(8, 2),
+            NULLIF(REPLACE((REGEXP_MATCH(title || ' ' || raw_payload, '(\d{2,3}(?:[.,]\d{1,2})?)\s*m[²2]'))[1], ',', '.'), '')::NUMERIC(8, 2)
+        ) AS area_sqm,
+        COALESCE(
+            NULLIF(REGEXP_REPLACE(rooms_raw, '[^0-9]', '', 'g'), '')::INT,
+            NULLIF((REGEXP_MATCH(title || ' ' || raw_payload, '(\d)\s*(?:poko|-poko)'))[1], '')::INT,
+            2
+        ) AS rooms_count,
+        location_raw,
+        COALESCE(
+            NULLIF(TRIM(image_url), ''),
+            (REGEXP_MATCH(raw_payload, '(https://ireland\.apollo\.olxcdn\.com/[^"''\s]+)'))[1]
+        ) AS image_url,
+        CASE
+            WHEN location_raw ILIKE '%Warszawa%' OR offer_url ILIKE '%warszawa%' THEN 'Warszawa'
+            WHEN location_raw ILIKE '%Kraków%' OR offer_url ILIKE '%krakow%' THEN 'Kraków'
+            WHEN location_raw ILIKE '%Wrocław%' OR offer_url ILIKE '%wroclaw%' THEN 'Wrocław'
+            WHEN location_raw ILIKE '%Łódź%' OR offer_url ILIKE '%lodz%' THEN 'Łódź'
+            WHEN location_raw ILIKE '%Poznań%' OR offer_url ILIKE '%poznan%' THEN 'Poznań'
+            WHEN location_raw ILIKE '%Gdańsk%' OR offer_url ILIKE '%gdansk%' THEN 'Gdańsk'
+            WHEN location_raw ILIKE '%Szczecin%' OR offer_url ILIKE '%szczecin%' THEN 'Szczecin'
+            WHEN location_raw ILIKE '%Lublin%' OR offer_url ILIKE '%lublin%' THEN 'Lublin'
+            WHEN location_raw ILIKE '%Bydgoszcz%' OR offer_url ILIKE '%bydgoszcz%' THEN 'Bydgoszcz'
+            WHEN location_raw ILIKE '%Białystok%' OR offer_url ILIKE '%bialystok%' THEN 'Białystok'
+            WHEN location_raw ILIKE '%Katowice%' OR offer_url ILIKE '%katowice%' THEN 'Katowice'
+            WHEN location_raw ILIKE '%Gdynia%' OR offer_url ILIKE '%gdynia%' THEN 'Gdynia'
+            WHEN location_raw ILIKE '%Częstochowa%' OR offer_url ILIKE '%czestochowa%' THEN 'Częstochowa'
+            WHEN location_raw ILIKE '%Radom%' OR offer_url ILIKE '%radom%' THEN 'Radom'
+            WHEN location_raw ILIKE '%Sosnowiec%' OR offer_url ILIKE '%sosnowiec%' THEN 'Sosnowiec'
+            WHEN location_raw ILIKE '%Toruń%' OR offer_url ILIKE '%torun%' THEN 'Toruń'
+            WHEN location_raw ILIKE '%Kielce%' OR offer_url ILIKE '%kielce%' THEN 'Kielce'
+            WHEN location_raw ILIKE '%Gliwice%' OR offer_url ILIKE '%gliwice%' THEN 'Gliwice'
+            WHEN location_raw ILIKE '%Zabrze%' OR offer_url ILIKE '%zabrze%' THEN 'Zabrze'
+            WHEN location_raw ILIKE '%Bytom%' OR offer_url ILIKE '%bytom%' THEN 'Bytom'
+            WHEN location_raw ILIKE '%Olsztyn%' OR offer_url ILIKE '%olsztyn%' THEN 'Olsztyn'
+            WHEN location_raw ILIKE '%Bielsko-Biała%' OR offer_url ILIKE '%bielsko-biala%' THEN 'Bielsko-Biała'
+            WHEN location_raw ILIKE '%Rzeszów%' OR offer_url ILIKE '%rzeszow%' THEN 'Rzeszów'
+            WHEN location_raw ILIKE '%Ruda Śląska%' OR offer_url ILIKE '%ruda-slaska%' THEN 'Ruda Śląska'
+            WHEN location_raw ILIKE '%Rybnik%' OR offer_url ILIKE '%rybnik%' THEN 'Rybnik'
+            WHEN location_raw ILIKE '%Tychy%' OR offer_url ILIKE '%tychy%' THEN 'Tychy'
+            WHEN location_raw ILIKE '%Dąbrowa Górnicza%' OR offer_url ILIKE '%dabrowa-gornicza%' THEN 'Dąbrowa Górnicza'
+            WHEN location_raw ILIKE '%Płock%' OR offer_url ILIKE '%plock%' THEN 'Płock'
+            WHEN location_raw ILIKE '%Elbląg%' OR offer_url ILIKE '%elblag%' THEN 'Elbląg'
+            WHEN location_raw ILIKE '%Opole%' OR offer_url ILIKE '%opole%' THEN 'Opole'
+            ELSE 'Łódź'
+        END AS city,
+        COALESCE(
+            NULLIF(TRIM(SPLIT_PART(location_raw, ',', 2)), ''),
+            'Centrum'
+        ) AS district,
+        raw_payload,
+        scraped_at
+    FROM raw_source
+)
+
+SELECT
+    *,
+    ROUND(price_pln / NULLIF(area_sqm, 0), 2) AS price_per_sqm,
+    MD5(
+        LOWER(city) || '|' ||
+        LOWER(district) || '|' ||
+        ROUND(area_sqm, 2)::TEXT || '|' ||
+        COALESCE(rooms_count, 0)::TEXT || '|' ||
+        ROUND(price_pln, -2)::TEXT
+    ) AS property_fingerprint
+FROM extracted
+WHERE price_pln IS NOT NULL
+  AND price_pln > 50000
+  AND area_sqm IS NOT NULL
+  AND area_sqm BETWEEN 10 AND 500
+  );
+[0m11:22:31.406235 [debug] [Thread-1 (]: SQL status: CREATE VIEW in 0.0 seconds
+[0m11:22:31.412585 [debug] [Thread-1 (]: Using postgres connection "model.real_estate_dbt.stg_listings"
+[0m11:22:31.413808 [debug] [Thread-1 (]: On model.real_estate_dbt.stg_listings: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "model.real_estate_dbt.stg_listings"} */
+alter table "real_estate"."analytical"."stg_listings" rename to "stg_listings__dbt_backup"
+[0m11:22:31.415634 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.0 seconds
+[0m11:22:31.419246 [debug] [Thread-1 (]: Using postgres connection "model.real_estate_dbt.stg_listings"
+[0m11:22:31.420486 [debug] [Thread-1 (]: On model.real_estate_dbt.stg_listings: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "model.real_estate_dbt.stg_listings"} */
+alter table "real_estate"."analytical"."stg_listings__dbt_tmp" rename to "stg_listings"
+[0m11:22:31.422440 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.0 seconds
+[0m11:22:31.441053 [debug] [Thread-1 (]: On model.real_estate_dbt.stg_listings: COMMIT
+[0m11:22:31.442430 [debug] [Thread-1 (]: Using postgres connection "model.real_estate_dbt.stg_listings"
+[0m11:22:31.443585 [debug] [Thread-1 (]: On model.real_estate_dbt.stg_listings: COMMIT
+[0m11:22:31.446279 [debug] [Thread-1 (]: SQL status: COMMIT in 0.0 seconds
+[0m11:22:31.454214 [debug] [Thread-1 (]: Applying DROP to: "real_estate"."analytical"."stg_listings__dbt_backup"
+[0m11:22:31.462415 [debug] [Thread-1 (]: Using postgres connection "model.real_estate_dbt.stg_listings"
+[0m11:22:31.463908 [debug] [Thread-1 (]: On model.real_estate_dbt.stg_listings: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "model.real_estate_dbt.stg_listings"} */
+drop view if exists "real_estate"."analytical"."stg_listings__dbt_backup" cascade
+[0m11:22:31.468792 [debug] [Thread-1 (]: SQL status: DROP VIEW in 0.0 seconds
+[0m11:22:31.471325 [debug] [Thread-1 (]: Timing info for model.real_estate_dbt.stg_listings (execute): 11:22:31.307009 => 11:22:31.471072
+[0m11:22:31.472857 [debug] [Thread-1 (]: On model.real_estate_dbt.stg_listings: Close
+[0m11:22:31.474603 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'ad4c21d4-34ce-428c-ae3c-9dd51a6ce663', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7faecdaccb10>]}
+[0m11:22:31.476092 [info ] [Thread-1 (]: 1 of 3 OK created sql view model analytical.stg_listings ....................... [[32mCREATE VIEW[0m in 0.21s]
+[0m11:22:31.477705 [debug] [Thread-1 (]: Finished running node model.real_estate_dbt.stg_listings
+[0m11:22:31.479901 [debug] [Thread-3 (]: Began running node model.real_estate_dbt.dim_price_history
+[0m11:22:31.481302 [info ] [Thread-3 (]: 2 of 3 START sql table model analytical.dim_price_history ...................... [RUN]
+[0m11:22:31.483061 [debug] [Thread-3 (]: Acquiring new postgres connection 'model.real_estate_dbt.dim_price_history'
+[0m11:22:31.484944 [debug] [Thread-3 (]: Began compiling node model.real_estate_dbt.dim_price_history
+[0m11:22:31.490090 [debug] [Thread-3 (]: Writing injected SQL for node "model.real_estate_dbt.dim_price_history"
+[0m11:22:31.505700 [debug] [Thread-3 (]: Timing info for model.real_estate_dbt.dim_price_history (compile): 11:22:31.486389 => 11:22:31.505383
+[0m11:22:31.506894 [debug] [Thread-3 (]: Began executing node model.real_estate_dbt.dim_price_history
+[0m11:22:31.530121 [debug] [Thread-3 (]: Writing runtime sql for node "model.real_estate_dbt.dim_price_history"
+[0m11:22:31.544307 [debug] [Thread-3 (]: Using postgres connection "model.real_estate_dbt.dim_price_history"
+[0m11:22:31.545412 [debug] [Thread-3 (]: On model.real_estate_dbt.dim_price_history: BEGIN
+[0m11:22:31.546675 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m11:22:31.556770 [debug] [Thread-3 (]: SQL status: BEGIN in 0.0 seconds
+[0m11:22:31.558012 [debug] [Thread-3 (]: Using postgres connection "model.real_estate_dbt.dim_price_history"
+[0m11:22:31.559070 [debug] [Thread-3 (]: On model.real_estate_dbt.dim_price_history: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "model.real_estate_dbt.dim_price_history"} */
+
+  
+    
+
+  create  table "real_estate"."analytical"."dim_price_history__dbt_tmp"
+  
+  
+    as
+  
+  (
+    WITH staged AS (
+    SELECT * FROM "real_estate"."analytical"."stg_listings"
+),
+
+versioned AS (
+    SELECT
+        offer_url,
+        source_portal,
+        title,
+        city,
+        district,
+        area_sqm,
+        rooms_count,
+        price_pln,
+        price_per_sqm,
+        LAG(price_pln) OVER (
+            PARTITION BY offer_url 
+            ORDER BY scraped_at ASC
+        ) AS previous_price_pln,
+        scraped_at AS valid_from,
+        LEAD(scraped_at) OVER (
+            PARTITION BY offer_url 
+            ORDER BY scraped_at ASC
+        ) AS valid_to,
+        ROW_NUMBER() OVER (
+            PARTITION BY offer_url 
+            ORDER BY scraped_at ASC
+        ) AS version_number
+    FROM staged
+)
+
+SELECT
+    offer_url,
+    source_portal,
+    title,
+    city,
+    district,
+    area_sqm,
+    rooms_count,
+    version_number,
+    price_pln,
+    previous_price_pln,
+    COALESCE(price_pln - previous_price_pln, 0) AS price_change_pln,
+    CASE 
+        WHEN previous_price_pln IS NOT NULL AND previous_price_pln > 0 
+        THEN ROUND(((price_pln - previous_price_pln) / previous_price_pln) * 100, 2)
+        ELSE 0.00
+    END AS price_change_pct,
+    price_per_sqm,
+    valid_from,
+    valid_to,
+    CASE WHEN valid_to IS NULL THEN TRUE ELSE FALSE END AS is_current
+FROM versioned
+ORDER BY offer_url, version_number
+  );
+  
+[0m11:22:33.435184 [debug] [Thread-3 (]: SQL status: SELECT 114144 in 2.0 seconds
+[0m11:22:33.439119 [debug] [Thread-3 (]: Using postgres connection "model.real_estate_dbt.dim_price_history"
+[0m11:22:33.440479 [debug] [Thread-3 (]: On model.real_estate_dbt.dim_price_history: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "model.real_estate_dbt.dim_price_history"} */
+alter table "real_estate"."analytical"."dim_price_history" rename to "dim_price_history__dbt_backup"
+[0m11:22:33.442080 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.0 seconds
+[0m11:22:33.445600 [debug] [Thread-3 (]: Using postgres connection "model.real_estate_dbt.dim_price_history"
+[0m11:22:33.446936 [debug] [Thread-3 (]: On model.real_estate_dbt.dim_price_history: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "model.real_estate_dbt.dim_price_history"} */
+alter table "real_estate"."analytical"."dim_price_history__dbt_tmp" rename to "dim_price_history"
+[0m11:22:33.448546 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.0 seconds
+[0m11:22:33.454162 [debug] [Thread-3 (]: On model.real_estate_dbt.dim_price_history: COMMIT
+[0m11:22:33.455428 [debug] [Thread-3 (]: Using postgres connection "model.real_estate_dbt.dim_price_history"
+[0m11:22:33.456674 [debug] [Thread-3 (]: On model.real_estate_dbt.dim_price_history: COMMIT
+[0m11:22:33.469724 [debug] [Thread-3 (]: SQL status: COMMIT in 0.0 seconds
+[0m11:22:33.473418 [debug] [Thread-3 (]: Applying DROP to: "real_estate"."analytical"."dim_price_history__dbt_backup"
+[0m11:22:33.477741 [debug] [Thread-3 (]: Using postgres connection "model.real_estate_dbt.dim_price_history"
+[0m11:22:33.478895 [debug] [Thread-3 (]: On model.real_estate_dbt.dim_price_history: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "model.real_estate_dbt.dim_price_history"} */
+drop table if exists "real_estate"."analytical"."dim_price_history__dbt_backup" cascade
+[0m11:22:33.483253 [debug] [Thread-3 (]: SQL status: DROP TABLE in 0.0 seconds
+[0m11:22:33.485528 [debug] [Thread-3 (]: Timing info for model.real_estate_dbt.dim_price_history (execute): 11:22:31.507874 => 11:22:33.485323
+[0m11:22:33.486755 [debug] [Thread-3 (]: On model.real_estate_dbt.dim_price_history: Close
+[0m11:22:33.488602 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'ad4c21d4-34ce-428c-ae3c-9dd51a6ce663', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7faecd98d890>]}
+[0m11:22:33.489858 [info ] [Thread-3 (]: 2 of 3 OK created sql table model analytical.dim_price_history ................. [[32mSELECT 114144[0m in 2.01s]
+[0m11:22:33.491289 [debug] [Thread-3 (]: Finished running node model.real_estate_dbt.dim_price_history
+[0m11:22:33.493087 [debug] [Thread-2 (]: Began running node model.real_estate_dbt.fct_listings_scored
+[0m11:22:33.494331 [info ] [Thread-2 (]: 3 of 3 START sql table model analytical.fct_listings_scored .................... [RUN]
+[0m11:22:33.495851 [debug] [Thread-2 (]: Acquiring new postgres connection 'model.real_estate_dbt.fct_listings_scored'
+[0m11:22:33.497010 [debug] [Thread-2 (]: Began compiling node model.real_estate_dbt.fct_listings_scored
+[0m11:22:33.502551 [debug] [Thread-2 (]: Writing injected SQL for node "model.real_estate_dbt.fct_listings_scored"
+[0m11:22:33.518135 [debug] [Thread-2 (]: Timing info for model.real_estate_dbt.fct_listings_scored (compile): 11:22:33.498195 => 11:22:33.517779
+[0m11:22:33.519377 [debug] [Thread-2 (]: Began executing node model.real_estate_dbt.fct_listings_scored
+[0m11:22:33.524105 [debug] [Thread-2 (]: Writing runtime sql for node "model.real_estate_dbt.fct_listings_scored"
+[0m11:22:33.539521 [debug] [Thread-2 (]: Using postgres connection "model.real_estate_dbt.fct_listings_scored"
+[0m11:22:33.540971 [debug] [Thread-2 (]: On model.real_estate_dbt.fct_listings_scored: BEGIN
+[0m11:22:33.542175 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m11:22:33.551664 [debug] [Thread-2 (]: SQL status: BEGIN in 0.0 seconds
+[0m11:22:33.553226 [debug] [Thread-2 (]: Using postgres connection "model.real_estate_dbt.fct_listings_scored"
+[0m11:22:33.554472 [debug] [Thread-2 (]: On model.real_estate_dbt.fct_listings_scored: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "model.real_estate_dbt.fct_listings_scored"} */
+
+  
+    
+
+  create  table "real_estate"."analytical"."fct_listings_scored__dbt_tmp"
+  
+  
+    as
+  
+  (
+    WITH latest_per_url AS (
+    SELECT * FROM "real_estate"."analytical"."dim_price_history" WHERE is_current = TRUE
+),
+
+with_fingerprint AS (
+    SELECT l.*, s.property_fingerprint, s.image_url
+    FROM latest_per_url l
+    JOIN "real_estate"."analytical"."stg_listings" s
+      ON l.offer_url = s.offer_url AND l.valid_from = s.scraped_at
+),
+
+portal_agg AS (
+    SELECT
+        property_fingerprint,
+        COUNT(*) AS portal_listings_count,
+        STRING_AGG(DISTINCT source_portal, ', ') AS listed_on_portals
+    FROM with_fingerprint
+    GROUP BY property_fingerprint
+),
+
+deduplicated AS (
+    SELECT
+        wf.property_fingerprint,
+        wf.offer_url AS primary_offer_url,
+        wf.source_portal AS primary_portal,
+        wf.title,
+        wf.city,
+        wf.district,
+        wf.area_sqm,
+        wf.rooms_count,
+        wf.price_pln,
+        wf.price_per_sqm,
+        wf.price_change_pln,
+        wf.price_change_pct,
+        wf.image_url,
+        wf.valid_from AS last_scraped_at,
+        pa.portal_listings_count,
+        pa.listed_on_portals,
+        ROW_NUMBER() OVER (
+            PARTITION BY wf.property_fingerprint
+            ORDER BY CASE WHEN wf.source_portal = 'otodom' THEN 1 ELSE 2 END, wf.valid_from ASC
+        ) AS dedup_rank
+    FROM with_fingerprint wf
+    JOIN portal_agg pa ON wf.property_fingerprint = pa.property_fingerprint
+),
+
+unique_properties AS (
+    SELECT * FROM deduplicated WHERE dedup_rank = 1
+),
+
+market_benchmarks AS (
+    SELECT
+        *,
+        ROUND(AVG(price_per_sqm) OVER (PARTITION BY city), 2) AS city_avg_sqm,
+        CASE
+            WHEN city = 'Warszawa' THEN 16200.00
+            WHEN city = 'Kraków' THEN 14100.00
+            WHEN city = 'Gdańsk' THEN 12800.00
+            WHEN city = 'Wrocław' THEN 12600.00
+            WHEN city = 'Gdynia' THEN 12400.00
+            WHEN city = 'Poznań' THEN 11200.00
+            WHEN city = 'Rzeszów' THEN 9800.00
+            WHEN city = 'Szczecin' THEN 9600.00
+            WHEN city = 'Lublin' THEN 9500.00
+            WHEN city = 'Białystok' THEN 9300.00
+            WHEN city = 'Bielsko-Biała' THEN 9100.00
+            WHEN city = 'Toruń' THEN 9000.00
+            WHEN city = 'Olsztyn' THEN 8900.00
+            WHEN city = 'Łódź' THEN 8650.00
+            WHEN city = 'Kielce' THEN 8600.00
+            WHEN city = 'Bydgoszcz' THEN 8500.00
+            WHEN city = 'Opole' THEN 8400.00
+            WHEN city = 'Katowice' THEN 8200.00
+            WHEN city = 'Gliwice' THEN 7800.00
+            WHEN city = 'Tychy' THEN 7700.00
+            WHEN city = 'Radom' THEN 7200.00
+            WHEN city = 'Płock' THEN 7100.00
+            WHEN city = 'Częstochowa' THEN 6900.00
+            WHEN city = 'Elbląg' THEN 6800.00
+            WHEN city = 'Dąbrowa Górnicza' THEN 6500.00
+            WHEN city = 'Sosnowiec' THEN 6300.00
+            WHEN city = 'Rybnik' THEN 6100.00
+            WHEN city = 'Ruda Śląska' THEN 5800.00
+            WHEN city = 'Zabrze' THEN 5600.00
+            WHEN city = 'Bytom' THEN 4900.00
+            ELSE 8500.00
+        END AS nbp_benchmark_sqm
+    FROM unique_properties
+)
+
+SELECT
+    property_fingerprint,
+    primary_portal,
+    listed_on_portals,
+    portal_listings_count,
+    title,
+    city,
+    district,
+    rooms_count,
+    area_sqm,
+    price_pln,
+    price_per_sqm,
+    price_change_pln,
+    price_change_pct,
+    city_avg_sqm,
+    nbp_benchmark_sqm,
+    ROUND(((price_per_sqm - city_avg_sqm) / NULLIF(city_avg_sqm, 0)) * 100, 2) AS vs_city_avg_pct,
+    ROUND(((price_per_sqm - nbp_benchmark_sqm) / nbp_benchmark_sqm) * 100, 2) AS vs_nbp_benchmark_pct,
+    CASE
+        WHEN price_per_sqm <= nbp_benchmark_sqm * 0.95 THEN 'OKAZJA INWESTYCYJNA (Poniżej NBP)'
+        WHEN price_per_sqm <= city_avg_sqm * 0.95 THEN 'PONIŻEJ ŚREDNIEJ MIASTA'
+        WHEN price_per_sqm <= city_avg_sqm * 1.05 THEN 'CENA RYNKOWA'
+        ELSE 'PRZEPŁACONA / PREMIUM'
+    END AS investment_score,
+    image_url,
+    primary_offer_url,
+    last_scraped_at
+FROM market_benchmarks
+ORDER BY city ASC, price_per_sqm ASC
+  );
+  
+[0m11:22:35.811525 [debug] [Thread-2 (]: SQL status: SELECT 64799 in 2.0 seconds
+[0m11:22:35.815195 [debug] [Thread-2 (]: Using postgres connection "model.real_estate_dbt.fct_listings_scored"
+[0m11:22:35.816191 [debug] [Thread-2 (]: On model.real_estate_dbt.fct_listings_scored: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "model.real_estate_dbt.fct_listings_scored"} */
+alter table "real_estate"."analytical"."fct_listings_scored" rename to "fct_listings_scored__dbt_backup"
+[0m11:22:35.817478 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.0 seconds
+[0m11:22:35.820651 [debug] [Thread-2 (]: Using postgres connection "model.real_estate_dbt.fct_listings_scored"
+[0m11:22:35.821748 [debug] [Thread-2 (]: On model.real_estate_dbt.fct_listings_scored: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "model.real_estate_dbt.fct_listings_scored"} */
+alter table "real_estate"."analytical"."fct_listings_scored__dbt_tmp" rename to "fct_listings_scored"
+[0m11:22:35.823101 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.0 seconds
+[0m11:22:35.825491 [debug] [Thread-2 (]: On model.real_estate_dbt.fct_listings_scored: COMMIT
+[0m11:22:35.826489 [debug] [Thread-2 (]: Using postgres connection "model.real_estate_dbt.fct_listings_scored"
+[0m11:22:35.827324 [debug] [Thread-2 (]: On model.real_estate_dbt.fct_listings_scored: COMMIT
+[0m11:22:35.833806 [debug] [Thread-2 (]: SQL status: COMMIT in 0.0 seconds
+[0m11:22:35.837248 [debug] [Thread-2 (]: Applying DROP to: "real_estate"."analytical"."fct_listings_scored__dbt_backup"
+[0m11:22:35.838639 [debug] [Thread-2 (]: Using postgres connection "model.real_estate_dbt.fct_listings_scored"
+[0m11:22:35.839641 [debug] [Thread-2 (]: On model.real_estate_dbt.fct_listings_scored: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "model.real_estate_dbt.fct_listings_scored"} */
+drop table if exists "real_estate"."analytical"."fct_listings_scored__dbt_backup" cascade
+[0m11:22:35.842332 [debug] [Thread-2 (]: SQL status: DROP TABLE in 0.0 seconds
+[0m11:22:35.844506 [debug] [Thread-2 (]: Timing info for model.real_estate_dbt.fct_listings_scored (execute): 11:22:33.520249 => 11:22:35.844303
+[0m11:22:35.845781 [debug] [Thread-2 (]: On model.real_estate_dbt.fct_listings_scored: Close
+[0m11:22:35.847542 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'ad4c21d4-34ce-428c-ae3c-9dd51a6ce663', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7faecfaf7310>]}
+[0m11:22:35.849060 [info ] [Thread-2 (]: 3 of 3 OK created sql table model analytical.fct_listings_scored ............... [[32mSELECT 64799[0m in 2.35s]
+[0m11:22:35.850710 [debug] [Thread-2 (]: Finished running node model.real_estate_dbt.fct_listings_scored
+[0m11:22:35.853567 [debug] [MainThread]: Using postgres connection "master"
+[0m11:22:35.854569 [debug] [MainThread]: On master: BEGIN
+[0m11:22:35.855671 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m11:22:35.866169 [debug] [MainThread]: SQL status: BEGIN in 0.0 seconds
+[0m11:22:35.867483 [debug] [MainThread]: On master: COMMIT
+[0m11:22:35.868549 [debug] [MainThread]: Using postgres connection "master"
+[0m11:22:35.869508 [debug] [MainThread]: On master: COMMIT
+[0m11:22:35.870762 [debug] [MainThread]: SQL status: COMMIT in 0.0 seconds
+[0m11:22:35.871745 [debug] [MainThread]: On master: Close
+[0m11:22:35.873234 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m11:22:35.874485 [debug] [MainThread]: Connection 'model.real_estate_dbt.stg_listings' was properly closed.
+[0m11:22:35.875533 [debug] [MainThread]: Connection 'model.real_estate_dbt.dim_price_history' was properly closed.
+[0m11:22:35.876572 [debug] [MainThread]: Connection 'model.real_estate_dbt.fct_listings_scored' was properly closed.
+[0m11:22:35.877848 [info ] [MainThread]: 
+[0m11:22:35.879506 [info ] [MainThread]: Finished running 1 view model, 2 table models in 0 hours 0 minutes and 4.75 seconds (4.75s).
+[0m11:22:35.881269 [debug] [MainThread]: Command end result
+[0m11:22:35.913951 [info ] [MainThread]: 
+[0m11:22:35.915762 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m11:22:35.917167 [info ] [MainThread]: 
+[0m11:22:35.918624 [info ] [MainThread]: Done. PASS=3 WARN=0 ERROR=0 SKIP=0 TOTAL=3
+[0m11:22:35.921293 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 5.3619976, "process_user_time": 2.263116, "process_kernel_time": 0.211917, "process_mem_max_rss": "118724", "process_in_blocks": "27699", "process_out_blocks": "1312"}
+[0m11:22:35.922831 [debug] [MainThread]: Command `dbt run` succeeded at 11:22:35.922666 after 5.36 seconds
+[0m11:22:35.924055 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7faed42a2b50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7faed42a07d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7faecf992a90>]}
+[0m11:22:35.925241 [debug] [MainThread]: Flushing usage events
+[0m11:22:41.915991 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70f26a9cc6d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70f26bdc5150>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70f26a9cd6d0>]}
+
+
+============================== 11:22:41.923105 | a036f8fd-aacb-4568-a098-39e7a9946340 ==============================
+[0m11:22:41.923105 [info ] [MainThread]: Running with dbt=1.7.20
+[0m11:22:41.924530 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'log_cache_events': 'False', 'write_json': 'True', 'partial_parse': 'True', 'cache_selected_only': 'False', 'warn_error': 'None', 'fail_fast': 'False', 'profiles_dir': '.', 'log_path': '/usr/app/dbt/logs', 'version_check': 'True', 'debug': 'False', 'use_colors': 'True', 'use_experimental_parser': 'False', 'no_print': 'None', 'quiet': 'False', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'invocation_command': 'dbt test --profiles-dir .', 'introspect': 'True', 'static_parser': 'True', 'target_path': 'None', 'log_format': 'default', 'send_anonymous_usage_stats': 'True'}
+[0m11:22:41.925827 [info ] [MainThread]: This version of dbt is deprecated and no longer receives regular patches, including for known bugs. We recommend upgrading to a newer supported version of dbt: https://docs.getdbt.com/docs/dbt-versions
+[0m11:22:41.927110 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecated_version_invocation', 'label': 'a036f8fd-aacb-4568-a098-39e7a9946340', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70f26ac85450>]}
+[0m11:22:42.058338 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'a036f8fd-aacb-4568-a098-39e7a9946340', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70f26d5be410>]}
+[0m11:22:42.111431 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'a036f8fd-aacb-4568-a098-39e7a9946340', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70f26a903b50>]}
+[0m11:22:42.113222 [info ] [MainThread]: Registered adapter: postgres=1.7.20
+[0m11:22:42.125550 [debug] [MainThread]: checksum: e60e9a7db60717b27391e9fcca7ffc2f1c59992fad004fb73a09489fe7f93d3f, vars: {}, profile: , target: , version: 1.7.20
+[0m11:22:42.221013 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m11:22:42.222213 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m11:22:42.227761 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'a036f8fd-aacb-4568-a098-39e7a9946340', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70f26a8d0890>]}
+[0m11:22:42.251765 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'a036f8fd-aacb-4568-a098-39e7a9946340', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70f268b78510>]}
+[0m11:22:42.253007 [info ] [MainThread]: Found 3 models, 1 source, 0 exposures, 0 metrics, 401 macros, 0 groups, 0 semantic models
+[0m11:22:42.254455 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'a036f8fd-aacb-4568-a098-39e7a9946340', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70f268b25750>]}
+[0m11:22:42.257243 [info ] [MainThread]: 
+[0m11:22:42.258793 [warn ] [MainThread]: Nothing to do. Try checking your model configs and model specification args
+[0m11:22:42.260683 [debug] [MainThread]: Command end result
+[0m11:22:42.280458 [debug] [MainThread]: Resource report: {"command_name": "test", "command_success": true, "command_wall_clock_time": 0.41762924, "process_user_time": 1.92668, "process_kernel_time": 0.203017, "process_mem_max_rss": "110728", "process_in_blocks": "795", "process_out_blocks": "1216"}
+[0m11:22:42.281683 [debug] [MainThread]: Command `dbt test` succeeded at 11:22:42.281532 after 0.42 seconds
+[0m11:22:42.282746 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70f26ac85450>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70f26f390c90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70f26f390cd0>]}
+[0m11:22:42.283772 [debug] [MainThread]: Flushing usage events
+[0m11:33:21.469187 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7be68469b590>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7be68466b510>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7be6846c7910>]}
+
+
+============================== 11:33:21.477380 | 1de99b02-95a4-45bb-80fc-272b0ba816a9 ==============================
+[0m11:33:21.477380 [info ] [MainThread]: Running with dbt=1.7.20
+[0m11:33:21.478897 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'write_json': 'True', 'log_cache_events': 'False', 'partial_parse': 'True', 'cache_selected_only': 'False', 'profiles_dir': '.', 'fail_fast': 'False', 'warn_error': 'None', 'log_path': '/usr/app/dbt/logs', 'debug': 'False', 'version_check': 'True', 'use_colors': 'True', 'use_experimental_parser': 'False', 'no_print': 'None', 'quiet': 'False', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'static_parser': 'True', 'invocation_command': 'dbt run --profiles-dir .', 'log_format': 'default', 'target_path': 'None', 'introspect': 'True', 'send_anonymous_usage_stats': 'True'}
+[0m11:33:21.480207 [info ] [MainThread]: This version of dbt is deprecated and no longer receives regular patches, including for known bugs. We recommend upgrading to a newer supported version of dbt: https://docs.getdbt.com/docs/dbt-versions
+[0m11:33:21.481780 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecated_version_invocation', 'label': '1de99b02-95a4-45bb-80fc-272b0ba816a9', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7be68466aed0>]}
+[0m11:33:21.633037 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '1de99b02-95a4-45bb-80fc-272b0ba816a9', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7be68466b550>]}
+[0m11:33:21.689356 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '1de99b02-95a4-45bb-80fc-272b0ba816a9', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7be6845df910>]}
+[0m11:33:21.691269 [info ] [MainThread]: Registered adapter: postgres=1.7.20
+[0m11:33:21.706640 [debug] [MainThread]: checksum: e60e9a7db60717b27391e9fcca7ffc2f1c59992fad004fb73a09489fe7f93d3f, vars: {}, profile: , target: , version: 1.7.20
+[0m11:33:21.880876 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 1 files added, 3 files changed.
+[0m11:33:21.882293 [debug] [MainThread]: Partial parsing: added file: real_estate_dbt://models/schema.yml
+[0m11:33:21.883367 [debug] [MainThread]: Partial parsing: updated file: real_estate_dbt://models/marts/dim_price_history.sql
+[0m11:33:21.884497 [debug] [MainThread]: Partial parsing: updated file: real_estate_dbt://models/marts/fct_listings_scored.sql
+[0m11:33:21.885693 [debug] [MainThread]: Partial parsing: updated file: real_estate_dbt://models/staging/stg_listings.sql
+[0m11:33:22.209019 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '1de99b02-95a4-45bb-80fc-272b0ba816a9', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7be680db40d0>]}
+[0m11:33:22.237216 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '1de99b02-95a4-45bb-80fc-272b0ba816a9', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7be68278c0d0>]}
+[0m11:33:22.238634 [info ] [MainThread]: Found 3 models, 15 tests, 1 source, 0 exposures, 0 metrics, 401 macros, 0 groups, 0 semantic models
+[0m11:33:22.239977 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '1de99b02-95a4-45bb-80fc-272b0ba816a9', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7be680c7e5d0>]}
+[0m11:33:22.242967 [info ] [MainThread]: 
+[0m11:33:22.245119 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m11:33:22.247429 [debug] [ThreadPool]: Acquiring new postgres connection 'list_real_estate'
+[0m11:33:22.257782 [debug] [ThreadPool]: Using postgres connection "list_real_estate"
+[0m11:33:22.259218 [debug] [ThreadPool]: On list_real_estate: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "connection_name": "list_real_estate"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m11:33:22.260280 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m11:33:22.283273 [debug] [ThreadPool]: SQL status: SELECT 6 in 0.0 seconds
+[0m11:33:22.285616 [debug] [ThreadPool]: On list_real_estate: Close
+[0m11:33:22.288143 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_real_estate, now list_real_estate_analytical)
+[0m11:33:22.293887 [debug] [ThreadPool]: Using postgres connection "list_real_estate_analytical"
+[0m11:33:22.295020 [debug] [ThreadPool]: On list_real_estate_analytical: BEGIN
+[0m11:33:22.296187 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m11:33:22.306091 [debug] [ThreadPool]: SQL status: BEGIN in 0.0 seconds
+[0m11:33:22.307257 [debug] [ThreadPool]: Using postgres connection "list_real_estate_analytical"
+[0m11:33:22.308254 [debug] [ThreadPool]: On list_real_estate_analytical: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "connection_name": "list_real_estate_analytical"} */
+select
+      'real_estate' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'analytical'
+    union all
+    select
+      'real_estate' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'analytical'
+    union all
+    select
+      'real_estate' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'analytical'
+  
+[0m11:33:22.314750 [debug] [ThreadPool]: SQL status: SELECT 3 in 0.0 seconds
+[0m11:33:22.316861 [debug] [ThreadPool]: On list_real_estate_analytical: ROLLBACK
+[0m11:33:22.318054 [debug] [ThreadPool]: On list_real_estate_analytical: Close
+[0m11:33:22.323046 [debug] [MainThread]: Using postgres connection "master"
+[0m11:33:22.324100 [debug] [MainThread]: On master: BEGIN
+[0m11:33:22.324946 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m11:33:22.334779 [debug] [MainThread]: SQL status: BEGIN in 0.0 seconds
+[0m11:33:22.336082 [debug] [MainThread]: Using postgres connection "master"
+[0m11:33:22.337303 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "connection_name": "master"} */
+with relation as (
+        select
+            pg_rewrite.ev_class as class,
+            pg_rewrite.oid as id
+        from pg_rewrite
+    ),
+    class as (
+        select
+            oid as id,
+            relname as name,
+            relnamespace as schema,
+            relkind as kind
+        from pg_class
+    ),
+    dependency as (
+        select distinct
+            pg_depend.objid as id,
+            pg_depend.refobjid as ref
+        from pg_depend
+    ),
+    schema as (
+        select
+            pg_namespace.oid as id,
+            pg_namespace.nspname as name
+        from pg_namespace
+        where nspname != 'information_schema' and nspname not like 'pg\_%'
+    ),
+    referenced as (
+        select
+            relation.id AS id,
+            referenced_class.name ,
+            referenced_class.schema ,
+            referenced_class.kind
+        from relation
+        join class as referenced_class on relation.class=referenced_class.id
+        where referenced_class.kind in ('r', 'v', 'm')
+    ),
+    relationships as (
+        select
+            referenced.name as referenced_name,
+            referenced.schema as referenced_schema_id,
+            dependent_class.name as dependent_name,
+            dependent_class.schema as dependent_schema_id,
+            referenced.kind as kind
+        from referenced
+        join dependency on referenced.id=dependency.id
+        join class as dependent_class on dependency.ref=dependent_class.id
+        where
+            (referenced.name != dependent_class.name or
+             referenced.schema != dependent_class.schema)
+    )
+
+    select
+        referenced_schema.name as referenced_schema,
+        relationships.referenced_name as referenced_name,
+        dependent_schema.name as dependent_schema,
+        relationships.dependent_name as dependent_name
+    from relationships
+    join schema as dependent_schema on relationships.dependent_schema_id=dependent_schema.id
+    join schema as referenced_schema on relationships.referenced_schema_id=referenced_schema.id
+    group by referenced_schema, referenced_name, dependent_schema, dependent_name
+    order by referenced_schema, referenced_name, dependent_schema, dependent_name;
+[0m11:33:22.343052 [debug] [MainThread]: SQL status: SELECT 1 in 0.0 seconds
+[0m11:33:22.344958 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '1de99b02-95a4-45bb-80fc-272b0ba816a9', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7be680d5b510>]}
+[0m11:33:22.346251 [debug] [MainThread]: On master: ROLLBACK
+[0m11:33:22.347465 [debug] [MainThread]: Using postgres connection "master"
+[0m11:33:22.348480 [debug] [MainThread]: On master: BEGIN
+[0m11:33:22.349873 [debug] [MainThread]: SQL status: BEGIN in 0.0 seconds
+[0m11:33:22.350868 [debug] [MainThread]: On master: COMMIT
+[0m11:33:22.351934 [debug] [MainThread]: Using postgres connection "master"
+[0m11:33:22.353057 [debug] [MainThread]: On master: COMMIT
+[0m11:33:22.354314 [debug] [MainThread]: SQL status: COMMIT in 0.0 seconds
+[0m11:33:22.355289 [debug] [MainThread]: On master: Close
+[0m11:33:22.356544 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m11:33:22.357804 [info ] [MainThread]: 
+[0m11:33:22.367651 [debug] [Thread-1 (]: Began running node model.real_estate_dbt.stg_listings
+[0m11:33:22.369186 [info ] [Thread-1 (]: 1 of 3 START sql view model analytical.stg_listings ............................ [RUN]
+[0m11:33:22.370680 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_real_estate_analytical, now model.real_estate_dbt.stg_listings)
+[0m11:33:22.371967 [debug] [Thread-1 (]: Began compiling node model.real_estate_dbt.stg_listings
+[0m11:33:22.382727 [debug] [Thread-1 (]: Writing injected SQL for node "model.real_estate_dbt.stg_listings"
+[0m11:33:22.391223 [debug] [Thread-1 (]: Timing info for model.real_estate_dbt.stg_listings (compile): 11:33:22.373129 => 11:33:22.390873
+[0m11:33:22.392916 [debug] [Thread-1 (]: Began executing node model.real_estate_dbt.stg_listings
+[0m11:33:22.424952 [debug] [Thread-1 (]: Writing runtime sql for node "model.real_estate_dbt.stg_listings"
+[0m11:33:22.432916 [debug] [Thread-1 (]: Using postgres connection "model.real_estate_dbt.stg_listings"
+[0m11:33:22.433970 [debug] [Thread-1 (]: On model.real_estate_dbt.stg_listings: BEGIN
+[0m11:33:22.434962 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m11:33:22.444557 [debug] [Thread-1 (]: SQL status: BEGIN in 0.0 seconds
+[0m11:33:22.445782 [debug] [Thread-1 (]: Using postgres connection "model.real_estate_dbt.stg_listings"
+[0m11:33:22.446959 [debug] [Thread-1 (]: On model.real_estate_dbt.stg_listings: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "model.real_estate_dbt.stg_listings"} */
+
+  create view "real_estate"."analytical"."stg_listings__dbt_tmp"
+    
+    
+  as (
+    WITH raw_source AS (
+    SELECT * FROM "real_estate"."raw"."listings"
+),
+
+extracted AS (
+    SELECT
+        id AS raw_id,
+        source_portal,
+        offer_url,
+        TRIM(title) AS title,
+        COALESCE(
+            NULLIF(REGEXP_REPLACE(price_raw, '[^0-9]', '', 'g'), '')::NUMERIC(12, 2),
+            NULLIF(REGEXP_REPLACE((REGEXP_MATCH(raw_payload, '(\d[\d\s\xa0]{4,10})\s*zł'))[1], '[^0-9]', '', 'g'), '')::NUMERIC(12, 2)
+        ) AS price_pln,
+        COALESCE(
+            NULLIF(REPLACE(REGEXP_REPLACE(area_raw, '[^0-9.,]', '', 'g'), ',', '.'), '')::NUMERIC(8, 2),
+            NULLIF(REPLACE((REGEXP_MATCH(title || ' ' || raw_payload, '(\d{2,3}(?:[.,]\d{1,2})?)\s*m[²2]'))[1], ',', '.'), '')::NUMERIC(8, 2)
+        ) AS area_sqm,
+        COALESCE(
+            NULLIF(REGEXP_REPLACE(rooms_raw, '[^0-9]', '', 'g'), '')::INT,
+            NULLIF((REGEXP_MATCH(title || ' ' || raw_payload, '(\d)\s*(?:poko|-poko)'))[1], '')::INT,
+            2
+        ) AS rooms_count,
+        location_raw,
+        COALESCE(
+            NULLIF(TRIM(image_url), ''),
+            (REGEXP_MATCH(raw_payload, '(https://ireland\.apollo\.olxcdn\.com/[^"''\s]+)'))[1]
+        ) AS image_url,
+        CASE
+            WHEN location_raw ILIKE '%Warszawa%' OR offer_url ILIKE '%warszawa%' THEN 'Warszawa'
+            WHEN location_raw ILIKE '%Kraków%' OR offer_url ILIKE '%krakow%' THEN 'Kraków'
+            WHEN location_raw ILIKE '%Wrocław%' OR offer_url ILIKE '%wroclaw%' THEN 'Wrocław'
+            WHEN location_raw ILIKE '%Łódź%' OR offer_url ILIKE '%lodz%' THEN 'Łódź'
+            WHEN location_raw ILIKE '%Poznań%' OR offer_url ILIKE '%poznan%' THEN 'Poznań'
+            WHEN location_raw ILIKE '%Gdańsk%' OR offer_url ILIKE '%gdansk%' THEN 'Gdańsk'
+            WHEN location_raw ILIKE '%Szczecin%' OR offer_url ILIKE '%szczecin%' THEN 'Szczecin'
+            WHEN location_raw ILIKE '%Lublin%' OR offer_url ILIKE '%lublin%' THEN 'Lublin'
+            WHEN location_raw ILIKE '%Bydgoszcz%' OR offer_url ILIKE '%bydgoszcz%' THEN 'Bydgoszcz'
+            WHEN location_raw ILIKE '%Białystok%' OR offer_url ILIKE '%bialystok%' THEN 'Białystok'
+            WHEN location_raw ILIKE '%Katowice%' OR offer_url ILIKE '%katowice%' THEN 'Katowice'
+            WHEN location_raw ILIKE '%Gdynia%' OR offer_url ILIKE '%gdynia%' THEN 'Gdynia'
+            WHEN location_raw ILIKE '%Częstochowa%' OR offer_url ILIKE '%czestochowa%' THEN 'Częstochowa'
+            WHEN location_raw ILIKE '%Radom%' OR offer_url ILIKE '%radom%' THEN 'Radom'
+            WHEN location_raw ILIKE '%Sosnowiec%' OR offer_url ILIKE '%sosnowiec%' THEN 'Sosnowiec'
+            WHEN location_raw ILIKE '%Toruń%' OR offer_url ILIKE '%torun%' THEN 'Toruń'
+            WHEN location_raw ILIKE '%Kielce%' OR offer_url ILIKE '%kielce%' THEN 'Kielce'
+            WHEN location_raw ILIKE '%Gliwice%' OR offer_url ILIKE '%gliwice%' THEN 'Gliwice'
+            WHEN location_raw ILIKE '%Zabrze%' OR offer_url ILIKE '%zabrze%' THEN 'Zabrze'
+            WHEN location_raw ILIKE '%Bytom%' OR offer_url ILIKE '%bytom%' THEN 'Bytom'
+            WHEN location_raw ILIKE '%Olsztyn%' OR offer_url ILIKE '%olsztyn%' THEN 'Olsztyn'
+            WHEN location_raw ILIKE '%Bielsko-Biała%' OR offer_url ILIKE '%bielsko-biala%' THEN 'Bielsko-Biała'
+            WHEN location_raw ILIKE '%Rzeszów%' OR offer_url ILIKE '%rzeszow%' THEN 'Rzeszów'
+            WHEN location_raw ILIKE '%Ruda Śląska%' OR offer_url ILIKE '%ruda-slaska%' THEN 'Ruda Śląska'
+            WHEN location_raw ILIKE '%Rybnik%' OR offer_url ILIKE '%rybnik%' THEN 'Rybnik'
+            WHEN location_raw ILIKE '%Tychy%' OR offer_url ILIKE '%tychy%' THEN 'Tychy'
+            WHEN location_raw ILIKE '%Dąbrowa Górnicza%' OR offer_url ILIKE '%dabrowa-gornicza%' THEN 'Dąbrowa Górnicza'
+            WHEN location_raw ILIKE '%Płock%' OR offer_url ILIKE '%plock%' THEN 'Płock'
+            WHEN location_raw ILIKE '%Elbląg%' OR offer_url ILIKE '%elblag%' THEN 'Elbląg'
+            WHEN location_raw ILIKE '%Opole%' OR offer_url ILIKE '%opole%' THEN 'Opole'
+            ELSE 'Łódź'
+        END AS city,
+        CASE
+            WHEN ARRAY_LENGTH(STRING_TO_ARRAY(location_raw, ','), 1) >= 3
+                THEN TRIM(SPLIT_PART(location_raw, ',', 2))
+            WHEN ARRAY_LENGTH(STRING_TO_ARRAY(location_raw, ','), 1) = 2
+                THEN TRIM(SPLIT_PART(location_raw, ',', 1))
+            ELSE 'Centrum'
+        END AS raw_district,
+        raw_payload,
+        scraped_at
+    FROM raw_source
+),
+
+cleaned AS (
+    SELECT
+        raw_id,
+        source_portal,
+        offer_url,
+        title,
+        price_pln,
+        area_sqm,
+        rooms_count,
+        location_raw,
+        image_url,
+        city,
+        CASE
+            WHEN raw_district IS NULL OR raw_district = '' OR LOWER(raw_district) = LOWER(city)
+                THEN 'Centrum'
+            ELSE raw_district
+        END AS district,
+        raw_payload,
+        scraped_at
+    FROM extracted
+    WHERE price_pln IS NOT NULL
+      AND price_pln > 50000
+      AND area_sqm IS NOT NULL
+      AND area_sqm BETWEEN 10 AND 500
+)
+
+SELECT
+    *,
+    ROUND(price_pln / NULLIF(area_sqm, 0), 2) AS price_per_sqm,
+    MD5(
+        LOWER(city) || '|' ||
+        LOWER(district) || '|' ||
+        ROUND(area_sqm, 2)::TEXT || '|' ||
+        COALESCE(rooms_count, 0)::TEXT || '|' ||
+        ROUND(price_pln, -2)::TEXT
+    ) AS property_fingerprint
+FROM cleaned
+  );
+[0m11:33:22.455569 [debug] [Thread-1 (]: SQL status: CREATE VIEW in 0.0 seconds
+[0m11:33:22.462341 [debug] [Thread-1 (]: Using postgres connection "model.real_estate_dbt.stg_listings"
+[0m11:33:22.463912 [debug] [Thread-1 (]: On model.real_estate_dbt.stg_listings: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "model.real_estate_dbt.stg_listings"} */
+alter table "real_estate"."analytical"."stg_listings" rename to "stg_listings__dbt_backup"
+[0m11:33:22.465899 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.0 seconds
+[0m11:33:22.469674 [debug] [Thread-1 (]: Using postgres connection "model.real_estate_dbt.stg_listings"
+[0m11:33:22.471097 [debug] [Thread-1 (]: On model.real_estate_dbt.stg_listings: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "model.real_estate_dbt.stg_listings"} */
+alter table "real_estate"."analytical"."stg_listings__dbt_tmp" rename to "stg_listings"
+[0m11:33:22.473438 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.0 seconds
+[0m11:33:22.488620 [debug] [Thread-1 (]: On model.real_estate_dbt.stg_listings: COMMIT
+[0m11:33:22.490021 [debug] [Thread-1 (]: Using postgres connection "model.real_estate_dbt.stg_listings"
+[0m11:33:22.491087 [debug] [Thread-1 (]: On model.real_estate_dbt.stg_listings: COMMIT
+[0m11:33:22.494158 [debug] [Thread-1 (]: SQL status: COMMIT in 0.0 seconds
+[0m11:33:22.501253 [debug] [Thread-1 (]: Applying DROP to: "real_estate"."analytical"."stg_listings__dbt_backup"
+[0m11:33:22.507334 [debug] [Thread-1 (]: Using postgres connection "model.real_estate_dbt.stg_listings"
+[0m11:33:22.508729 [debug] [Thread-1 (]: On model.real_estate_dbt.stg_listings: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "model.real_estate_dbt.stg_listings"} */
+drop view if exists "real_estate"."analytical"."stg_listings__dbt_backup" cascade
+[0m11:33:22.513064 [debug] [Thread-1 (]: SQL status: DROP VIEW in 0.0 seconds
+[0m11:33:22.515309 [debug] [Thread-1 (]: Timing info for model.real_estate_dbt.stg_listings (execute): 11:33:22.393911 => 11:33:22.515110
+[0m11:33:22.516400 [debug] [Thread-1 (]: On model.real_estate_dbt.stg_listings: Close
+[0m11:33:22.518066 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '1de99b02-95a4-45bb-80fc-272b0ba816a9', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7be680be92d0>]}
+[0m11:33:22.519366 [info ] [Thread-1 (]: 1 of 3 OK created sql view model analytical.stg_listings ....................... [[32mCREATE VIEW[0m in 0.15s]
+[0m11:33:22.520843 [debug] [Thread-1 (]: Finished running node model.real_estate_dbt.stg_listings
+[0m11:33:22.522911 [debug] [Thread-3 (]: Began running node model.real_estate_dbt.dim_price_history
+[0m11:33:22.524789 [info ] [Thread-3 (]: 2 of 3 START sql table model analytical.dim_price_history ...................... [RUN]
+[0m11:33:22.526883 [debug] [Thread-3 (]: Acquiring new postgres connection 'model.real_estate_dbt.dim_price_history'
+[0m11:33:22.528267 [debug] [Thread-3 (]: Began compiling node model.real_estate_dbt.dim_price_history
+[0m11:33:22.532120 [debug] [Thread-3 (]: Writing injected SQL for node "model.real_estate_dbt.dim_price_history"
+[0m11:33:22.540155 [debug] [Thread-3 (]: Timing info for model.real_estate_dbt.dim_price_history (compile): 11:33:22.529428 => 11:33:22.539840
+[0m11:33:22.541238 [debug] [Thread-3 (]: Began executing node model.real_estate_dbt.dim_price_history
+[0m11:33:22.609831 [debug] [Thread-3 (]: Writing runtime sql for node "model.real_estate_dbt.dim_price_history"
+[0m11:33:22.618257 [debug] [Thread-3 (]: Using postgres connection "model.real_estate_dbt.dim_price_history"
+[0m11:33:22.619548 [debug] [Thread-3 (]: On model.real_estate_dbt.dim_price_history: BEGIN
+[0m11:33:22.620843 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m11:33:22.631917 [debug] [Thread-3 (]: SQL status: BEGIN in 0.0 seconds
+[0m11:33:22.633314 [debug] [Thread-3 (]: Using postgres connection "model.real_estate_dbt.dim_price_history"
+[0m11:33:22.634482 [debug] [Thread-3 (]: On model.real_estate_dbt.dim_price_history: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "model.real_estate_dbt.dim_price_history"} */
+
+  
+    
+
+  create  table "real_estate"."analytical"."dim_price_history__dbt_tmp"
+  
+  
+    as
+  
+  (
+    WITH staged AS (
+    SELECT * FROM "real_estate"."analytical"."stg_listings"
+),
+
+versioned AS (
+    SELECT
+        offer_url,
+        property_fingerprint,
+        source_portal,
+        title,
+        city,
+        district,
+        area_sqm,
+        rooms_count,
+        price_pln,
+        price_per_sqm,
+        image_url,
+        LAG(price_pln) OVER (
+            PARTITION BY offer_url
+            ORDER BY scraped_at ASC
+        ) AS previous_price_pln,
+        scraped_at AS valid_from,
+        LEAD(scraped_at) OVER (
+            PARTITION BY offer_url
+            ORDER BY scraped_at ASC
+        ) AS valid_to,
+        ROW_NUMBER() OVER (
+            PARTITION BY offer_url
+            ORDER BY scraped_at ASC
+        ) AS version_number
+    FROM staged
+)
+
+SELECT
+    offer_url,
+    property_fingerprint,
+    source_portal,
+    title,
+    city,
+    district,
+    area_sqm,
+    rooms_count,
+    version_number,
+    price_pln,
+    previous_price_pln,
+    COALESCE(price_pln - previous_price_pln, 0) AS price_change_pln,
+    CASE
+        WHEN previous_price_pln IS NOT NULL AND previous_price_pln > 0
+        THEN ROUND(((price_pln - previous_price_pln) / previous_price_pln) * 100, 2)
+        ELSE 0.00
+    END AS price_change_pct,
+    price_per_sqm,
+    image_url,
+    valid_from,
+    valid_to,
+    CASE WHEN valid_to IS NULL THEN TRUE ELSE FALSE END AS is_current
+FROM versioned
+ORDER BY offer_url, version_number
+  );
+  
+[0m11:33:27.258016 [debug] [Thread-3 (]: SQL status: SELECT 121839 in 5.0 seconds
+[0m11:33:27.262772 [debug] [Thread-3 (]: Using postgres connection "model.real_estate_dbt.dim_price_history"
+[0m11:33:27.264196 [debug] [Thread-3 (]: On model.real_estate_dbt.dim_price_history: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "model.real_estate_dbt.dim_price_history"} */
+alter table "real_estate"."analytical"."dim_price_history" rename to "dim_price_history__dbt_backup"
+[0m11:33:27.265822 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.0 seconds
+[0m11:33:27.269226 [debug] [Thread-3 (]: Using postgres connection "model.real_estate_dbt.dim_price_history"
+[0m11:33:27.270584 [debug] [Thread-3 (]: On model.real_estate_dbt.dim_price_history: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "model.real_estate_dbt.dim_price_history"} */
+alter table "real_estate"."analytical"."dim_price_history__dbt_tmp" rename to "dim_price_history"
+[0m11:33:27.272386 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.0 seconds
+[0m11:33:27.278259 [debug] [Thread-3 (]: On model.real_estate_dbt.dim_price_history: COMMIT
+[0m11:33:27.279572 [debug] [Thread-3 (]: Using postgres connection "model.real_estate_dbt.dim_price_history"
+[0m11:33:27.280571 [debug] [Thread-3 (]: On model.real_estate_dbt.dim_price_history: COMMIT
+[0m11:33:27.305475 [debug] [Thread-3 (]: SQL status: COMMIT in 0.0 seconds
+[0m11:33:27.308958 [debug] [Thread-3 (]: Applying DROP to: "real_estate"."analytical"."dim_price_history__dbt_backup"
+[0m11:33:27.315602 [debug] [Thread-3 (]: Using postgres connection "model.real_estate_dbt.dim_price_history"
+[0m11:33:27.317594 [debug] [Thread-3 (]: On model.real_estate_dbt.dim_price_history: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "model.real_estate_dbt.dim_price_history"} */
+drop table if exists "real_estate"."analytical"."dim_price_history__dbt_backup" cascade
+[0m11:33:27.324910 [debug] [Thread-3 (]: SQL status: DROP TABLE in 0.0 seconds
+[0m11:33:27.327818 [debug] [Thread-3 (]: Timing info for model.real_estate_dbt.dim_price_history (execute): 11:33:22.542192 => 11:33:27.327616
+[0m11:33:27.329009 [debug] [Thread-3 (]: On model.real_estate_dbt.dim_price_history: Close
+[0m11:33:27.330565 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '1de99b02-95a4-45bb-80fc-272b0ba816a9', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7be6847d68d0>]}
+[0m11:33:27.332069 [info ] [Thread-3 (]: 2 of 3 OK created sql table model analytical.dim_price_history ................. [[32mSELECT 121839[0m in 4.80s]
+[0m11:33:27.333979 [debug] [Thread-3 (]: Finished running node model.real_estate_dbt.dim_price_history
+[0m11:33:27.336249 [debug] [Thread-2 (]: Began running node model.real_estate_dbt.fct_listings_scored
+[0m11:33:27.337822 [info ] [Thread-2 (]: 3 of 3 START sql table model analytical.fct_listings_scored .................... [RUN]
+[0m11:33:27.340476 [debug] [Thread-2 (]: Acquiring new postgres connection 'model.real_estate_dbt.fct_listings_scored'
+[0m11:33:27.342263 [debug] [Thread-2 (]: Began compiling node model.real_estate_dbt.fct_listings_scored
+[0m11:33:27.346763 [debug] [Thread-2 (]: Writing injected SQL for node "model.real_estate_dbt.fct_listings_scored"
+[0m11:33:27.355376 [debug] [Thread-2 (]: Timing info for model.real_estate_dbt.fct_listings_scored (compile): 11:33:27.343380 => 11:33:27.355040
+[0m11:33:27.356915 [debug] [Thread-2 (]: Began executing node model.real_estate_dbt.fct_listings_scored
+[0m11:33:27.363581 [debug] [Thread-2 (]: Writing runtime sql for node "model.real_estate_dbt.fct_listings_scored"
+[0m11:33:27.373419 [debug] [Thread-2 (]: Using postgres connection "model.real_estate_dbt.fct_listings_scored"
+[0m11:33:27.374723 [debug] [Thread-2 (]: On model.real_estate_dbt.fct_listings_scored: BEGIN
+[0m11:33:27.375919 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m11:33:27.388305 [debug] [Thread-2 (]: SQL status: BEGIN in 0.0 seconds
+[0m11:33:27.389617 [debug] [Thread-2 (]: Using postgres connection "model.real_estate_dbt.fct_listings_scored"
+[0m11:33:27.391113 [debug] [Thread-2 (]: On model.real_estate_dbt.fct_listings_scored: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "model.real_estate_dbt.fct_listings_scored"} */
+
+  
+    
+
+  create  table "real_estate"."analytical"."fct_listings_scored__dbt_tmp"
+  
+  
+    as
+  
+  (
+    WITH latest_per_url AS (
+    SELECT * FROM "real_estate"."analytical"."dim_price_history" WHERE is_current = TRUE
+),
+
+portal_agg AS (
+    SELECT
+        property_fingerprint,
+        COUNT(*) AS portal_listings_count,
+        STRING_AGG(DISTINCT source_portal, ', ') AS listed_on_portals
+    FROM latest_per_url
+    GROUP BY property_fingerprint
+),
+
+deduplicated AS (
+    SELECT
+        l.property_fingerprint,
+        l.offer_url AS primary_offer_url,
+        l.source_portal AS primary_portal,
+        l.title,
+        l.city,
+        l.district,
+        l.area_sqm,
+        l.rooms_count,
+        l.price_pln,
+        l.price_per_sqm,
+        l.price_change_pln,
+        l.price_change_pct,
+        l.image_url,
+        l.valid_from AS last_scraped_at,
+        pa.portal_listings_count,
+        pa.listed_on_portals,
+        ROW_NUMBER() OVER (
+            PARTITION BY l.property_fingerprint
+            ORDER BY CASE WHEN l.source_portal = 'otodom' THEN 1 ELSE 2 END, l.valid_from ASC
+        ) AS dedup_rank
+    FROM latest_per_url l
+    JOIN portal_agg pa ON l.property_fingerprint = pa.property_fingerprint
+),
+
+unique_properties AS (
+    SELECT * FROM deduplicated WHERE dedup_rank = 1
+),
+
+market_benchmarks AS (
+    SELECT
+        *,
+        ROUND(AVG(price_per_sqm) OVER (PARTITION BY city), 2) AS city_avg_sqm,
+        CASE
+            WHEN city = 'Warszawa' THEN 16200.00
+            WHEN city = 'Kraków' THEN 14100.00
+            WHEN city = 'Gdańsk' THEN 12800.00
+            WHEN city = 'Wrocław' THEN 12600.00
+            WHEN city = 'Gdynia' THEN 12400.00
+            WHEN city = 'Poznań' THEN 11200.00
+            WHEN city = 'Rzeszów' THEN 9800.00
+            WHEN city = 'Szczecin' THEN 9600.00
+            WHEN city = 'Lublin' THEN 9500.00
+            WHEN city = 'Białystok' THEN 9300.00
+            WHEN city = 'Bielsko-Biała' THEN 9100.00
+            WHEN city = 'Toruń' THEN 9000.00
+            WHEN city = 'Olsztyn' THEN 8900.00
+            WHEN city = 'Łódź' THEN 8650.00
+            WHEN city = 'Kielce' THEN 8600.00
+            WHEN city = 'Bydgoszcz' THEN 8500.00
+            WHEN city = 'Opole' THEN 8400.00
+            WHEN city = 'Katowice' THEN 8200.00
+            WHEN city = 'Gliwice' THEN 7800.00
+            WHEN city = 'Tychy' THEN 7700.00
+            WHEN city = 'Radom' THEN 7200.00
+            WHEN city = 'Płock' THEN 7100.00
+            WHEN city = 'Częstochowa' THEN 6900.00
+            WHEN city = 'Elbląg' THEN 6800.00
+            WHEN city = 'Dąbrowa Górnicza' THEN 6500.00
+            WHEN city = 'Sosnowiec' THEN 6300.00
+            WHEN city = 'Rybnik' THEN 6100.00
+            WHEN city = 'Ruda Śląska' THEN 5800.00
+            WHEN city = 'Zabrze' THEN 5600.00
+            WHEN city = 'Bytom' THEN 4900.00
+            ELSE 8500.00
+        END AS nbp_benchmark_sqm
+    FROM unique_properties
+),
+
+scored AS (
+    SELECT
+        *,
+        ROUND(((price_per_sqm - city_avg_sqm) / NULLIF(city_avg_sqm, 0)) * 100, 2) AS vs_city_avg_pct,
+        ROUND(((price_per_sqm - nbp_benchmark_sqm) / nbp_benchmark_sqm) * 100, 2) AS vs_nbp_benchmark_pct,
+        ROUND((nbp_benchmark_sqm - price_per_sqm) * area_sqm, 0) AS nbp_arbitrage_pln,
+        ROUND(
+            ((LEAST(95.0, GREATEST(38.0, nbp_benchmark_sqm * 0.0058)) * area_sqm * 12.0) / NULLIF(price_pln, 0)) * 100,
+            2
+        ) AS est_gross_yield_pct,
+        CASE
+            WHEN price_per_sqm <= nbp_benchmark_sqm * 0.95 THEN 'OKAZJA INWESTYCYJNA (Poniżej NBP)'
+            WHEN price_per_sqm <= city_avg_sqm * 0.95 THEN 'PONIŻEJ ŚREDNIEJ MIASTA'
+            WHEN price_per_sqm <= city_avg_sqm * 1.05 THEN 'CENA RYNKOWA'
+            ELSE 'PRZEPŁACONA / PREMIUM'
+        END AS investment_score
+    FROM market_benchmarks
+)
+
+SELECT
+    property_fingerprint,
+    primary_portal,
+    listed_on_portals,
+    portal_listings_count,
+    title,
+    city,
+    district,
+    rooms_count,
+    area_sqm,
+    price_pln,
+    price_per_sqm,
+    price_change_pln,
+    price_change_pct,
+    city_avg_sqm,
+    nbp_benchmark_sqm,
+    vs_city_avg_pct,
+    vs_nbp_benchmark_pct,
+    nbp_arbitrage_pln,
+    est_gross_yield_pct,
+    LEAST(
+        99,
+        GREATEST(
+            1,
+            ROUND(
+                0.45 * LEAST(100.0, GREATEST(0.0, 60.0 - (COALESCE(vs_nbp_benchmark_pct, 0) * 1.8))) +
+                0.35 * LEAST(100.0, GREATEST(0.0, 55.0 - (COALESCE(vs_city_avg_pct, 0) * 1.6))) +
+                0.20 * (
+                    CASE
+                        WHEN area_sqm BETWEEN 35 AND 62 AND rooms_count IN (2, 3) THEN 95.0
+                        WHEN area_sqm BETWEEN 25 AND 80 THEN 80.0
+                        ELSE 60.0
+                    END
+                ) +
+                CASE WHEN COALESCE(price_change_pln, 0) < 0 THEN 10.0 ELSE 0.0 END
+            )
+        )
+    )::INT AS investment_rating,
+    investment_score,
+    image_url,
+    primary_offer_url,
+    last_scraped_at
+FROM scored
+ORDER BY city ASC, price_per_sqm ASC
+  );
+  
+[0m11:33:28.893537 [debug] [Thread-2 (]: SQL status: SELECT 66925 in 2.0 seconds
+[0m11:33:28.897537 [debug] [Thread-2 (]: Using postgres connection "model.real_estate_dbt.fct_listings_scored"
+[0m11:33:28.899628 [debug] [Thread-2 (]: On model.real_estate_dbt.fct_listings_scored: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "model.real_estate_dbt.fct_listings_scored"} */
+alter table "real_estate"."analytical"."fct_listings_scored" rename to "fct_listings_scored__dbt_backup"
+[0m11:33:28.901288 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.0 seconds
+[0m11:33:28.904971 [debug] [Thread-2 (]: Using postgres connection "model.real_estate_dbt.fct_listings_scored"
+[0m11:33:28.906227 [debug] [Thread-2 (]: On model.real_estate_dbt.fct_listings_scored: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "model.real_estate_dbt.fct_listings_scored"} */
+alter table "real_estate"."analytical"."fct_listings_scored__dbt_tmp" rename to "fct_listings_scored"
+[0m11:33:28.907911 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.0 seconds
+[0m11:33:28.910946 [debug] [Thread-2 (]: On model.real_estate_dbt.fct_listings_scored: COMMIT
+[0m11:33:28.912103 [debug] [Thread-2 (]: Using postgres connection "model.real_estate_dbt.fct_listings_scored"
+[0m11:33:28.913327 [debug] [Thread-2 (]: On model.real_estate_dbt.fct_listings_scored: COMMIT
+[0m11:33:28.922284 [debug] [Thread-2 (]: SQL status: COMMIT in 0.0 seconds
+[0m11:33:28.925512 [debug] [Thread-2 (]: Applying DROP to: "real_estate"."analytical"."fct_listings_scored__dbt_backup"
+[0m11:33:28.927628 [debug] [Thread-2 (]: Using postgres connection "model.real_estate_dbt.fct_listings_scored"
+[0m11:33:28.928764 [debug] [Thread-2 (]: On model.real_estate_dbt.fct_listings_scored: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "model.real_estate_dbt.fct_listings_scored"} */
+drop table if exists "real_estate"."analytical"."fct_listings_scored__dbt_backup" cascade
+[0m11:33:28.945464 [debug] [Thread-2 (]: SQL status: DROP TABLE in 0.0 seconds
+[0m11:33:28.947936 [debug] [Thread-2 (]: Timing info for model.real_estate_dbt.fct_listings_scored (execute): 11:33:27.358249 => 11:33:28.947737
+[0m11:33:28.949165 [debug] [Thread-2 (]: On model.real_estate_dbt.fct_listings_scored: Close
+[0m11:33:28.950651 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '1de99b02-95a4-45bb-80fc-272b0ba816a9', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7be680d07350>]}
+[0m11:33:28.952234 [info ] [Thread-2 (]: 3 of 3 OK created sql table model analytical.fct_listings_scored ............... [[32mSELECT 66925[0m in 1.61s]
+[0m11:33:28.953943 [debug] [Thread-2 (]: Finished running node model.real_estate_dbt.fct_listings_scored
+[0m11:33:28.957065 [debug] [MainThread]: Using postgres connection "master"
+[0m11:33:28.958276 [debug] [MainThread]: On master: BEGIN
+[0m11:33:28.959367 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m11:33:28.969811 [debug] [MainThread]: SQL status: BEGIN in 0.0 seconds
+[0m11:33:28.971091 [debug] [MainThread]: On master: COMMIT
+[0m11:33:28.972101 [debug] [MainThread]: Using postgres connection "master"
+[0m11:33:28.973192 [debug] [MainThread]: On master: COMMIT
+[0m11:33:28.974386 [debug] [MainThread]: SQL status: COMMIT in 0.0 seconds
+[0m11:33:28.975385 [debug] [MainThread]: On master: Close
+[0m11:33:28.976846 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m11:33:28.978769 [debug] [MainThread]: Connection 'model.real_estate_dbt.stg_listings' was properly closed.
+[0m11:33:28.980370 [debug] [MainThread]: Connection 'model.real_estate_dbt.dim_price_history' was properly closed.
+[0m11:33:28.981837 [debug] [MainThread]: Connection 'model.real_estate_dbt.fct_listings_scored' was properly closed.
+[0m11:33:28.983529 [info ] [MainThread]: 
+[0m11:33:28.984852 [info ] [MainThread]: Finished running 1 view model, 2 table models in 0 hours 0 minutes and 6.74 seconds (6.74s).
+[0m11:33:28.987143 [debug] [MainThread]: Command end result
+[0m11:33:29.012837 [info ] [MainThread]: 
+[0m11:33:29.014405 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m11:33:29.016134 [info ] [MainThread]: 
+[0m11:33:29.017729 [info ] [MainThread]: Done. PASS=3 WARN=0 ERROR=0 SKIP=0 TOTAL=3
+[0m11:33:29.020475 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 7.6080976, "process_user_time": 2.661377, "process_kernel_time": 0.639525, "process_mem_max_rss": "124368", "process_in_blocks": "802", "process_out_blocks": "1312"}
+[0m11:33:29.022334 [debug] [MainThread]: Command `dbt run` succeeded at 11:33:29.022150 after 7.61 seconds
+[0m11:33:29.023405 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7be6846c9690>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7be6846c87d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7be68285eed0>]}
+[0m11:33:29.024414 [debug] [MainThread]: Flushing usage events
+[0m11:33:32.984147 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c4ebb812a10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c4ebb703ad0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c4ebb6d63d0>]}
+
+
+============================== 11:33:32.991198 | 7b0e5387-5f75-4375-9f4d-fd99c7aedcca ==============================
+[0m11:33:32.991198 [info ] [MainThread]: Running with dbt=1.7.20
+[0m11:33:32.992573 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'log_cache_events': 'False', 'write_json': 'True', 'partial_parse': 'True', 'cache_selected_only': 'False', 'warn_error': 'None', 'version_check': 'True', 'profiles_dir': '.', 'log_path': '/usr/app/dbt/logs', 'debug': 'False', 'fail_fast': 'False', 'use_colors': 'True', 'use_experimental_parser': 'False', 'no_print': 'None', 'quiet': 'False', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'invocation_command': 'dbt test --profiles-dir .', 'log_format': 'default', 'introspect': 'True', 'target_path': 'None', 'static_parser': 'True', 'send_anonymous_usage_stats': 'True'}
+[0m11:33:32.994217 [info ] [MainThread]: This version of dbt is deprecated and no longer receives regular patches, including for known bugs. We recommend upgrading to a newer supported version of dbt: https://docs.getdbt.com/docs/dbt-versions
+[0m11:33:32.995841 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecated_version_invocation', 'label': '7b0e5387-5f75-4375-9f4d-fd99c7aedcca', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c4ebb70c050>]}
+[0m11:33:33.123659 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '7b0e5387-5f75-4375-9f4d-fd99c7aedcca', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c4ebb70dfd0>]}
+[0m11:33:33.176061 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '7b0e5387-5f75-4375-9f4d-fd99c7aedcca', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c4eb983aa50>]}
+[0m11:33:33.178154 [info ] [MainThread]: Registered adapter: postgres=1.7.20
+[0m11:33:33.195009 [debug] [MainThread]: checksum: e60e9a7db60717b27391e9fcca7ffc2f1c59992fad004fb73a09489fe7f93d3f, vars: {}, profile: , target: , version: 1.7.20
+[0m11:33:33.317141 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m11:33:33.318493 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m11:33:33.324626 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '7b0e5387-5f75-4375-9f4d-fd99c7aedcca', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c4eb9790890>]}
+[0m11:33:33.353570 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '7b0e5387-5f75-4375-9f4d-fd99c7aedcca', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c4eb98fab10>]}
+[0m11:33:33.355254 [info ] [MainThread]: Found 3 models, 15 tests, 1 source, 0 exposures, 0 metrics, 401 macros, 0 groups, 0 semantic models
+[0m11:33:33.356899 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '7b0e5387-5f75-4375-9f4d-fd99c7aedcca', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c4eb98d7090>]}
+[0m11:33:33.361531 [info ] [MainThread]: 
+[0m11:33:33.363496 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m11:33:33.366014 [debug] [ThreadPool]: Acquiring new postgres connection 'list_real_estate_analytical'
+[0m11:33:33.382556 [debug] [ThreadPool]: Using postgres connection "list_real_estate_analytical"
+[0m11:33:33.384003 [debug] [ThreadPool]: On list_real_estate_analytical: BEGIN
+[0m11:33:33.385268 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m11:33:33.397770 [debug] [ThreadPool]: SQL status: BEGIN in 0.0 seconds
+[0m11:33:33.398960 [debug] [ThreadPool]: Using postgres connection "list_real_estate_analytical"
+[0m11:33:33.399980 [debug] [ThreadPool]: On list_real_estate_analytical: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "connection_name": "list_real_estate_analytical"} */
+select
+      'real_estate' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'analytical'
+    union all
+    select
+      'real_estate' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'analytical'
+    union all
+    select
+      'real_estate' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'analytical'
+  
+[0m11:33:33.404075 [debug] [ThreadPool]: SQL status: SELECT 3 in 0.0 seconds
+[0m11:33:33.406498 [debug] [ThreadPool]: On list_real_estate_analytical: ROLLBACK
+[0m11:33:33.408124 [debug] [ThreadPool]: On list_real_estate_analytical: Close
+[0m11:33:33.414240 [debug] [MainThread]: Using postgres connection "master"
+[0m11:33:33.415399 [debug] [MainThread]: On master: BEGIN
+[0m11:33:33.416398 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m11:33:33.426556 [debug] [MainThread]: SQL status: BEGIN in 0.0 seconds
+[0m11:33:33.427719 [debug] [MainThread]: Using postgres connection "master"
+[0m11:33:33.428711 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "connection_name": "master"} */
+with relation as (
+        select
+            pg_rewrite.ev_class as class,
+            pg_rewrite.oid as id
+        from pg_rewrite
+    ),
+    class as (
+        select
+            oid as id,
+            relname as name,
+            relnamespace as schema,
+            relkind as kind
+        from pg_class
+    ),
+    dependency as (
+        select distinct
+            pg_depend.objid as id,
+            pg_depend.refobjid as ref
+        from pg_depend
+    ),
+    schema as (
+        select
+            pg_namespace.oid as id,
+            pg_namespace.nspname as name
+        from pg_namespace
+        where nspname != 'information_schema' and nspname not like 'pg\_%'
+    ),
+    referenced as (
+        select
+            relation.id AS id,
+            referenced_class.name ,
+            referenced_class.schema ,
+            referenced_class.kind
+        from relation
+        join class as referenced_class on relation.class=referenced_class.id
+        where referenced_class.kind in ('r', 'v', 'm')
+    ),
+    relationships as (
+        select
+            referenced.name as referenced_name,
+            referenced.schema as referenced_schema_id,
+            dependent_class.name as dependent_name,
+            dependent_class.schema as dependent_schema_id,
+            referenced.kind as kind
+        from referenced
+        join dependency on referenced.id=dependency.id
+        join class as dependent_class on dependency.ref=dependent_class.id
+        where
+            (referenced.name != dependent_class.name or
+             referenced.schema != dependent_class.schema)
+    )
+
+    select
+        referenced_schema.name as referenced_schema,
+        relationships.referenced_name as referenced_name,
+        dependent_schema.name as dependent_schema,
+        relationships.dependent_name as dependent_name
+    from relationships
+    join schema as dependent_schema on relationships.dependent_schema_id=dependent_schema.id
+    join schema as referenced_schema on relationships.referenced_schema_id=referenced_schema.id
+    group by referenced_schema, referenced_name, dependent_schema, dependent_name
+    order by referenced_schema, referenced_name, dependent_schema, dependent_name;
+[0m11:33:33.433761 [debug] [MainThread]: SQL status: SELECT 1 in 0.0 seconds
+[0m11:33:33.436219 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '7b0e5387-5f75-4375-9f4d-fd99c7aedcca', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c4eb98a6ed0>]}
+[0m11:33:33.437663 [debug] [MainThread]: On master: ROLLBACK
+[0m11:33:33.438915 [debug] [MainThread]: Using postgres connection "master"
+[0m11:33:33.439943 [debug] [MainThread]: On master: BEGIN
+[0m11:33:33.441152 [debug] [MainThread]: SQL status: BEGIN in 0.0 seconds
+[0m11:33:33.442204 [debug] [MainThread]: On master: COMMIT
+[0m11:33:33.443243 [debug] [MainThread]: Using postgres connection "master"
+[0m11:33:33.444617 [debug] [MainThread]: On master: COMMIT
+[0m11:33:33.445793 [debug] [MainThread]: SQL status: COMMIT in 0.0 seconds
+[0m11:33:33.446772 [debug] [MainThread]: On master: Close
+[0m11:33:33.448307 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m11:33:33.449596 [info ] [MainThread]: 
+[0m11:33:33.458695 [debug] [Thread-1 (]: Began running node test.real_estate_dbt.accepted_values_fct_listings_scored_investment_score__OKAZJA_INWESTYCYJNA_Poni_ej_NBP___PONI_EJ_REDNIEJ_MIASTA__CENA_RYNKOWA__PRZEP_ACONA_PREMIUM.569ac443cb
+[0m11:33:33.459339 [debug] [Thread-2 (]: Began running node test.real_estate_dbt.not_null_dim_price_history_is_current.94957b6ea3
+[0m11:33:33.459757 [debug] [Thread-3 (]: Began running node test.real_estate_dbt.not_null_dim_price_history_offer_url.d97d870f69
+[0m11:33:33.460191 [debug] [Thread-4 (]: Began running node test.real_estate_dbt.not_null_dim_price_history_valid_from.f016291af5
+[0m11:33:33.461182 [info ] [Thread-1 (]: 1 of 15 START test accepted_values_fct_listings_scored_investment_score__OKAZJA_INWESTYCYJNA_Poni_ej_NBP___PONI_EJ_REDNIEJ_MIASTA__CENA_RYNKOWA__PRZEP_ACONA_PREMIUM  [RUN]
+[0m11:33:33.463342 [info ] [Thread-2 (]: 2 of 15 START test not_null_dim_price_history_is_current ....................... [RUN]
+[0m11:33:33.465034 [info ] [Thread-3 (]: 3 of 15 START test not_null_dim_price_history_offer_url ........................ [RUN]
+[0m11:33:33.466827 [info ] [Thread-4 (]: 4 of 15 START test not_null_dim_price_history_valid_from ....................... [RUN]
+[0m11:33:33.468899 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_real_estate_analytical, now test.real_estate_dbt.accepted_values_fct_listings_scored_investment_score__OKAZJA_INWESTYCYJNA_Poni_ej_NBP___PONI_EJ_REDNIEJ_MIASTA__CENA_RYNKOWA__PRZEP_ACONA_PREMIUM.569ac443cb)
+[0m11:33:33.470668 [debug] [Thread-2 (]: Acquiring new postgres connection 'test.real_estate_dbt.not_null_dim_price_history_is_current.94957b6ea3'
+[0m11:33:33.472273 [debug] [Thread-3 (]: Acquiring new postgres connection 'test.real_estate_dbt.not_null_dim_price_history_offer_url.d97d870f69'
+[0m11:33:33.474617 [debug] [Thread-4 (]: Acquiring new postgres connection 'test.real_estate_dbt.not_null_dim_price_history_valid_from.f016291af5'
+[0m11:33:33.476460 [debug] [Thread-1 (]: Began compiling node test.real_estate_dbt.accepted_values_fct_listings_scored_investment_score__OKAZJA_INWESTYCYJNA_Poni_ej_NBP___PONI_EJ_REDNIEJ_MIASTA__CENA_RYNKOWA__PRZEP_ACONA_PREMIUM.569ac443cb
+[0m11:33:33.478821 [debug] [Thread-2 (]: Began compiling node test.real_estate_dbt.not_null_dim_price_history_is_current.94957b6ea3
+[0m11:33:33.480115 [debug] [Thread-3 (]: Began compiling node test.real_estate_dbt.not_null_dim_price_history_offer_url.d97d870f69
+[0m11:33:33.481230 [debug] [Thread-4 (]: Began compiling node test.real_estate_dbt.not_null_dim_price_history_valid_from.f016291af5
+[0m11:33:33.498924 [debug] [Thread-1 (]: Writing injected SQL for node "test.real_estate_dbt.accepted_values_fct_listings_scored_investment_score__OKAZJA_INWESTYCYJNA_Poni_ej_NBP___PONI_EJ_REDNIEJ_MIASTA__CENA_RYNKOWA__PRZEP_ACONA_PREMIUM.569ac443cb"
+[0m11:33:33.507012 [debug] [Thread-2 (]: Writing injected SQL for node "test.real_estate_dbt.not_null_dim_price_history_is_current.94957b6ea3"
+[0m11:33:33.511915 [debug] [Thread-3 (]: Writing injected SQL for node "test.real_estate_dbt.not_null_dim_price_history_offer_url.d97d870f69"
+[0m11:33:33.517754 [debug] [Thread-4 (]: Writing injected SQL for node "test.real_estate_dbt.not_null_dim_price_history_valid_from.f016291af5"
+[0m11:33:33.525394 [debug] [Thread-1 (]: Timing info for test.real_estate_dbt.accepted_values_fct_listings_scored_investment_score__OKAZJA_INWESTYCYJNA_Poni_ej_NBP___PONI_EJ_REDNIEJ_MIASTA__CENA_RYNKOWA__PRZEP_ACONA_PREMIUM.569ac443cb (compile): 11:33:33.482149 => 11:33:33.524873
+[0m11:33:33.527212 [debug] [Thread-1 (]: Began executing node test.real_estate_dbt.accepted_values_fct_listings_scored_investment_score__OKAZJA_INWESTYCYJNA_Poni_ej_NBP___PONI_EJ_REDNIEJ_MIASTA__CENA_RYNKOWA__PRZEP_ACONA_PREMIUM.569ac443cb
+[0m11:33:33.527877 [debug] [Thread-2 (]: Timing info for test.real_estate_dbt.not_null_dim_price_history_is_current.94957b6ea3 (compile): 11:33:33.499287 => 11:33:33.527583
+[0m11:33:33.529143 [debug] [Thread-3 (]: Timing info for test.real_estate_dbt.not_null_dim_price_history_offer_url.d97d870f69 (compile): 11:33:33.508088 => 11:33:33.528760
+[0m11:33:33.545866 [debug] [Thread-4 (]: Timing info for test.real_estate_dbt.not_null_dim_price_history_valid_from.f016291af5 (compile): 11:33:33.513156 => 11:33:33.545547
+[0m11:33:33.547052 [debug] [Thread-1 (]: Writing runtime sql for node "test.real_estate_dbt.accepted_values_fct_listings_scored_investment_score__OKAZJA_INWESTYCYJNA_Poni_ej_NBP___PONI_EJ_REDNIEJ_MIASTA__CENA_RYNKOWA__PRZEP_ACONA_PREMIUM.569ac443cb"
+[0m11:33:33.547481 [debug] [Thread-2 (]: Began executing node test.real_estate_dbt.not_null_dim_price_history_is_current.94957b6ea3
+[0m11:33:33.548850 [debug] [Thread-3 (]: Began executing node test.real_estate_dbt.not_null_dim_price_history_offer_url.d97d870f69
+[0m11:33:33.550253 [debug] [Thread-4 (]: Began executing node test.real_estate_dbt.not_null_dim_price_history_valid_from.f016291af5
+[0m11:33:33.554687 [debug] [Thread-2 (]: Writing runtime sql for node "test.real_estate_dbt.not_null_dim_price_history_is_current.94957b6ea3"
+[0m11:33:33.557829 [debug] [Thread-3 (]: Writing runtime sql for node "test.real_estate_dbt.not_null_dim_price_history_offer_url.d97d870f69"
+[0m11:33:33.560889 [debug] [Thread-4 (]: Writing runtime sql for node "test.real_estate_dbt.not_null_dim_price_history_valid_from.f016291af5"
+[0m11:33:33.565019 [debug] [Thread-1 (]: Using postgres connection "test.real_estate_dbt.accepted_values_fct_listings_scored_investment_score__OKAZJA_INWESTYCYJNA_Poni_ej_NBP___PONI_EJ_REDNIEJ_MIASTA__CENA_RYNKOWA__PRZEP_ACONA_PREMIUM.569ac443cb"
+[0m11:33:33.566450 [debug] [Thread-1 (]: On test.real_estate_dbt.accepted_values_fct_listings_scored_investment_score__OKAZJA_INWESTYCYJNA_Poni_ej_NBP___PONI_EJ_REDNIEJ_MIASTA__CENA_RYNKOWA__PRZEP_ACONA_PREMIUM.569ac443cb: BEGIN
+[0m11:33:33.567068 [debug] [Thread-2 (]: Using postgres connection "test.real_estate_dbt.not_null_dim_price_history_is_current.94957b6ea3"
+[0m11:33:33.568197 [debug] [Thread-3 (]: Using postgres connection "test.real_estate_dbt.not_null_dim_price_history_offer_url.d97d870f69"
+[0m11:33:33.568790 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m11:33:33.570406 [debug] [Thread-2 (]: On test.real_estate_dbt.not_null_dim_price_history_is_current.94957b6ea3: BEGIN
+[0m11:33:33.570921 [debug] [Thread-4 (]: Using postgres connection "test.real_estate_dbt.not_null_dim_price_history_valid_from.f016291af5"
+[0m11:33:33.572252 [debug] [Thread-3 (]: On test.real_estate_dbt.not_null_dim_price_history_offer_url.d97d870f69: BEGIN
+[0m11:33:33.575315 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m11:33:33.576792 [debug] [Thread-4 (]: On test.real_estate_dbt.not_null_dim_price_history_valid_from.f016291af5: BEGIN
+[0m11:33:33.578063 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m11:33:33.580394 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m11:33:33.586881 [debug] [Thread-1 (]: SQL status: BEGIN in 0.0 seconds
+[0m11:33:33.588556 [debug] [Thread-1 (]: Using postgres connection "test.real_estate_dbt.accepted_values_fct_listings_scored_investment_score__OKAZJA_INWESTYCYJNA_Poni_ej_NBP___PONI_EJ_REDNIEJ_MIASTA__CENA_RYNKOWA__PRZEP_ACONA_PREMIUM.569ac443cb"
+[0m11:33:33.590098 [debug] [Thread-1 (]: On test.real_estate_dbt.accepted_values_fct_listings_scored_investment_score__OKAZJA_INWESTYCYJNA_Poni_ej_NBP___PONI_EJ_REDNIEJ_MIASTA__CENA_RYNKOWA__PRZEP_ACONA_PREMIUM.569ac443cb: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "test.real_estate_dbt.accepted_values_fct_listings_scored_investment_score__OKAZJA_INWESTYCYJNA_Poni_ej_NBP___PONI_EJ_REDNIEJ_MIASTA__CENA_RYNKOWA__PRZEP_ACONA_PREMIUM.569ac443cb"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+with all_values as (
+
+    select
+        investment_score as value_field,
+        count(*) as n_records
+
+    from "real_estate"."analytical"."fct_listings_scored"
+    group by investment_score
+
+)
+
+select *
+from all_values
+where value_field not in (
+    'OKAZJA INWESTYCYJNA (Poniżej NBP)','PONIŻEJ ŚREDNIEJ MIASTA','CENA RYNKOWA','PRZEPŁACONA / PREMIUM'
+)
+
+
+
+      
+    ) dbt_internal_test
+[0m11:33:33.590967 [debug] [Thread-2 (]: SQL status: BEGIN in 0.0 seconds
+[0m11:33:33.592626 [debug] [Thread-2 (]: Using postgres connection "test.real_estate_dbt.not_null_dim_price_history_is_current.94957b6ea3"
+[0m11:33:33.593646 [debug] [Thread-3 (]: SQL status: BEGIN in 0.0 seconds
+[0m11:33:33.594155 [debug] [Thread-2 (]: On test.real_estate_dbt.not_null_dim_price_history_is_current.94957b6ea3: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "test.real_estate_dbt.not_null_dim_price_history_is_current.94957b6ea3"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select is_current
+from "real_estate"."analytical"."dim_price_history"
+where is_current is null
+
+
+
+      
+    ) dbt_internal_test
+[0m11:33:33.595483 [debug] [Thread-3 (]: Using postgres connection "test.real_estate_dbt.not_null_dim_price_history_offer_url.d97d870f69"
+[0m11:33:33.597039 [debug] [Thread-4 (]: SQL status: BEGIN in 0.0 seconds
+[0m11:33:33.598135 [debug] [Thread-3 (]: On test.real_estate_dbt.not_null_dim_price_history_offer_url.d97d870f69: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "test.real_estate_dbt.not_null_dim_price_history_offer_url.d97d870f69"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select offer_url
+from "real_estate"."analytical"."dim_price_history"
+where offer_url is null
+
+
+
+      
+    ) dbt_internal_test
+[0m11:33:33.599334 [debug] [Thread-4 (]: Using postgres connection "test.real_estate_dbt.not_null_dim_price_history_valid_from.f016291af5"
+[0m11:33:33.606216 [debug] [Thread-4 (]: On test.real_estate_dbt.not_null_dim_price_history_valid_from.f016291af5: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "test.real_estate_dbt.not_null_dim_price_history_valid_from.f016291af5"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select valid_from
+from "real_estate"."analytical"."dim_price_history"
+where valid_from is null
+
+
+
+      
+    ) dbt_internal_test
+[0m11:33:33.618836 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.0 seconds
+[0m11:33:33.622139 [debug] [Thread-1 (]: Timing info for test.real_estate_dbt.accepted_values_fct_listings_scored_investment_score__OKAZJA_INWESTYCYJNA_Poni_ej_NBP___PONI_EJ_REDNIEJ_MIASTA__CENA_RYNKOWA__PRZEP_ACONA_PREMIUM.569ac443cb (execute): 11:33:33.529432 => 11:33:33.621864
+[0m11:33:33.623652 [debug] [Thread-1 (]: On test.real_estate_dbt.accepted_values_fct_listings_scored_investment_score__OKAZJA_INWESTYCYJNA_Poni_ej_NBP___PONI_EJ_REDNIEJ_MIASTA__CENA_RYNKOWA__PRZEP_ACONA_PREMIUM.569ac443cb: ROLLBACK
+[0m11:33:33.625235 [debug] [Thread-1 (]: On test.real_estate_dbt.accepted_values_fct_listings_scored_investment_score__OKAZJA_INWESTYCYJNA_Poni_ej_NBP___PONI_EJ_REDNIEJ_MIASTA__CENA_RYNKOWA__PRZEP_ACONA_PREMIUM.569ac443cb: Close
+[0m11:33:33.627554 [info ] [Thread-1 (]: 1 of 15 PASS accepted_values_fct_listings_scored_investment_score__OKAZJA_INWESTYCYJNA_Poni_ej_NBP___PONI_EJ_REDNIEJ_MIASTA__CENA_RYNKOWA__PRZEP_ACONA_PREMIUM  [[32mPASS[0m in 0.16s]
+[0m11:33:33.628169 [debug] [Thread-3 (]: SQL status: SELECT 1 in 0.0 seconds
+[0m11:33:33.629890 [debug] [Thread-1 (]: Finished running node test.real_estate_dbt.accepted_values_fct_listings_scored_investment_score__OKAZJA_INWESTYCYJNA_Poni_ej_NBP___PONI_EJ_REDNIEJ_MIASTA__CENA_RYNKOWA__PRZEP_ACONA_PREMIUM.569ac443cb
+[0m11:33:33.632495 [debug] [Thread-3 (]: Timing info for test.real_estate_dbt.not_null_dim_price_history_offer_url.d97d870f69 (execute): 11:33:33.555790 => 11:33:33.632239
+[0m11:33:33.632972 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.0 seconds
+[0m11:33:33.634683 [debug] [Thread-1 (]: Began running node test.real_estate_dbt.not_null_fct_listings_scored_city.4a344cee97
+[0m11:33:33.636452 [debug] [Thread-3 (]: On test.real_estate_dbt.not_null_dim_price_history_offer_url.d97d870f69: ROLLBACK
+[0m11:33:33.639281 [debug] [Thread-2 (]: Timing info for test.real_estate_dbt.not_null_dim_price_history_is_current.94957b6ea3 (execute): 11:33:33.552115 => 11:33:33.639017
+[0m11:33:33.641268 [info ] [Thread-1 (]: 5 of 15 START test not_null_fct_listings_scored_city ........................... [RUN]
+[0m11:33:33.641967 [debug] [Thread-4 (]: SQL status: SELECT 1 in 0.0 seconds
+[0m11:33:33.643772 [debug] [Thread-3 (]: On test.real_estate_dbt.not_null_dim_price_history_offer_url.d97d870f69: Close
+[0m11:33:33.645062 [debug] [Thread-2 (]: On test.real_estate_dbt.not_null_dim_price_history_is_current.94957b6ea3: ROLLBACK
+[0m11:33:33.646512 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.real_estate_dbt.accepted_values_fct_listings_scored_investment_score__OKAZJA_INWESTYCYJNA_Poni_ej_NBP___PONI_EJ_REDNIEJ_MIASTA__CENA_RYNKOWA__PRZEP_ACONA_PREMIUM.569ac443cb, now test.real_estate_dbt.not_null_fct_listings_scored_city.4a344cee97)
+[0m11:33:33.649896 [debug] [Thread-4 (]: Timing info for test.real_estate_dbt.not_null_dim_price_history_valid_from.f016291af5 (execute): 11:33:33.558974 => 11:33:33.649360
+[0m11:33:33.652712 [info ] [Thread-3 (]: 3 of 15 PASS not_null_dim_price_history_offer_url .............................. [[32mPASS[0m in 0.18s]
+[0m11:33:33.654448 [debug] [Thread-2 (]: On test.real_estate_dbt.not_null_dim_price_history_is_current.94957b6ea3: Close
+[0m11:33:33.655795 [debug] [Thread-1 (]: Began compiling node test.real_estate_dbt.not_null_fct_listings_scored_city.4a344cee97
+[0m11:33:33.657113 [debug] [Thread-4 (]: On test.real_estate_dbt.not_null_dim_price_history_valid_from.f016291af5: ROLLBACK
+[0m11:33:33.658619 [debug] [Thread-3 (]: Finished running node test.real_estate_dbt.not_null_dim_price_history_offer_url.d97d870f69
+[0m11:33:33.660527 [info ] [Thread-2 (]: 2 of 15 PASS not_null_dim_price_history_is_current ............................. [[32mPASS[0m in 0.19s]
+[0m11:33:33.667866 [debug] [Thread-1 (]: Writing injected SQL for node "test.real_estate_dbt.not_null_fct_listings_scored_city.4a344cee97"
+[0m11:33:33.669369 [debug] [Thread-4 (]: On test.real_estate_dbt.not_null_dim_price_history_valid_from.f016291af5: Close
+[0m11:33:33.670382 [debug] [Thread-3 (]: Began running node test.real_estate_dbt.not_null_fct_listings_scored_investment_rating.49df67cd11
+[0m11:33:33.671877 [debug] [Thread-2 (]: Finished running node test.real_estate_dbt.not_null_dim_price_history_is_current.94957b6ea3
+[0m11:33:33.675169 [info ] [Thread-4 (]: 4 of 15 PASS not_null_dim_price_history_valid_from ............................. [[32mPASS[0m in 0.20s]
+[0m11:33:33.677063 [info ] [Thread-3 (]: 6 of 15 START test not_null_fct_listings_scored_investment_rating .............. [RUN]
+[0m11:33:33.679110 [debug] [Thread-2 (]: Began running node test.real_estate_dbt.not_null_fct_listings_scored_investment_score.7fe59b8b56
+[0m11:33:33.680811 [debug] [Thread-4 (]: Finished running node test.real_estate_dbt.not_null_dim_price_history_valid_from.f016291af5
+[0m11:33:33.682329 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.real_estate_dbt.not_null_dim_price_history_offer_url.d97d870f69, now test.real_estate_dbt.not_null_fct_listings_scored_investment_rating.49df67cd11)
+[0m11:33:33.682830 [debug] [Thread-1 (]: Timing info for test.real_estate_dbt.not_null_fct_listings_scored_city.4a344cee97 (compile): 11:33:33.661868 => 11:33:33.682616
+[0m11:33:33.683841 [info ] [Thread-2 (]: 7 of 15 START test not_null_fct_listings_scored_investment_score ............... [RUN]
+[0m11:33:33.685310 [debug] [Thread-4 (]: Began running node test.real_estate_dbt.not_null_fct_listings_scored_price_per_sqm.159be190c1
+[0m11:33:33.687082 [debug] [Thread-3 (]: Began compiling node test.real_estate_dbt.not_null_fct_listings_scored_investment_rating.49df67cd11
+[0m11:33:33.689150 [debug] [Thread-1 (]: Began executing node test.real_estate_dbt.not_null_fct_listings_scored_city.4a344cee97
+[0m11:33:33.691606 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.real_estate_dbt.not_null_dim_price_history_is_current.94957b6ea3, now test.real_estate_dbt.not_null_fct_listings_scored_investment_score.7fe59b8b56)
+[0m11:33:33.693359 [info ] [Thread-4 (]: 8 of 15 START test not_null_fct_listings_scored_price_per_sqm .................. [RUN]
+[0m11:33:33.698876 [debug] [Thread-3 (]: Writing injected SQL for node "test.real_estate_dbt.not_null_fct_listings_scored_investment_rating.49df67cd11"
+[0m11:33:33.702980 [debug] [Thread-1 (]: Writing runtime sql for node "test.real_estate_dbt.not_null_fct_listings_scored_city.4a344cee97"
+[0m11:33:33.704733 [debug] [Thread-2 (]: Began compiling node test.real_estate_dbt.not_null_fct_listings_scored_investment_score.7fe59b8b56
+[0m11:33:33.706455 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.real_estate_dbt.not_null_dim_price_history_valid_from.f016291af5, now test.real_estate_dbt.not_null_fct_listings_scored_price_per_sqm.159be190c1)
+[0m11:33:33.714866 [debug] [Thread-2 (]: Writing injected SQL for node "test.real_estate_dbt.not_null_fct_listings_scored_investment_score.7fe59b8b56"
+[0m11:33:33.716553 [debug] [Thread-4 (]: Began compiling node test.real_estate_dbt.not_null_fct_listings_scored_price_per_sqm.159be190c1
+[0m11:33:33.723137 [debug] [Thread-4 (]: Writing injected SQL for node "test.real_estate_dbt.not_null_fct_listings_scored_price_per_sqm.159be190c1"
+[0m11:33:33.724251 [debug] [Thread-3 (]: Timing info for test.real_estate_dbt.not_null_fct_listings_scored_investment_rating.49df67cd11 (compile): 11:33:33.694757 => 11:33:33.723935
+[0m11:33:33.724997 [debug] [Thread-1 (]: Using postgres connection "test.real_estate_dbt.not_null_fct_listings_scored_city.4a344cee97"
+[0m11:33:33.725675 [debug] [Thread-2 (]: Timing info for test.real_estate_dbt.not_null_fct_listings_scored_investment_score.7fe59b8b56 (compile): 11:33:33.709330 => 11:33:33.725303
+[0m11:33:33.727560 [debug] [Thread-3 (]: Began executing node test.real_estate_dbt.not_null_fct_listings_scored_investment_rating.49df67cd11
+[0m11:33:33.729878 [debug] [Thread-1 (]: On test.real_estate_dbt.not_null_fct_listings_scored_city.4a344cee97: BEGIN
+[0m11:33:33.731672 [debug] [Thread-2 (]: Began executing node test.real_estate_dbt.not_null_fct_listings_scored_investment_score.7fe59b8b56
+[0m11:33:33.732938 [debug] [Thread-4 (]: Timing info for test.real_estate_dbt.not_null_fct_listings_scored_price_per_sqm.159be190c1 (compile): 11:33:33.719026 => 11:33:33.732526
+[0m11:33:33.735466 [debug] [Thread-3 (]: Writing runtime sql for node "test.real_estate_dbt.not_null_fct_listings_scored_investment_rating.49df67cd11"
+[0m11:33:33.737028 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m11:33:33.740847 [debug] [Thread-2 (]: Writing runtime sql for node "test.real_estate_dbt.not_null_fct_listings_scored_investment_score.7fe59b8b56"
+[0m11:33:33.742979 [debug] [Thread-4 (]: Began executing node test.real_estate_dbt.not_null_fct_listings_scored_price_per_sqm.159be190c1
+[0m11:33:33.751466 [debug] [Thread-4 (]: Writing runtime sql for node "test.real_estate_dbt.not_null_fct_listings_scored_price_per_sqm.159be190c1"
+[0m11:33:33.753507 [debug] [Thread-3 (]: Using postgres connection "test.real_estate_dbt.not_null_fct_listings_scored_investment_rating.49df67cd11"
+[0m11:33:33.755072 [debug] [Thread-3 (]: On test.real_estate_dbt.not_null_fct_listings_scored_investment_rating.49df67cd11: BEGIN
+[0m11:33:33.755630 [debug] [Thread-2 (]: Using postgres connection "test.real_estate_dbt.not_null_fct_listings_scored_investment_score.7fe59b8b56"
+[0m11:33:33.756910 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m11:33:33.757677 [debug] [Thread-1 (]: SQL status: BEGIN in 0.0 seconds
+[0m11:33:33.758304 [debug] [Thread-4 (]: Using postgres connection "test.real_estate_dbt.not_null_fct_listings_scored_price_per_sqm.159be190c1"
+[0m11:33:33.759748 [debug] [Thread-2 (]: On test.real_estate_dbt.not_null_fct_listings_scored_investment_score.7fe59b8b56: BEGIN
+[0m11:33:33.762362 [debug] [Thread-1 (]: Using postgres connection "test.real_estate_dbt.not_null_fct_listings_scored_city.4a344cee97"
+[0m11:33:33.764051 [debug] [Thread-4 (]: On test.real_estate_dbt.not_null_fct_listings_scored_price_per_sqm.159be190c1: BEGIN
+[0m11:33:33.765304 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m11:33:33.766502 [debug] [Thread-1 (]: On test.real_estate_dbt.not_null_fct_listings_scored_city.4a344cee97: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "test.real_estate_dbt.not_null_fct_listings_scored_city.4a344cee97"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select city
+from "real_estate"."analytical"."fct_listings_scored"
+where city is null
+
+
+
+      
+    ) dbt_internal_test
+[0m11:33:33.768108 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m11:33:33.773247 [debug] [Thread-3 (]: SQL status: BEGIN in 0.0 seconds
+[0m11:33:33.775084 [debug] [Thread-3 (]: Using postgres connection "test.real_estate_dbt.not_null_fct_listings_scored_investment_rating.49df67cd11"
+[0m11:33:33.776410 [debug] [Thread-3 (]: On test.real_estate_dbt.not_null_fct_listings_scored_investment_rating.49df67cd11: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "test.real_estate_dbt.not_null_fct_listings_scored_investment_rating.49df67cd11"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select investment_rating
+from "real_estate"."analytical"."fct_listings_scored"
+where investment_rating is null
+
+
+
+      
+    ) dbt_internal_test
+[0m11:33:33.779264 [debug] [Thread-2 (]: SQL status: BEGIN in 0.0 seconds
+[0m11:33:33.780830 [debug] [Thread-2 (]: Using postgres connection "test.real_estate_dbt.not_null_fct_listings_scored_investment_score.7fe59b8b56"
+[0m11:33:33.782382 [debug] [Thread-4 (]: SQL status: BEGIN in 0.0 seconds
+[0m11:33:33.782901 [debug] [Thread-2 (]: On test.real_estate_dbt.not_null_fct_listings_scored_investment_score.7fe59b8b56: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "test.real_estate_dbt.not_null_fct_listings_scored_investment_score.7fe59b8b56"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select investment_score
+from "real_estate"."analytical"."fct_listings_scored"
+where investment_score is null
+
+
+
+      
+    ) dbt_internal_test
+[0m11:33:33.784193 [debug] [Thread-4 (]: Using postgres connection "test.real_estate_dbt.not_null_fct_listings_scored_price_per_sqm.159be190c1"
+[0m11:33:33.786711 [debug] [Thread-4 (]: On test.real_estate_dbt.not_null_fct_listings_scored_price_per_sqm.159be190c1: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "test.real_estate_dbt.not_null_fct_listings_scored_price_per_sqm.159be190c1"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select price_per_sqm
+from "real_estate"."analytical"."fct_listings_scored"
+where price_per_sqm is null
+
+
+
+      
+    ) dbt_internal_test
+[0m11:33:33.789267 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.0 seconds
+[0m11:33:33.791710 [debug] [Thread-1 (]: Timing info for test.real_estate_dbt.not_null_fct_listings_scored_city.4a344cee97 (execute): 11:33:33.700149 => 11:33:33.791467
+[0m11:33:33.793101 [debug] [Thread-1 (]: On test.real_estate_dbt.not_null_fct_listings_scored_city.4a344cee97: ROLLBACK
+[0m11:33:33.794944 [debug] [Thread-1 (]: On test.real_estate_dbt.not_null_fct_listings_scored_city.4a344cee97: Close
+[0m11:33:33.796968 [info ] [Thread-1 (]: 5 of 15 PASS not_null_fct_listings_scored_city ................................. [[32mPASS[0m in 0.15s]
+[0m11:33:33.799065 [debug] [Thread-1 (]: Finished running node test.real_estate_dbt.not_null_fct_listings_scored_city.4a344cee97
+[0m11:33:33.800517 [debug] [Thread-1 (]: Began running node test.real_estate_dbt.not_null_fct_listings_scored_property_fingerprint.5c64938c8c
+[0m11:33:33.801579 [debug] [Thread-3 (]: SQL status: SELECT 1 in 0.0 seconds
+[0m11:33:33.802153 [info ] [Thread-1 (]: 9 of 15 START test not_null_fct_listings_scored_property_fingerprint ........... [RUN]
+[0m11:33:33.805152 [debug] [Thread-3 (]: Timing info for test.real_estate_dbt.not_null_fct_listings_scored_investment_rating.49df67cd11 (execute): 11:33:33.733294 => 11:33:33.804828
+[0m11:33:33.807254 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.real_estate_dbt.not_null_fct_listings_scored_city.4a344cee97, now test.real_estate_dbt.not_null_fct_listings_scored_property_fingerprint.5c64938c8c)
+[0m11:33:33.809602 [debug] [Thread-3 (]: On test.real_estate_dbt.not_null_fct_listings_scored_investment_rating.49df67cd11: ROLLBACK
+[0m11:33:33.811368 [debug] [Thread-1 (]: Began compiling node test.real_estate_dbt.not_null_fct_listings_scored_property_fingerprint.5c64938c8c
+[0m11:33:33.813344 [debug] [Thread-3 (]: On test.real_estate_dbt.not_null_fct_listings_scored_investment_rating.49df67cd11: Close
+[0m11:33:33.813897 [debug] [Thread-4 (]: SQL status: SELECT 1 in 0.0 seconds
+[0m11:33:33.817994 [debug] [Thread-1 (]: Writing injected SQL for node "test.real_estate_dbt.not_null_fct_listings_scored_property_fingerprint.5c64938c8c"
+[0m11:33:33.818471 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.0 seconds
+[0m11:33:33.820335 [info ] [Thread-3 (]: 6 of 15 PASS not_null_fct_listings_scored_investment_rating .................... [[32mPASS[0m in 0.14s]
+[0m11:33:33.823047 [debug] [Thread-4 (]: Timing info for test.real_estate_dbt.not_null_fct_listings_scored_price_per_sqm.159be190c1 (execute): 11:33:33.748263 => 11:33:33.822774
+[0m11:33:33.826288 [debug] [Thread-2 (]: Timing info for test.real_estate_dbt.not_null_fct_listings_scored_investment_score.7fe59b8b56 (execute): 11:33:33.738402 => 11:33:33.825981
+[0m11:33:33.827870 [debug] [Thread-3 (]: Finished running node test.real_estate_dbt.not_null_fct_listings_scored_investment_rating.49df67cd11
+[0m11:33:33.829105 [debug] [Thread-4 (]: On test.real_estate_dbt.not_null_fct_listings_scored_price_per_sqm.159be190c1: ROLLBACK
+[0m11:33:33.830447 [debug] [Thread-2 (]: On test.real_estate_dbt.not_null_fct_listings_scored_investment_score.7fe59b8b56: ROLLBACK
+[0m11:33:33.831119 [debug] [Thread-1 (]: Timing info for test.real_estate_dbt.not_null_fct_listings_scored_property_fingerprint.5c64938c8c (compile): 11:33:33.814243 => 11:33:33.830885
+[0m11:33:33.832179 [debug] [Thread-3 (]: Began running node test.real_estate_dbt.not_null_stg_listings_area_sqm.49cbd9f235
+[0m11:33:33.833989 [debug] [Thread-4 (]: On test.real_estate_dbt.not_null_fct_listings_scored_price_per_sqm.159be190c1: Close
+[0m11:33:33.835450 [debug] [Thread-2 (]: On test.real_estate_dbt.not_null_fct_listings_scored_investment_score.7fe59b8b56: Close
+[0m11:33:33.837130 [debug] [Thread-1 (]: Began executing node test.real_estate_dbt.not_null_fct_listings_scored_property_fingerprint.5c64938c8c
+[0m11:33:33.838572 [info ] [Thread-3 (]: 10 of 15 START test not_null_stg_listings_area_sqm ............................. [RUN]
+[0m11:33:33.840690 [info ] [Thread-4 (]: 8 of 15 PASS not_null_fct_listings_scored_price_per_sqm ........................ [[32mPASS[0m in 0.13s]
+[0m11:33:33.843006 [info ] [Thread-2 (]: 7 of 15 PASS not_null_fct_listings_scored_investment_score ..................... [[32mPASS[0m in 0.15s]
+[0m11:33:33.849316 [debug] [Thread-1 (]: Writing runtime sql for node "test.real_estate_dbt.not_null_fct_listings_scored_property_fingerprint.5c64938c8c"
+[0m11:33:33.851145 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.real_estate_dbt.not_null_fct_listings_scored_investment_rating.49df67cd11, now test.real_estate_dbt.not_null_stg_listings_area_sqm.49cbd9f235)
+[0m11:33:33.853222 [debug] [Thread-4 (]: Finished running node test.real_estate_dbt.not_null_fct_listings_scored_price_per_sqm.159be190c1
+[0m11:33:33.855065 [debug] [Thread-2 (]: Finished running node test.real_estate_dbt.not_null_fct_listings_scored_investment_score.7fe59b8b56
+[0m11:33:33.857078 [debug] [Thread-3 (]: Began compiling node test.real_estate_dbt.not_null_stg_listings_area_sqm.49cbd9f235
+[0m11:33:33.858528 [debug] [Thread-4 (]: Began running node test.real_estate_dbt.not_null_stg_listings_offer_url.27c48bae1b
+[0m11:33:33.859788 [debug] [Thread-2 (]: Began running node test.real_estate_dbt.not_null_stg_listings_price_pln.65884ef56b
+[0m11:33:33.865415 [debug] [Thread-3 (]: Writing injected SQL for node "test.real_estate_dbt.not_null_stg_listings_area_sqm.49cbd9f235"
+[0m11:33:33.867236 [info ] [Thread-4 (]: 11 of 15 START test not_null_stg_listings_offer_url ............................ [RUN]
+[0m11:33:33.868105 [debug] [Thread-1 (]: Using postgres connection "test.real_estate_dbt.not_null_fct_listings_scored_property_fingerprint.5c64938c8c"
+[0m11:33:33.869413 [info ] [Thread-2 (]: 12 of 15 START test not_null_stg_listings_price_pln ............................ [RUN]
+[0m11:33:33.872390 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.real_estate_dbt.not_null_fct_listings_scored_price_per_sqm.159be190c1, now test.real_estate_dbt.not_null_stg_listings_offer_url.27c48bae1b)
+[0m11:33:33.874197 [debug] [Thread-1 (]: On test.real_estate_dbt.not_null_fct_listings_scored_property_fingerprint.5c64938c8c: BEGIN
+[0m11:33:33.876442 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.real_estate_dbt.not_null_fct_listings_scored_investment_score.7fe59b8b56, now test.real_estate_dbt.not_null_stg_listings_price_pln.65884ef56b)
+[0m11:33:33.878181 [debug] [Thread-4 (]: Began compiling node test.real_estate_dbt.not_null_stg_listings_offer_url.27c48bae1b
+[0m11:33:33.879475 [debug] [Thread-3 (]: Timing info for test.real_estate_dbt.not_null_stg_listings_area_sqm.49cbd9f235 (compile): 11:33:33.861009 => 11:33:33.879008
+[0m11:33:33.880058 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m11:33:33.881767 [debug] [Thread-2 (]: Began compiling node test.real_estate_dbt.not_null_stg_listings_price_pln.65884ef56b
+[0m11:33:33.887268 [debug] [Thread-4 (]: Writing injected SQL for node "test.real_estate_dbt.not_null_stg_listings_offer_url.27c48bae1b"
+[0m11:33:33.889892 [debug] [Thread-3 (]: Began executing node test.real_estate_dbt.not_null_stg_listings_area_sqm.49cbd9f235
+[0m11:33:33.899092 [debug] [Thread-2 (]: Writing injected SQL for node "test.real_estate_dbt.not_null_stg_listings_price_pln.65884ef56b"
+[0m11:33:33.905668 [debug] [Thread-3 (]: Writing runtime sql for node "test.real_estate_dbt.not_null_stg_listings_area_sqm.49cbd9f235"
+[0m11:33:33.907128 [debug] [Thread-1 (]: SQL status: BEGIN in 0.0 seconds
+[0m11:33:33.911016 [debug] [Thread-1 (]: Using postgres connection "test.real_estate_dbt.not_null_fct_listings_scored_property_fingerprint.5c64938c8c"
+[0m11:33:33.911808 [debug] [Thread-4 (]: Timing info for test.real_estate_dbt.not_null_stg_listings_offer_url.27c48bae1b (compile): 11:33:33.883157 => 11:33:33.911419
+[0m11:33:33.913728 [debug] [Thread-1 (]: On test.real_estate_dbt.not_null_fct_listings_scored_property_fingerprint.5c64938c8c: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "test.real_estate_dbt.not_null_fct_listings_scored_property_fingerprint.5c64938c8c"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select property_fingerprint
+from "real_estate"."analytical"."fct_listings_scored"
+where property_fingerprint is null
+
+
+
+      
+    ) dbt_internal_test
+[0m11:33:33.914957 [debug] [Thread-2 (]: Timing info for test.real_estate_dbt.not_null_stg_listings_price_pln.65884ef56b (compile): 11:33:33.893543 => 11:33:33.914516
+[0m11:33:33.916641 [debug] [Thread-4 (]: Began executing node test.real_estate_dbt.not_null_stg_listings_offer_url.27c48bae1b
+[0m11:33:33.925834 [debug] [Thread-3 (]: Using postgres connection "test.real_estate_dbt.not_null_stg_listings_area_sqm.49cbd9f235"
+[0m11:33:33.926447 [debug] [Thread-2 (]: Began executing node test.real_estate_dbt.not_null_stg_listings_price_pln.65884ef56b
+[0m11:33:33.930773 [debug] [Thread-4 (]: Writing runtime sql for node "test.real_estate_dbt.not_null_stg_listings_offer_url.27c48bae1b"
+[0m11:33:33.932596 [debug] [Thread-3 (]: On test.real_estate_dbt.not_null_stg_listings_area_sqm.49cbd9f235: BEGIN
+[0m11:33:33.935894 [debug] [Thread-2 (]: Writing runtime sql for node "test.real_estate_dbt.not_null_stg_listings_price_pln.65884ef56b"
+[0m11:33:33.936577 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.0 seconds
+[0m11:33:33.938836 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m11:33:33.942713 [debug] [Thread-1 (]: Timing info for test.real_estate_dbt.not_null_fct_listings_scored_property_fingerprint.5c64938c8c (execute): 11:33:33.844275 => 11:33:33.942403
+[0m11:33:33.945167 [debug] [Thread-4 (]: Using postgres connection "test.real_estate_dbt.not_null_stg_listings_offer_url.27c48bae1b"
+[0m11:33:33.946716 [debug] [Thread-1 (]: On test.real_estate_dbt.not_null_fct_listings_scored_property_fingerprint.5c64938c8c: ROLLBACK
+[0m11:33:33.948797 [debug] [Thread-4 (]: On test.real_estate_dbt.not_null_stg_listings_offer_url.27c48bae1b: BEGIN
+[0m11:33:33.949444 [debug] [Thread-2 (]: Using postgres connection "test.real_estate_dbt.not_null_stg_listings_price_pln.65884ef56b"
+[0m11:33:33.950982 [debug] [Thread-1 (]: On test.real_estate_dbt.not_null_fct_listings_scored_property_fingerprint.5c64938c8c: Close
+[0m11:33:33.952305 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m11:33:33.953705 [debug] [Thread-2 (]: On test.real_estate_dbt.not_null_stg_listings_price_pln.65884ef56b: BEGIN
+[0m11:33:33.956823 [debug] [Thread-3 (]: SQL status: BEGIN in 0.0 seconds
+[0m11:33:33.956286 [info ] [Thread-1 (]: 9 of 15 PASS not_null_fct_listings_scored_property_fingerprint ................. [[32mPASS[0m in 0.15s]
+[0m11:33:33.960697 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m11:33:33.962249 [debug] [Thread-3 (]: Using postgres connection "test.real_estate_dbt.not_null_stg_listings_area_sqm.49cbd9f235"
+[0m11:33:33.964000 [debug] [Thread-1 (]: Finished running node test.real_estate_dbt.not_null_fct_listings_scored_property_fingerprint.5c64938c8c
+[0m11:33:33.966530 [debug] [Thread-3 (]: On test.real_estate_dbt.not_null_stg_listings_area_sqm.49cbd9f235: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "test.real_estate_dbt.not_null_stg_listings_area_sqm.49cbd9f235"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select area_sqm
+from "real_estate"."analytical"."stg_listings"
+where area_sqm is null
+
+
+
+      
+    ) dbt_internal_test
+[0m11:33:33.968330 [debug] [Thread-1 (]: Began running node test.real_estate_dbt.not_null_stg_listings_property_fingerprint.b75b0d6808
+[0m11:33:33.969685 [debug] [Thread-4 (]: SQL status: BEGIN in 0.0 seconds
+[0m11:33:33.971190 [info ] [Thread-1 (]: 13 of 15 START test not_null_stg_listings_property_fingerprint ................. [RUN]
+[0m11:33:33.972789 [debug] [Thread-4 (]: Using postgres connection "test.real_estate_dbt.not_null_stg_listings_offer_url.27c48bae1b"
+[0m11:33:33.975226 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.real_estate_dbt.not_null_fct_listings_scored_property_fingerprint.5c64938c8c, now test.real_estate_dbt.not_null_stg_listings_property_fingerprint.b75b0d6808)
+[0m11:33:33.976849 [debug] [Thread-2 (]: SQL status: BEGIN in 0.0 seconds
+[0m11:33:33.979232 [debug] [Thread-4 (]: On test.real_estate_dbt.not_null_stg_listings_offer_url.27c48bae1b: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "test.real_estate_dbt.not_null_stg_listings_offer_url.27c48bae1b"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select offer_url
+from "real_estate"."analytical"."stg_listings"
+where offer_url is null
+
+
+
+      
+    ) dbt_internal_test
+[0m11:33:33.981379 [debug] [Thread-1 (]: Began compiling node test.real_estate_dbt.not_null_stg_listings_property_fingerprint.b75b0d6808
+[0m11:33:33.983443 [debug] [Thread-2 (]: Using postgres connection "test.real_estate_dbt.not_null_stg_listings_price_pln.65884ef56b"
+[0m11:33:33.988526 [debug] [Thread-4 (]: SQL status: SELECT 1 in 0.0 seconds
+[0m11:33:33.995166 [debug] [Thread-1 (]: Writing injected SQL for node "test.real_estate_dbt.not_null_stg_listings_property_fingerprint.b75b0d6808"
+[0m11:33:33.996575 [debug] [Thread-2 (]: On test.real_estate_dbt.not_null_stg_listings_price_pln.65884ef56b: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "test.real_estate_dbt.not_null_stg_listings_price_pln.65884ef56b"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select price_pln
+from "real_estate"."analytical"."stg_listings"
+where price_pln is null
+
+
+
+      
+    ) dbt_internal_test
+[0m11:33:33.998964 [debug] [Thread-4 (]: Timing info for test.real_estate_dbt.not_null_stg_listings_offer_url.27c48bae1b (execute): 11:33:33.928102 => 11:33:33.998719
+[0m11:33:34.002023 [debug] [Thread-4 (]: On test.real_estate_dbt.not_null_stg_listings_offer_url.27c48bae1b: ROLLBACK
+[0m11:33:34.003882 [debug] [Thread-4 (]: On test.real_estate_dbt.not_null_stg_listings_offer_url.27c48bae1b: Close
+[0m11:33:34.006156 [info ] [Thread-4 (]: 11 of 15 PASS not_null_stg_listings_offer_url .................................. [[32mPASS[0m in 0.13s]
+[0m11:33:34.009286 [debug] [Thread-4 (]: Finished running node test.real_estate_dbt.not_null_stg_listings_offer_url.27c48bae1b
+[0m11:33:34.010741 [debug] [Thread-1 (]: Timing info for test.real_estate_dbt.not_null_stg_listings_property_fingerprint.b75b0d6808 (compile): 11:33:33.989501 => 11:33:34.010330
+[0m11:33:34.012113 [debug] [Thread-4 (]: Began running node test.real_estate_dbt.not_null_stg_listings_raw_id.1006cf802e
+[0m11:33:34.014053 [debug] [Thread-1 (]: Began executing node test.real_estate_dbt.not_null_stg_listings_property_fingerprint.b75b0d6808
+[0m11:33:34.015543 [info ] [Thread-4 (]: 14 of 15 START test not_null_stg_listings_raw_id ............................... [RUN]
+[0m11:33:34.024964 [debug] [Thread-1 (]: Writing runtime sql for node "test.real_estate_dbt.not_null_stg_listings_property_fingerprint.b75b0d6808"
+[0m11:33:34.027233 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.real_estate_dbt.not_null_stg_listings_offer_url.27c48bae1b, now test.real_estate_dbt.not_null_stg_listings_raw_id.1006cf802e)
+[0m11:33:34.029807 [debug] [Thread-4 (]: Began compiling node test.real_estate_dbt.not_null_stg_listings_raw_id.1006cf802e
+[0m11:33:34.036839 [debug] [Thread-4 (]: Writing injected SQL for node "test.real_estate_dbt.not_null_stg_listings_raw_id.1006cf802e"
+[0m11:33:34.043029 [debug] [Thread-1 (]: Using postgres connection "test.real_estate_dbt.not_null_stg_listings_property_fingerprint.b75b0d6808"
+[0m11:33:34.044617 [debug] [Thread-1 (]: On test.real_estate_dbt.not_null_stg_listings_property_fingerprint.b75b0d6808: BEGIN
+[0m11:33:34.046004 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m11:33:34.046789 [debug] [Thread-4 (]: Timing info for test.real_estate_dbt.not_null_stg_listings_raw_id.1006cf802e (compile): 11:33:34.030989 => 11:33:34.046355
+[0m11:33:34.055309 [debug] [Thread-4 (]: Began executing node test.real_estate_dbt.not_null_stg_listings_raw_id.1006cf802e
+[0m11:33:34.060559 [debug] [Thread-4 (]: Writing runtime sql for node "test.real_estate_dbt.not_null_stg_listings_raw_id.1006cf802e"
+[0m11:33:34.067660 [debug] [Thread-1 (]: SQL status: BEGIN in 0.0 seconds
+[0m11:33:34.069895 [debug] [Thread-1 (]: Using postgres connection "test.real_estate_dbt.not_null_stg_listings_property_fingerprint.b75b0d6808"
+[0m11:33:34.070768 [debug] [Thread-4 (]: Using postgres connection "test.real_estate_dbt.not_null_stg_listings_raw_id.1006cf802e"
+[0m11:33:34.072281 [debug] [Thread-1 (]: On test.real_estate_dbt.not_null_stg_listings_property_fingerprint.b75b0d6808: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "test.real_estate_dbt.not_null_stg_listings_property_fingerprint.b75b0d6808"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select property_fingerprint
+from "real_estate"."analytical"."stg_listings"
+where property_fingerprint is null
+
+
+
+      
+    ) dbt_internal_test
+[0m11:33:34.074324 [debug] [Thread-4 (]: On test.real_estate_dbt.not_null_stg_listings_raw_id.1006cf802e: BEGIN
+[0m11:33:34.077681 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m11:33:34.100272 [debug] [Thread-4 (]: SQL status: BEGIN in 0.0 seconds
+[0m11:33:34.102226 [debug] [Thread-4 (]: Using postgres connection "test.real_estate_dbt.not_null_stg_listings_raw_id.1006cf802e"
+[0m11:33:34.103665 [debug] [Thread-4 (]: On test.real_estate_dbt.not_null_stg_listings_raw_id.1006cf802e: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "test.real_estate_dbt.not_null_stg_listings_raw_id.1006cf802e"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select raw_id
+from "real_estate"."analytical"."stg_listings"
+where raw_id is null
+
+
+
+      
+    ) dbt_internal_test
+[0m11:33:34.109703 [debug] [Thread-4 (]: SQL status: SELECT 1 in 0.0 seconds
+[0m11:33:34.118006 [debug] [Thread-4 (]: Timing info for test.real_estate_dbt.not_null_stg_listings_raw_id.1006cf802e (execute): 11:33:34.056639 => 11:33:34.117652
+[0m11:33:34.125414 [debug] [Thread-4 (]: On test.real_estate_dbt.not_null_stg_listings_raw_id.1006cf802e: ROLLBACK
+[0m11:33:34.133206 [debug] [Thread-4 (]: On test.real_estate_dbt.not_null_stg_listings_raw_id.1006cf802e: Close
+[0m11:33:34.142611 [info ] [Thread-4 (]: 14 of 15 PASS not_null_stg_listings_raw_id ..................................... [[32mPASS[0m in 0.11s]
+[0m11:33:34.146741 [debug] [Thread-4 (]: Finished running node test.real_estate_dbt.not_null_stg_listings_raw_id.1006cf802e
+[0m11:33:34.150990 [debug] [Thread-4 (]: Began running node test.real_estate_dbt.unique_fct_listings_scored_property_fingerprint.b242f0a609
+[0m11:33:34.153591 [info ] [Thread-4 (]: 15 of 15 START test unique_fct_listings_scored_property_fingerprint ............ [RUN]
+[0m11:33:34.169263 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.real_estate_dbt.not_null_stg_listings_raw_id.1006cf802e, now test.real_estate_dbt.unique_fct_listings_scored_property_fingerprint.b242f0a609)
+[0m11:33:34.173089 [debug] [Thread-4 (]: Began compiling node test.real_estate_dbt.unique_fct_listings_scored_property_fingerprint.b242f0a609
+[0m11:33:34.182823 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.0 seconds
+[0m11:33:34.186254 [debug] [Thread-4 (]: Writing injected SQL for node "test.real_estate_dbt.unique_fct_listings_scored_property_fingerprint.b242f0a609"
+[0m11:33:34.189187 [debug] [Thread-2 (]: Timing info for test.real_estate_dbt.not_null_stg_listings_price_pln.65884ef56b (execute): 11:33:33.933745 => 11:33:34.188824
+[0m11:33:34.191825 [debug] [Thread-2 (]: On test.real_estate_dbt.not_null_stg_listings_price_pln.65884ef56b: ROLLBACK
+[0m11:33:34.193692 [debug] [Thread-2 (]: On test.real_estate_dbt.not_null_stg_listings_price_pln.65884ef56b: Close
+[0m11:33:34.197720 [info ] [Thread-2 (]: 12 of 15 PASS not_null_stg_listings_price_pln .................................. [[32mPASS[0m in 0.32s]
+[0m11:33:34.201049 [debug] [Thread-2 (]: Finished running node test.real_estate_dbt.not_null_stg_listings_price_pln.65884ef56b
+[0m11:33:34.205101 [debug] [Thread-4 (]: Timing info for test.real_estate_dbt.unique_fct_listings_scored_property_fingerprint.b242f0a609 (compile): 11:33:34.176691 => 11:33:34.204605
+[0m11:33:34.206806 [debug] [Thread-4 (]: Began executing node test.real_estate_dbt.unique_fct_listings_scored_property_fingerprint.b242f0a609
+[0m11:33:34.208403 [debug] [Thread-3 (]: SQL status: SELECT 1 in 0.0 seconds
+[0m11:33:34.214744 [debug] [Thread-4 (]: Writing runtime sql for node "test.real_estate_dbt.unique_fct_listings_scored_property_fingerprint.b242f0a609"
+[0m11:33:34.217146 [debug] [Thread-3 (]: Timing info for test.real_estate_dbt.not_null_stg_listings_area_sqm.49cbd9f235 (execute): 11:33:33.901682 => 11:33:34.216889
+[0m11:33:34.219268 [debug] [Thread-3 (]: On test.real_estate_dbt.not_null_stg_listings_area_sqm.49cbd9f235: ROLLBACK
+[0m11:33:34.220582 [debug] [Thread-3 (]: On test.real_estate_dbt.not_null_stg_listings_area_sqm.49cbd9f235: Close
+[0m11:33:34.223595 [info ] [Thread-3 (]: 10 of 15 PASS not_null_stg_listings_area_sqm ................................... [[32mPASS[0m in 0.37s]
+[0m11:33:34.226026 [debug] [Thread-3 (]: Finished running node test.real_estate_dbt.not_null_stg_listings_area_sqm.49cbd9f235
+[0m11:33:34.228233 [debug] [Thread-4 (]: Using postgres connection "test.real_estate_dbt.unique_fct_listings_scored_property_fingerprint.b242f0a609"
+[0m11:33:34.229573 [debug] [Thread-4 (]: On test.real_estate_dbt.unique_fct_listings_scored_property_fingerprint.b242f0a609: BEGIN
+[0m11:33:34.230961 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m11:33:34.242858 [debug] [Thread-4 (]: SQL status: BEGIN in 0.0 seconds
+[0m11:33:34.244466 [debug] [Thread-4 (]: Using postgres connection "test.real_estate_dbt.unique_fct_listings_scored_property_fingerprint.b242f0a609"
+[0m11:33:34.245701 [debug] [Thread-4 (]: On test.real_estate_dbt.unique_fct_listings_scored_property_fingerprint.b242f0a609: /* {"app": "dbt", "dbt_version": "1.7.20", "profile_name": "real_estate_dbt", "target_name": "dev", "node_id": "test.real_estate_dbt.unique_fct_listings_scored_property_fingerprint.b242f0a609"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    property_fingerprint as unique_field,
+    count(*) as n_records
+
+from "real_estate"."analytical"."fct_listings_scored"
+where property_fingerprint is not null
+group by property_fingerprint
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m11:33:34.317122 [debug] [Thread-4 (]: SQL status: SELECT 1 in 0.0 seconds
+[0m11:33:34.320437 [debug] [Thread-4 (]: Timing info for test.real_estate_dbt.unique_fct_listings_scored_property_fingerprint.b242f0a609 (execute): 11:33:34.209081 => 11:33:34.320017
+[0m11:33:34.322065 [debug] [Thread-4 (]: On test.real_estate_dbt.unique_fct_listings_scored_property_fingerprint.b242f0a609: ROLLBACK
+[0m11:33:34.323767 [debug] [Thread-4 (]: On test.real_estate_dbt.unique_fct_listings_scored_property_fingerprint.b242f0a609: Close
+[0m11:33:34.325873 [info ] [Thread-4 (]: 15 of 15 PASS unique_fct_listings_scored_property_fingerprint .................. [[32mPASS[0m in 0.16s]
+[0m11:33:34.328162 [debug] [Thread-4 (]: Finished running node test.real_estate_dbt.unique_fct_listings_scored_property_fingerprint.b242f0a609
+[0m11:33:35.586839 [debug] [Thread-1 (]: SQL status: SELECT 1 in 2.0 seconds
+[0m11:33:35.589219 [debug] [Thread-1 (]: Timing info for test.real_estate_dbt.not_null_stg_listings_property_fingerprint.b75b0d6808 (execute): 11:33:34.021256 => 11:33:35.588991
+[0m11:33:35.590491 [debug] [Thread-1 (]: On test.real_estate_dbt.not_null_stg_listings_property_fingerprint.b75b0d6808: ROLLBACK
+[0m11:33:35.591754 [debug] [Thread-1 (]: On test.real_estate_dbt.not_null_stg_listings_property_fingerprint.b75b0d6808: Close
+[0m11:33:35.593215 [info ] [Thread-1 (]: 13 of 15 PASS not_null_stg_listings_property_fingerprint ....................... [[32mPASS[0m in 1.62s]
+[0m11:33:35.594700 [debug] [Thread-1 (]: Finished running node test.real_estate_dbt.not_null_stg_listings_property_fingerprint.b75b0d6808
+[0m11:33:35.598152 [debug] [MainThread]: Using postgres connection "master"
+[0m11:33:35.599376 [debug] [MainThread]: On master: BEGIN
+[0m11:33:35.600331 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m11:33:35.610126 [debug] [MainThread]: SQL status: BEGIN in 0.0 seconds
+[0m11:33:35.611467 [debug] [MainThread]: On master: COMMIT
+[0m11:33:35.612630 [debug] [MainThread]: Using postgres connection "master"
+[0m11:33:35.613746 [debug] [MainThread]: On master: COMMIT
+[0m11:33:35.615255 [debug] [MainThread]: SQL status: COMMIT in 0.0 seconds
+[0m11:33:35.616324 [debug] [MainThread]: On master: Close
+[0m11:33:35.617743 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m11:33:35.618866 [debug] [MainThread]: Connection 'test.real_estate_dbt.not_null_stg_listings_property_fingerprint.b75b0d6808' was properly closed.
+[0m11:33:35.619817 [debug] [MainThread]: Connection 'test.real_estate_dbt.not_null_stg_listings_price_pln.65884ef56b' was properly closed.
+[0m11:33:35.620644 [debug] [MainThread]: Connection 'test.real_estate_dbt.not_null_stg_listings_area_sqm.49cbd9f235' was properly closed.
+[0m11:33:35.621830 [debug] [MainThread]: Connection 'test.real_estate_dbt.unique_fct_listings_scored_property_fingerprint.b242f0a609' was properly closed.
+[0m11:33:35.623514 [info ] [MainThread]: 
+[0m11:33:35.624815 [info ] [MainThread]: Finished running 15 tests in 0 hours 0 minutes and 2.26 seconds (2.26s).
+[0m11:33:35.628245 [debug] [MainThread]: Command end result
+[0m11:33:35.648218 [info ] [MainThread]: 
+[0m11:33:35.650593 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m11:33:35.652141 [info ] [MainThread]: 
+[0m11:33:35.653513 [info ] [MainThread]: Done. PASS=15 WARN=0 ERROR=0 SKIP=0 TOTAL=15
+[0m11:33:35.655288 [debug] [MainThread]: Resource report: {"command_name": "test", "command_success": true, "command_wall_clock_time": 2.7270136, "process_user_time": 2.620645, "process_kernel_time": 0.348617, "process_mem_max_rss": "118540", "process_in_blocks": "854", "process_out_blocks": "1312"}
+[0m11:33:35.656553 [debug] [MainThread]: Command `dbt test` succeeded at 11:33:35.656384 after 2.73 seconds
+[0m11:33:35.657643 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c4ebb6d5950>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c4ebffbaa90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c4ec0114c90>]}
+[0m11:33:35.658880 [debug] [MainThread]: Flushing usage events

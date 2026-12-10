@@ -1,22 +1,28 @@
-﻿# Python & Scrapy
+# Python & Scrapy
 __pycache__/
 *.py[cod]
 .venv/
+venv/
 .scrapy/
 
 # dbt
-dbt_transform/target/
-dbt_transform/dbt_packages/
-dbt_transform/logs/
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+dbt/.user.yml
 
-# Airflow & Docker volumes
+# Docker & Baza
+postgres_data/
 airflow/logs/*
 !airflow/logs/.gitkeep
-postgres_data/
 
-# Environment variables & Secrets
+# Sekrety i pliki tymczasowe
 .env
+pelny_audyt_projektu.txt
+projekt_calosc.txt
+update.ps1
+poprawki_audyt.zip
 
-# IDEs
+# IDE
 .vscode/
 .idea/
