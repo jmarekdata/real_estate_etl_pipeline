@@ -5,8 +5,17 @@ config-version: 2
 profile: 'real_estate_dbt'
 
 model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
 target-path: "target"
 clean-targets: ["target", "dbt_packages"]
+
+seeds:
+  real_estate_dbt:
+    nbp_benchmarks:
+      +column_types:
+        city: varchar(100)
+        nbp_benchmark_sqm: numeric(10, 2)
 
 models:
   real_estate_dbt:

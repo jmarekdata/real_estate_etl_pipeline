@@ -58,3 +58,14 @@ models:
                 - 'PONIŻEJ ŚREDNIEJ MIASTA'
                 - 'CENA RYNKOWA'
                 - 'PRZEPŁACONA / PREMIUM'
+seeds:
+  - name: nbp_benchmarks
+    description: "Oficjalne stawki referencyjne NBP (zł/m²) dla 30 analizowanych miast Polski."
+    columns:
+      - name: city
+        tests:
+          - unique
+          - not_null
+      - name: nbp_benchmark_sqm
+        tests:
+          - not_null

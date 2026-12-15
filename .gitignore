@@ -9,20 +9,18 @@ venv/
 dbt/target/
 dbt/dbt_packages/
 dbt/logs/
-dbt/.user.yml
 
-# Docker & Baza
+# Docker & Database
 postgres_data/
-airflow/logs/*
-!airflow/logs/.gitkeep
 
-# Sekrety i pliki tymczasowe
+# Environment variables & Secrets
 .env
-pelny_audyt_projektu.txt
-projekt_calosc.txt
-update.ps1
-poprawki_audyt.zip
 
-# IDE
+# Tymczasowe zrzuty i debug
+*.txt
+!requirements.txt
+scrapers/debug_otodom.html
+
+# IDEs
 .vscode/
 .idea/

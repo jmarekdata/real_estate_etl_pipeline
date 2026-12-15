@@ -1,13 +1,15 @@
-# Define here the models for your scraped items
-#
-# See documentation in:
-# https://docs.scrapy.org/en/latest/topics/items.html
-
 from dataclasses import dataclass
 
 
 @dataclass
-class PropertyScraperItem:
-    # define the fields for your item here like:
-    # name: str | None = None
-    pass
+class ListingItem:
+    source_portal: str
+    offer_url: str
+    title: str
+    price_raw: str
+    area_raw: str
+    rooms_raw: str
+    location_raw: str
+    image_url: str
+    raw_payload: str
+    scraped_at: str

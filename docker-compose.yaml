@@ -3,31 +3,38 @@ services:
     image: postgres:15
     container_name: real_estate_db
     environment:
-      POSTGRES_USER: admin
-      POSTGRES_PASSWORD: adminpassword
-      POSTGRES_DB: real_estate
+      POSTGRES_USER: ${POSTGRES_USER:-admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-adminpassword}
+      POSTGRES_DB: ${POSTGRES_DB:-real_estate}
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-admin} -d ${POSTGRES_DB:-real_estate}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 
   scraper:
-    image: python:3.11-slim
+    build:
+      context: .
+      dockerfile: Dockerfile.scraper
     container_name: real_estate_scraper
     working_dir: /app/scrapers
     volumes:
-      - ./:/app
+      - ./scrapers:/app/scrapers
     environment:
       DB_HOST: postgres
       DB_PORT: 5432
-      DB_NAME: real_estate
-      DB_USER: admin
-      DB_PASSWORD: adminpassword
+      DB_NAME: ${POSTGRES_DB:-real_estate}
+      DB_USER: ${POSTGRES_USER:-admin}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-adminpassword}
     depends_on:
-      - postgres
-    command: >
-      sh -c "pip install --no-cache-dir scrapy psycopg2-binary &&
-             python -m scrapy crawl otodom"
+      postgres:
+        condition: service_healthy
+    profiles:
+      - etl
 
   dbt:
     image: ghcr.io/dbt-labs/dbt-postgres:1.7.latest
@@ -38,13 +45,33 @@ services:
     environment:
       DB_HOST: postgres
       DB_PORT: 5432
-      DB_NAME: real_estate
-      DB_USER: admin
-      DB_PASSWORD: adminpassword
+      DB_NAME: ${POSTGRES_DB:-real_estate}
+      DB_USER: ${POSTGRES_USER:-admin}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-adminpassword}
     depends_on:
-      - postgres
-    # Komenda sleep infinity sprawia, że kontener działa cały czas w tle, czekając na nasze rozkazy
-    command: ["sleep", "infinity"] 
+      postgres:
+        condition: service_healthy
+    entrypoint: ["/bin/bash", "-c", "sleep infinity"]
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.dashboard
+    container_name: real_estate_dashboard
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./app.py:/app/app.py
+      - ./.streamlit:/app/.streamlit
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${POSTGRES_DB:-real_estate}
+      DB_USER: ${POSTGRES_USER:-admin}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-adminpassword}
+    depends_on:
+      postgres:
+        condition: service_healthy
 
 volumes:
   postgres_data:

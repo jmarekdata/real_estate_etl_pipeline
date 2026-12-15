@@ -1,4 +1,5 @@
 import hashlib
+import html
 import os
 import numpy as np
 import pandas as pd
@@ -681,18 +682,18 @@ with tab_cards:
         st.warning("Brak ofert spełniających wybrane kryteria. Poszerz zakresy w panelu bocznym.")
     else:
         hdr_c1, hdr_c2 = st.columns([4, 1])
+        with hdr_c2:
+            cards_limit = st.selectbox("Liczba ogłoszeń", [16, 28, 40, 64], index=1, label_visibility="collapsed")
         with hdr_c1:
             st.markdown(
                 f"""
                 <div class="otodom-sec-header" style="margin-top: 4px; margin-bottom: 12px;">
                     <h2 class="otodom-sec-title" style="font-size: 21px;">Wyróżnione ogłoszenia</h2>
-                    <span class="otodom-sec-link">Wyświetlono najlepsze {min(len(filtered), 40)} ofert</span>
+                    <span class="otodom-sec-link">Wyświetlono najlepsze {min(len(filtered), cards_limit)} ofert</span>
                 </div>
                 """,
                 unsafe_allow_html=True,
             )
-        with hdr_c2:
-            cards_limit = st.selectbox("Liczba ogłoszeń", [16, 28, 40, 64], index=1, label_visibility="collapsed")
 
         subset = filtered.head(cards_limit)
         cols = st.columns(4)
@@ -713,13 +714,20 @@ with tab_cards:
             nbp_sign = "" if vs_nbp < 0 else "+"
             nbp_color = "#008A5E" if vs_nbp < 0 else "#626D75"
 
-            score_caps = f"{row['clean_score'].upper()} • SCORE {int(row['investment_rating'])}/100"
-            location_line = f"{row['city']}, {row['district']} — {row['title']}"
+            safe_city = html.escape(str(row["city"] or ""))
+            safe_district = html.escape(str(row["district"] or ""))
+            safe_title = html.escape(str(row["title"] or ""))
+            safe_offer_url = html.escape(str(row["primary_offer_url"] or "#"), quote=True)
+            safe_photo_url = html.escape(str(photo_url), quote=True)
+            safe_fallback_url = html.escape(str(fallback_url), quote=True)
 
-            card_html = f"""<a href="{row['primary_offer_url']}" target="_blank" class="otodom-card-link">
+            score_caps = html.escape(f"{row['clean_score'].upper()} • SCORE {int(row['investment_rating'])}/100")
+            location_line = f"{safe_city}, {safe_district} — {safe_title}"
+
+            card_html = f"""<a href="{safe_offer_url}" target="_blank" class="otodom-card-link">
 <div class="otodom-card">
 <div class="otodom-img-wrap">
-<img src="{photo_url}" onerror="this.onerror=null;this.src='{fallback_url}';" class="otodom-img" loading="lazy" />
+<img src="{safe_photo_url}" onerror="this.onerror=null;this.src='{safe_fallback_url}';" class="otodom-img" loading="lazy" />
 </div>
 <div class="otodom-body">
 <div>

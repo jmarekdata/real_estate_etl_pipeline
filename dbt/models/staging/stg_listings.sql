@@ -57,7 +57,7 @@ extracted AS (
             WHEN location_raw ILIKE '%Płock%' OR offer_url ILIKE '%plock%' THEN 'Płock'
             WHEN location_raw ILIKE '%Elbląg%' OR offer_url ILIKE '%elblag%' THEN 'Elbląg'
             WHEN location_raw ILIKE '%Opole%' OR offer_url ILIKE '%opole%' THEN 'Opole'
-            ELSE 'Łódź'
+            ELSE Null
         END AS city,
         CASE
             WHEN ARRAY_LENGTH(STRING_TO_ARRAY(location_raw, ','), 1) >= 3
@@ -95,6 +95,7 @@ cleaned AS (
       AND price_pln > 50000
       AND area_sqm IS NOT NULL
       AND area_sqm BETWEEN 10 AND 500
+      AND city IS NOT NULL
 )
 
 SELECT

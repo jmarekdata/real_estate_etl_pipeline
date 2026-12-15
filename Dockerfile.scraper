@@ -1,0 +1,9 @@
+FROM python:3.11-slim
+
+WORKDIR /app/scrapers
+
+RUN pip install --no-cache-dir "scrapy>=2.14.0" "psycopg2-binary>=2.9.9"
+
+COPY scrapers/ /app/scrapers/
+
+CMD ["python", "-m", "scrapy", "crawl", "otodom"]

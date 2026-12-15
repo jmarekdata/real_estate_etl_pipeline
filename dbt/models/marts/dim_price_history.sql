@@ -17,17 +17,21 @@ versioned AS (
         image_url,
         LAG(price_pln) OVER (
             PARTITION BY offer_url
-            ORDER BY scraped_at ASC
+            ORDER BY scraped_at ASC, raw_id ASC
         ) AS previous_price_pln,
         scraped_at AS valid_from,
         LEAD(scraped_at) OVER (
             PARTITION BY offer_url
-            ORDER BY scraped_at ASC
+            ORDER BY scraped_at ASC, raw_id ASC
         ) AS valid_to,
         ROW_NUMBER() OVER (
             PARTITION BY offer_url
-            ORDER BY scraped_at ASC
-        ) AS version_number
+            ORDER BY scraped_at ASC, raw_id ASC
+        ) AS version_number,
+        ROW_NUMBER() OVER (
+            PARTITION BY offer_url
+            ORDER BY scraped_at DESC, raw_id DESC
+        ) AS reverse_version_number
     FROM staged
 )
 
@@ -53,6 +57,6 @@ SELECT
     image_url,
     valid_from,
     valid_to,
-    CASE WHEN valid_to IS NULL THEN TRUE ELSE FALSE END AS is_current
+    CASE WHEN reverse_version_number = 1 THEN TRUE ELSE FALSE END AS is_current
 FROM versioned
 ORDER BY offer_url, version_number
