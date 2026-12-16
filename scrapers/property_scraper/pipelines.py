@@ -99,14 +99,19 @@ class PostgresPipeline:
             );
         """
 
-        with self.conn.cursor() as cur:
-            execute_values(cur, insert_sql, rows_to_insert)
-            inserted_count = cur.rowcount
-        self.conn.commit()
-        logger.info(
-            f"Zapisano paczkę do Postgresa: {inserted_count} nowych/zmienionych z {len(rows_to_insert)} ofert."
-        )
-        self.buffer.clear()
+        try:
+            with self.conn.cursor() as cur:
+                execute_values(cur, insert_sql, rows_to_insert)
+                inserted_count = cur.rowcount
+            self.conn.commit()
+            logger.info(
+                f"Zapisano paczkę do Postgresa: {inserted_count} nowych/zmienionych z {len(rows_to_insert)} ofert."
+            )
+            self.buffer.clear()
+        except Exception as e:
+            self.conn.rollback()
+            logger.error(f"Błąd zapisu paczki do Postgresa: {e}")
+            raise
 
     def close_spider(self):
         self._flush_buffer()

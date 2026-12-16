@@ -584,9 +584,9 @@ filtered = filtered[
 if search_query:
     q = search_query.lower()
     filtered = filtered[
-        filtered["title"].fillna("").str.lower().str.contains(q)
-        | filtered["district"].fillna("").str.lower().str.contains(q)
-        | filtered["city"].fillna("").str.lower().str.contains(q)
+        filtered["title"].fillna("").str.lower().str.contains(q, regex=False)
+        | filtered["district"].fillna("").str.lower().str.contains(q, regex=False)
+        | filtered["city"].fillna("").str.lower().str.contains(q, regex=False)
     ]
 
 if sort_option == "Indeks inwestycyjny (od najwyższego)":
